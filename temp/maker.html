@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>501室 AR 攤位工作台 — QR Code 生成與標籤列印</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    body { font-family: -apple-system, "Microsoft JhengHei", sans-serif; background: #f1f5f9; padding: 24px; color: #1e293b; }
+    .card { max-width: 540px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    h2 { margin-top: 0; color: #0f172a; font-size: 1.25rem; }
+    label { display: block; font-weight: 600; margin: 12px 0 6px; font-size: 0.9rem; }
+    input[type="text"], input[type="file"] { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; box-sizing: border-box; }
+    .row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    button { flex: 1; padding: 12px; border: none; border-radius: 8px; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-print { background: #059669; color: #fff; }
+    .btn-dl { background: #475569; color: #fff; }
+    .btn-next { background: #f59e0b; color: #fff; flex: 0 0 auto; }
+
+    /* 預覽與標籤列印區 */
+    #print-area {
+      margin: 20px auto 8px; padding: 12px; width: 180px;
+      border: 2px dashed #94a3b8; border-radius: 8px;
+      display: flex; flex-direction: column; align-items: center; background: #fff;
+    }
+    #qr-label { margin-top: 6px; font-weight: 800; font-size: 0.95rem; letter-spacing: 1px; color: #000; }
+    #msg { margin-top: 10px; font-size: 0.85rem; color: #0284c7; font-weight: 600; }
+
+    /* 標籤機專用列印樣式：只印出純淨 QR Code 與編號 */
+    @media print {
+      body * { visibility: hidden; }
+      #print-area, #print-area * { visibility: visible; }
+      #print-area {
+        position: fixed; left: 0; top: 0; margin: 0; padding: 2mm;
+        width: 100%; border: none;
+      }
+      @page { margin: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>🚀 501室 WebAR 專屬 QR Code 工作台</h2>
+
+  <label>1. 展示網頁基礎網址（部署後填寫一次即可）</label>
+  <input type="text" id="base-url" value="https://your-school.github.io/ar/" onchange="makeQR()">
+
+  <label>2. 參加者作品編號（例如：001）</label>
+  <div class="row" style="margin-top:0;">
+    <input type="text" id="model-id" value="001" oninput="makeQR()" style="flex:1;">
+    <button class="btn-next" onclick="nextId()">➕ 下一位 (+1)</button>
+  </div>
+
+  <!-- 選用功能：如已填寫下方 Supabase 參數，可直接選取 .glb 自動改名並 1 秒上傳 -->
+  <label>3. 上傳 AI 生成的 .glb 檔案（選用：連接免費雲端即傳即看）</label>
+  <input type="file" id="glb-file" accept=".glb" onchange="uploadGlb()">
+  <div id="msg"></div>
+
+  <div id="print-area">
+    <div id="qrcode"></div>
+    <div id="qr-label">LNSS #001</div>
+  </div>
+
+  <div class="row">
+    <button class="btn-print" onclick="window.print()">🖨️ 直接列印標籤貼紙</button>
+    <button class="btn-dl" onclick="downloadPNG()">⬇️ 下載 PNG（供雷雕用）</button>
+  </div>
+</div>
+
+<script>
+  // 🔧【進階選用】若想 1 秒即傳即看（免等 GitHub 部署），可申請免費 Supabase 填入以下兩行：
+  const SUPABASE_URL = ''; // 例如 'https://xxxx.supabase.co'（留空則純作 QR 生成器）
+  const SUPABASE_ANON_KEY = ''; // 填入專案的 public anon key
+  const BUCKET_NAME = 'models';
+
+  let qrInstance = null;
+
+  function makeQR() {
+    const base = document.getElementById('base-url').value.trim().replace(/\/?$/, '/');
+    const id = document.getElementById('model-id').value.trim() || '001';
+    const targetUrl = `${base}?id=${encodeURIComponent(id)}`;
+
+    const container = document.getElementById('qrcode');
+    container.innerHTML = '';
+    qrInstance = new QRCode(container, {
+      text: targetUrl,
+      width: 148,
+      height: 148,
+      colorDark: '#000000',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.M // 中等容錯率：線條夠粗，最利於雷射雕刻與小貼紙掃描
+    });
+    document.getElementById('qr-label').textContent = `LNSS #${id}`;
+  }
+
+  function nextId() {
+    const input = document.getElementById('model-id');
+    const num = parseInt(input.value, 10);
+    input.value = isNaN(num) ? '001' : String(num + 1).padStart(3, '0');
+    document.getElementById('glb-file').value = '';
+    document.getElementById('msg').textContent = '';
+    makeQR();
+  }
+
+  function downloadPNG() {
+    const id = document.getElementById('model-id').value.trim() || '001';
+    const img = document.querySelector('#qrcode img') || document.querySelector('#qrcode canvas');
+    if (!img) return;
+    const url = img.src || img.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `LNSS_AR_${id}.png`;
+    a.click();
+  }
+
+  async function uploadGlb() {
+    const file = document.getElementById('glb-file').files[0];
+    const id = document.getElementById('model-id').value.trim();
+    const msg = document.getElementById('msg');
+    if (!file) return;
+
+    if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+      msg.textContent = `ℹ️ 未設定自動雲端參數，請手動將檔案命名為 ${id}.glb 放入 models 資料夾。`;
+      return;
+    }
+
+    msg.textContent = `⏳ 正在上傳 ${id}.glb ...`;
+    try {
+      const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${BUCKET_NAME}/${id}.glb`, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+          'apikey': SUPABASE_ANON_KEY,
+          'Content-Type': 'model/gltf-binary',
+          'x-upsert': 'true'
+        },
+        body: file
+      });
+      if (!res.ok) throw new Error(await res.text());
+      msg.textContent = `✅ #${id}.glb 上傳成功！家長現在掃碼即可開啟 AR！`;
+      makeQR();
+    } catch (err) {
+      msg.textContent = `❌ 上傳失敗：${err.message}`;
+    }
+  }
+
+  makeQR();
+</script>
+</body>
+</html>

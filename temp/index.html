@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>嶺南中學 STEAM 開放日 — 專屬 AI 3D AR 作品</title>
+  <!-- 載入 Google 官方免費 <model-viewer> 元件 -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", sans-serif; }
+    body { background: #0f172a; color: #f8fafc; display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+    header { padding: 12px 16px; background: rgba(15, 23, 42, 0.9); border-bottom: 1px solid #334155; text-align: center; }
+    header h1 { font-size: 1.05rem; font-weight: 700; color: #38bdf8; }
+    header p { font-size: 0.8rem; color: #94a3b8; margin-top: 2px; }
+    model-viewer { flex: 1; width: 100%; background: radial-gradient(circle, #1e293b 0%, #0f172a 100%); --poster-color: transparent; }
+    
+    /* 超醒目 AR 啟動按鈕，方便家長一眼找到 */
+    .ar-btn {
+      position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff;
+      border: none; border-radius: 999px; padding: 14px 28px;
+      font-size: 1rem; font-weight: 700; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.45);
+      cursor: pointer; white-space: nowrap;
+    }
+    .ar-btn:active { transform: translateX(-50%) scale(0.97); }
+
+    #status-box {
+      display: none; position: absolute; inset: 0; background: rgba(15, 23, 42, 0.92);
+      flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; z-index: 10;
+    }
+    #status-box button {
+      margin-top: 16px; padding: 10px 22px; border-radius: 8px; border: none;
+      background: #38bdf8; color: #0f172a; font-weight: 700; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>嶺南中學 STEAM 開放日</h1>
+    <p id="work-title">「嶺」航未來 — 正在載入您的專屬 3D 作品...</p>
+  </header>
+
+  <model-viewer
+    id="viewer"
+    ar
+    ar-modes="webxr scene-viewer quick-look"
+    ar-scale="auto"
+    camera-controls
+    touch-action="pan-y"
+    auto-rotate
+    shadow-intensity="1"
+    alt="AI 生成 3D 模型">
+    <button slot="ar-button" class="ar-btn">
+      📱 點擊在實景桌面召喚 AR 模型
+    </button>
+  </model-viewer>
+
+  <!-- 若模型剛上傳尚在同步時，顯示友善重試畫面 -->
+  <div id="status-box">
+    <h2 style="font-size:1.2rem; margin-bottom:8px;">⏳ 模型正在雲端同步中</h2>
+    <p style="color:#cbd5e1; font-size:0.9rem;">系統正在準備您的 3D 檔案，請稍候約 15 秒再按重試。</p>
+    <button onclick="location.reload()">🔄 立即重新載入</button>
+  </div>
+
+  <script>
+    // 🔧 設定模型存放路徑：
+    // 1. 若與網頁放在同一個 GitHub Pages 儲存庫的 models 資料夾，保持 './models' 即可
+    // 2. 若使用 Supabase Storage 公開儲存桶，改為 'https://<專案ID>.supabase.co/storage/v1/object/public/models'
+    const MODEL_BASE_URL = './models';
+
+    const params = new URLSearchParams(window.location.search);
+    const rawId = params.get('id') || 'demo';
+    // 安全過濾：只允許英數字、底線及連字號
+    const safeId = /^[a-zA-Z0-9_-]+$/.test(rawId) ? rawId : 'demo';
+
+    const viewer = document.getElementById('viewer');
+    const titleEl = document.getElementById('work-title');
+    const statusBox = document.getElementById('status-box');
+
+    titleEl.textContent = `作品編號 #${safeId} ｜ 用手指可 360° 旋轉預覽`;
+    viewer.src = `${MODEL_BASE_URL}/${safeId}.glb`;
+
+    viewer.addEventListener('error', () => {
+      statusBox.style.display = 'flex';
+    });
+  </script>
+</body>
+</html>

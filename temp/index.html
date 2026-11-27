@@ -67,7 +67,7 @@
     // 🔧 設定模型存放路徑：
     // 1. 若與網頁放在同一個 GitHub Pages 儲存庫的 models 資料夾，保持 './models' 即可
     // 2. 若使用 Supabase Storage 公開儲存桶，改為 'https://<專案ID>.supabase.co/storage/v1/object/public/models'
-    const MODEL_BASE_URL = './models';
+    const MODEL_BASE_URL = 'https://dplydvtyldexajfteknp.supabase.co/storage/v1/object/public/models';
 
     const params = new URLSearchParams(window.location.search);
     const rawId = params.get('id') || 'demo';

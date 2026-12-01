@@ -2,7 +2,7 @@
   {
     "slug": "7dayworkout",
     "title": "7天健身訓練追蹤器｜7-Day Workout Tracker",
-    "path": "apps/7dayworkout.html",
+    "path": "apps/7dayworkout/",
     "category": "實用工具",
     "icon": "🏋️‍♂️",
     "description": "",
@@ -11,7 +11,7 @@
   {
     "slug": "nutrisnap",
     "title": "營記 NutriSnap — AI 飲食營養追蹤",
-    "path": "apps/nutrisnap.html",
+    "path": "apps/nutrisnap/",
     "category": "實用工具",
     "icon": "🍕",
     "description": "整合了Gemini視覺和文字分析功能，可以透過照片或文字描述自動估算卡路里、蛋白質、碳水化合物和脂肪，還會自動按日期時間整理每日記錄和每週趨勢圖表。",
@@ -20,7 +20,7 @@
   {
     "slug": "goal",
     "title": "AI 個人目標管理儀表板 | GoalFlow",
-    "path": "apps/goal.html",
+    "path": "apps/goal/",
     "category": "實用工具",
     "icon": "🎯",
     "description": "一個結合 Gemini AI 自動拆解目標功能 的「個人目標管理儀表板」。你可以直接輸入任何宏大的目標（例如：「三個月內減脂 5 公斤」或「學會基礎日文對話」），點擊按鈕後，系統便會透過 Gemini API 自動為你生成 3 到 5 個具體、可執行的關鍵小目標（Key Results），並即時更新視覺化圖表與每日習慣進度。",
@@ -29,7 +29,7 @@
   {
     "slug": "gym",
     "title": "健身追蹤器",
-    "path": "apps/gym.html",
+    "path": "apps/gym/",
     "category": "實用工具",
     "icon": "🤸‍♂️",
     "description": "互動式健身追蹤網頁，包含完整的 7 日器械訓練菜單、逐組打勾與重量自動儲存、體態矯正調校教學面板，以及底部懸浮 60 秒組間休息計時器。",

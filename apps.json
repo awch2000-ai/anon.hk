@@ -8,14 +8,6 @@
     "url": "./apps/reppulse/"
   },
   {
-    "id": "7dayworkout",
-    "name": "7DayWorkout | 七天健身訓練追蹤器",
-    "desc": "互動式七天健身訓練追蹤器，方便規劃每日訓練與休息節奏並記錄進度。",
-    "icon": "🏋️‍♂️",
-    "category": "實用工具",
-    "url": "apps/7dayworkout/"
-  },
-  {
     "id": "nutrisnap",
     "name": "NutriSnap | AI 飲食營養追蹤",
     "desc": "整合了Gemini視覺和文字分析功能，可以透過照片或文字描述自動估算卡路里、蛋白質、碳水化合物和脂肪，還會自動按日期時間整理每日記錄和每週趨勢圖表。",

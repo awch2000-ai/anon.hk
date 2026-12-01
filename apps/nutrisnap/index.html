@@ -1657,21 +1657,46 @@
                 }
             };
 
+            const candidateModels = Array.from(new Set([
+                selectedModel,
+                'gemini-3.8-flash',
+                'gemini-3.6-flash',
+                'gemini-3.5-flash-lite',
+                'gemini-4-hydrogen'
+            ]));
+
+            let usedModel = selectedModel;
+
             try {
-                const response = await fetchWithRetry(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
+                let result = null;
+                let lastErrMsg = '';
 
-                const result = await response.json().catch(() => ({}));
+                for (const modelCandidate of candidateModels) {
+                    usedModel = modelCandidate;
+                    const candidateUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelCandidate)}:generateContent?key=${encodeURIComponent(effectiveApiKey)}`;
+                    const response = await fetchWithRetry(candidateUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    }, 2);
 
-                if (!response.ok) {
-                    const apiErrMsg = result?.error?.message || `HTTP 錯誤 (${response.status})`;
-                    if (response.status === 400 || response.status === 401 || response.status === 403) {
-                        openApiConfigModal(`API 驗證失敗 (${apiErrMsg})。請輸入有效嘅 Gemini API Key 或切換可用模型後再試！`);
+                    const resJson = await response.json().catch(() => ({}));
+
+                    if (response.ok) {
+                        result = resJson;
+                        break;
                     }
-                    throw new Error(apiErrMsg);
+
+                    lastErrMsg = resJson?.error?.message || `HTTP 錯誤 (${response.status})`;
+
+                    if (response.status === 400 || response.status === 401 || response.status === 403) {
+                        openApiConfigModal(`API 驗證失敗 (${lastErrMsg})。請輸入有效嘅 Gemini API Key 或切換可用模型後再試！`);
+                        throw new Error(lastErrMsg);
+                    }
+                }
+
+                if (!result) {
+                    throw new Error(`所有備用模型暫時忙碌：${lastErrMsg}`);
                 }
 
                 let jsonText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
@@ -1686,11 +1711,11 @@
 
                 const parsed = JSON.parse(jsonText);
                 populateAnalysisResult(parsed);
-                showToast('✨ Gemini 分析完成！確認數值後可儲存記錄');
+                showToast(usedModel === selectedModel ? '✨ Gemini 分析完成！確認數值後可儲存記錄' : `✨ 已自動切換至 ${usedModel} 完成分析！`);
             } catch (err) {
                 console.error('Gemini API Error:', err);
                 const errDetail = err.message || '未知網絡或 API 錯誤';
-                setText('apiErrorText', `${errDetail} （目前使用模型：${selectedModel}）`);
+                setText('apiErrorText', `${errDetail} （嘗試模型：${usedModel}）`);
                 showEl('apiErrorBanner');
                 showToast('AI 分析未能完成，請檢查 API Key 或模型設定', 'error');
             } finally {

@@ -1,88 +1,240 @@
 <!DOCTYPE html>
-<html lang="zh-HK" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>anon.hk — Tools Hub</title>
+  <title>ANON HONG KONG — Official Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Noto Sans TC"', 'sans-serif']
+          },
           colors: {
-            surface: '#0f172a',
-            card: '#1e293b',
-            accent: '#38bdf8'
+            ivory: '#FAF9F6',
+            ink: '#111111',
+            anonpink: '#FF8899',
+            vault: '#0B1120',
+            vaultcard: '#162032'
           }
         }
       }
     };
   </script>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; }
-    .glass { background: rgba(30, 41, 59, 0.72); backdrop-filter: blur(12px); }
+    html { scroll-behavior: smooth; }
+    .tracking-editorial { letter-spacing: 0.22em; }
+    .garment-card:hover .garment-art { transform: scale(1.03); }
+    .no-select { user-select: none; -webkit-user-select: none; }
   </style>
 </head>
-<body class="bg-surface text-slate-100 min-h-screen flex flex-col">
+<body class="bg-ivory text-ink font-sans antialiased selection:bg-anonpink/40">
 
-  <!-- Top Bar -->
-  <header class="sticky top-0 z-30 glass border-b border-slate-800">
-    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-lg">⚡</div>
-        <div>
-          <h1 class="font-bold text-lg tracking-tight leading-none">anon.hk</h1>
-          <p class="text-xs text-slate-400 mt-0.5">Personal Web Tools</p>
+  <!-- ==================== PUBLIC STOREFRONT: ANON HONG KONG ==================== -->
+  <div id="storefront">
+    <!-- Announcement Bar -->
+    <div class="bg-ink text-ivory text-[10px] sm:text-[11px] tracking-editorial uppercase text-center py-2.5 px-4">
+      AW26 "LOST IN HARBOUR" COLLECTION — COMPLIMENTARY SHIPPING TO LONDON &amp; TOKYO
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-ivory/90 backdrop-blur-md border-b border-black/10">
+      <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
+        <nav class="hidden sm:flex items-center gap-7 text-xs tracking-editorial uppercase">
+          <a href="#collection" class="hover:text-anonpink transition">Collection</a>
+          <a href="#manifesto" class="hover:text-anonpink transition">Maison</a>
+        </nav>
+
+        <a href="#" class="text-center mx-auto sm:mx-0">
+          <span class="font-serif text-2xl sm:text-3xl font-semibold tracking-[0.18em] block leading-none">ANON HONG KONG</span>
+          <span class="text-[9px] tracking-[0.35em] uppercase text-black/50 block mt-1">London · Tokyo · Hong Kong</span>
+        </a>
+
+        <div class="hidden sm:flex items-center gap-6 text-xs tracking-editorial uppercase">
+          <button onclick="showStoreToast('Private Lookbook appointments are currently full.')" class="hover:text-anonpink transition">Stockists</button>
+          <button onclick="showStoreToast('Your shopping bag is currently empty.')" class="hover:text-anonpink transition">Bag (0)</button>
         </div>
       </div>
+    </header>
 
-      <div class="flex items-center gap-2">
-        <button id="refreshBtn" title="重新載入清單" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
-          ↻
-        </button>
-        <button id="openStudioBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition flex items-center gap-1.5">
-          <span>⚙️</span>
-          <span id="studioBtnLabel">Studio</span>
-        </button>
+    <!-- Hero Editorial -->
+    <section class="relative overflow-hidden border-b border-black/10">
+      <div class="max-w-6xl mx-auto px-5 py-20 sm:py-28 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <p class="text-[11px] tracking-editorial uppercase text-anonpink font-medium">Season 02 · Masquerade &amp; Rain</p>
+          <h1 class="font-serif text-5xl sm:text-7xl leading-[0.95] font-medium">
+            Too lost to stay.<br />
+            <span class="italic text-black/75">Too loud to fade.</span>
+          </h1>
+          <p class="text-sm text-black/65 max-w-md leading-relaxed">
+            Reinterpreting Tokyo street silhouettes for humid Victoria Harbour nights. Designed for spontaneous detours, stage lights, and unapologetic main-character energy.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#collection" class="px-7 py-3.5 bg-ink text-ivory text-xs tracking-editorial uppercase hover:bg-anonpink hover:text-ink transition">
+              Explore AW26
+            </a>
+            <button onclick="showStoreToast('You have been added to the AW26 private waitlist.')" class="px-7 py-3.5 border border-ink text-xs tracking-editorial uppercase hover:bg-ink hover:text-ivory transition">
+              Join Waitlist
+            </button>
+          </div>
+        </div>
+
+        <!-- Editorial Graphic Poster -->
+        <div class="lg:col-span-5">
+          <div class="aspect-[4/5] bg-ink text-ivory p-8 flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-anonpink/25 blur-2xl"></div>
+            <div class="flex justify-between items-start text-[10px] tracking-editorial uppercase text-white/60">
+              <span>LOOK 01 / 06</span>
+              <span>HKG — 22.3193° N</span>
+            </div>
+            <div class="my-auto text-center space-y-3">
+              <div class="inline-block border border-anonpink/70 px-4 py-1 text-[10px] tracking-[0.3em] text-anonpink uppercase">
+                Signature Edition
+              </div>
+              <p class="font-serif text-4xl sm:text-5xl tracking-[0.14em] leading-tight">
+                ANON<br/>HONG KONG
+              </p>
+              <p class="text-[11px] tracking-[0.25em] text-white/50 uppercase">Heavyweight Boxy Silhouette</p>
+            </div>
+            <div class="flex justify-between items-end text-[10px] tracking-editorial uppercase text-white/50 border-t border-white/15 pt-4">
+              <span>100% Cotton · 340GSM</span>
+              <span class="text-anonpink">Archive Only</span>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
+
+    <!-- Collection Grid -->
+    <section id="collection" class="max-w-6xl mx-auto px-5 py-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+        <div>
+          <p class="text-[11px] tracking-editorial uppercase text-black/45 mb-2">Capsule Release</p>
+          <h2 class="font-serif text-3xl sm:text-4xl">Selected Garments</h2>
+        </div>
+        <p class="text-xs text-black/50 tracking-wider uppercase">All pieces produced in strictly limited runs</p>
+      </div>
+
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-12"></div>
+    </section>
+
+    <!-- Manifesto -->
+    <section id="manifesto" class="bg-ink text-ivory py-24 px-5">
+      <div class="max-w-3xl mx-auto text-center space-y-6">
+        <p class="text-[11px] tracking-[0.3em] uppercase text-anonpink">The Maison</p>
+        <blockquote class="font-serif text-3xl sm:text-4xl italic leading-snug">
+          “Even if we lose our way between London, Tokyo, and Central, we might as well look iconic doing it.”
+        </blockquote>
+        <p class="text-xs text-white/55 tracking-wide leading-relaxed max-w-xl mx-auto">
+          Founded as an independent studio label, ANON HONG KONG bridges oversized livehouse streetwear with understated tailoring. Every piece is numbered, archived, and rarely restocked.
+        </p>
+      </div>
+    </section>
+
+    <!-- Footer (Secret Trigger on Copyright) -->
+    <footer class="border-t border-black/10 py-12 px-5 bg-ivory">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-[11px] tracking-editorial uppercase text-black/50">
+        <div class="flex items-center gap-6">
+          <button onclick="showStoreToast('Instagram: @anon.hongkong (Private)')" class="hover:text-ink transition">Instagram</button>
+          <button onclick="showStoreToast('Press inquiries: studio@anon.hk')" class="hover:text-ink transition">Press</button>
+          <button onclick="showStoreToast('Shipping worldwide from Hong Kong.')" class="hover:text-ink transition">Shipping</button>
+        </div>
+
+        <!-- SECRET TRIGGER: 點擊 3 下解鎖密碼視窗 -->
+        <p id="secretTrigger" class="no-select cursor-default hover:text-black/70 transition">
+          &copy; 2026 ANON HONG KONG
+        </p>
+      </div>
+    </footer>
+
+    <!-- Store Toast -->
+    <div id="storeToast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 hidden bg-ink text-ivory text-xs tracking-wider px-5 py-3 shadow-xl border border-white/15"></div>
+  </div>
+
+  <!-- ==================== PASSWORD GATE MODAL ==================== -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-ivory text-ink border border-black/15 w-full max-w-sm p-7 shadow-2xl space-y-5">
+      <div class="flex items-start justify-between">
+        <div>
+          <p class="text-[10px] tracking-[0.3em] uppercase text-anonpink font-semibold">Private Showroom</p>
+          <h3 class="font-serif text-2xl mt-1">Client Access</h3>
+        </div>
+        <button id="closeAuthBtn" class="text-black/40 hover:text-ink text-xl leading-none">&times;</button>
+      </div>
+
+      <form id="authForm" class="space-y-4">
+        <input
+          id="passcodeInput"
+          type="password"
+          autocomplete="off"
+          placeholder="Enter access key..."
+          class="w-full bg-white border border-black/20 px-3.5 py-2.5 text-sm focus:outline-none focus:border-ink"
+        />
+        <p id="authError" class="hidden text-xs text-rose-600"></p>
+        <button type="submit" class="w-full py-2.5 bg-ink text-ivory text-xs tracking-editorial uppercase hover:bg-anonpink hover:text-ink transition">
+          Enter
+        </button>
+      </form>
     </div>
-  </header>
+  </div>
 
-  <!-- Main Hub -->
-  <main class="max-w-5xl w-full mx-auto px-4 py-8 flex-1">
-    <!-- Search & Filter -->
-    <div class="flex flex-col sm:flex-row gap-3 mb-6">
-      <input
-        id="searchInput"
-        type="text"
-        placeholder="搜尋工具名稱或簡介..."
-        class="flex-1 bg-card border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-sky-400 placeholder-slate-500"
-      />
-      <div id="categoryBar" class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0"></div>
-    </div>
+  <!-- ==================== HIDDEN VAULT (YOUR TOOLS HUB + STUDIO) ==================== -->
+  <div id="vaultView" class="hidden fixed inset-0 z-40 bg-vault text-slate-100 overflow-y-auto flex flex-col">
+    <!-- Vault Header -->
+    <header class="sticky top-0 z-30 bg-vault/90 backdrop-blur-md border-b border-slate-800">
+      <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-anonpink/20 border border-anonpink/40 flex items-center justify-center text-base">⚡</div>
+          <div>
+            <h1 class="font-bold text-base tracking-tight leading-none">anon.hk Vault</h1>
+            <p class="text-[11px] text-slate-400 mt-0.5">Private Tools &amp; Studio</p>
+          </div>
+        </div>
 
-    <!-- Status Banner -->
-    <div id="statusBanner" class="hidden mb-6 px-4 py-3 rounded-xl text-sm border"></div>
+        <div class="flex items-center gap-2">
+          <button id="refreshBtn" title="重新載入" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">↻</button>
+          <button id="openStudioBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition flex items-center gap-1.5">
+            <span>⚙️</span>
+            <span id="studioBtnLabel">Studio</span>
+          </button>
+          <button id="lockVaultBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 transition">
+            鎖定返回
+          </button>
+        </div>
+      </div>
+    </header>
 
-    <!-- Apps Grid -->
-    <div id="appsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    <!-- Vault Main -->
+    <main class="max-w-5xl w-full mx-auto px-4 py-8 flex-1">
+      <div class="flex flex-col sm:flex-row gap-3 mb-6">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="搜尋工具名稱或簡介..."
+          class="flex-1 bg-vaultcard border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-anonpink placeholder-slate-500"
+        />
+        <div id="categoryBar" class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0"></div>
+      </div>
 
-    <!-- Empty State -->
-    <div id="emptyState" class="hidden text-center py-20 text-slate-500">
-      <p class="text-3xl mb-2">📭</p>
-      <p class="text-sm">暫時搵唔到符合條件嘅工具</p>
-    </div>
-  </main>
+      <div id="statusBanner" class="hidden mb-6 px-4 py-3 rounded-xl text-sm border"></div>
+      <div id="appsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
-  <footer class="border-t border-slate-800/80 py-5 text-center text-xs text-slate-500">
-    anon.hk · Zero-Build Static Hub
-  </footer>
+      <div id="emptyState" class="hidden text-center py-20 text-slate-500">
+        <p class="text-3xl mb-2">📭</p>
+        <p class="text-sm">暫時搵唔到符合條件嘅工具</p>
+      </div>
+    </main>
+  </div>
 
-  <!-- ==================== ADMIN STUDIO MODAL ==================== -->
-  <div id="studioModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-      <!-- Modal Header -->
+  <!-- ==================== STUDIO MODAL ==================== -->
+  <div id="studioModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 text-slate-100 border border-slate-700 rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
         <div>
           <h2 class="font-bold text-base">🚀 Site Studio（免入 GitHub 更新）</h2>
@@ -91,26 +243,24 @@
         <button id="closeStudioBtn" class="text-slate-400 hover:text-white text-xl leading-none px-2">&times;</button>
       </div>
 
-      <!-- Tabs -->
-      <div class="flex border-b border-slate-800 px-6 text-sm">
-        <button data-tab="upload" class="studio-tab py-3 px-4 border-b-2 border-sky-400 text-sky-400 font-medium">新增 / 更新工具</button>
-        <button data-tab="manage" class="studio-tab py-3 px-4 border-b-2 border-transparent text-slate-400 hover:text-slate-200">管理現有工具</button>
-        <button data-tab="settings" class="studio-tab py-3 px-4 border-b-2 border-transparent text-slate-400 hover:text-slate-200">GitHub 連線設定</button>
+      <div class="flex border-b border-slate-800 px-6 text-sm overflow-x-auto">
+        <button data-tab="upload" class="studio-tab py-3 px-4 border-b-2 border-anonpink text-anonpink font-medium whitespace-nowrap">新增 / 更新工具</button>
+        <button data-tab="manage" class="studio-tab py-3 px-4 border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap">管理現有工具</button>
+        <button data-tab="settings" class="studio-tab py-3 px-4 border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap">GitHub &amp; 密碼設定</button>
       </div>
 
-      <!-- Modal Body -->
       <div class="p-6 overflow-y-auto flex-1 space-y-5">
-        <!-- TAB 1: UPLOAD / UPDATE -->
+        <!-- TAB 1: UPLOAD -->
         <div id="tab-upload" class="tab-panel space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs text-slate-400 mb-1">工具名稱 *</label>
-              <input id="toolName" type="text" placeholder="例如：NutriSnap" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-sky-400" />
+              <input id="toolName" type="text" placeholder="例如：NutriSnap" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-anonpink" />
             </div>
             <div>
-              <label class="block text-xs text-slate-400 mb-1">網址代號 Slug *（英文/數字）</label>
-              <input id="toolSlug" type="text" placeholder="例如：nutrisnap" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-sky-400" />
-              <p class="text-[11px] text-slate-500 mt-1">部署路徑：<span id="pathPreview" class="text-sky-400">apps/slug/index.html</span></p>
+              <label class="block text-xs text-slate-400 mb-1">網址代號 Slug *</label>
+              <input id="toolSlug" type="text" placeholder="例如：nutrisnap" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-anonpink" />
+              <p class="text-[11px] text-slate-500 mt-1">部署路徑：<span id="pathPreview" class="text-anonpink">apps/slug/index.html</span></p>
             </div>
           </div>
 
@@ -127,18 +277,17 @@
 
           <div>
             <label class="block text-xs text-slate-400 mb-1">簡介 Description</label>
-            <input id="toolDesc" type="text" placeholder="一句話介紹呢個工具做乜..." class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+            <input id="toolDesc" type="text" placeholder="一句話介紹呢個工具..." class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
           </div>
 
-          <!-- File Dropzone -->
           <div>
             <label class="block text-xs text-slate-400 mb-1">上載 HTML 檔案，或直接貼上程式碼 *</label>
-            <div id="dropzone" class="border-2 border-dashed border-slate-700 hover:border-sky-400 rounded-xl p-4 text-center cursor-pointer transition bg-slate-800/40">
+            <div id="dropzone" class="border-2 border-dashed border-slate-700 hover:border-anonpink rounded-xl p-4 text-center cursor-pointer transition bg-slate-800/40">
               <input id="fileInput" type="file" accept=".html,.htm" class="hidden" />
-              <p class="text-sm text-slate-300">拖放 `.html` 檔到此處，或 <span class="text-sky-400 underline">揀選檔案</span></p>
+              <p class="text-sm text-slate-300">拖放 `.html` 檔到此處，或 <span class="text-anonpink underline">揀選檔案</span></p>
               <p id="fileInfo" class="text-xs text-slate-500 mt-1">未揀選檔案（亦可以直接喺下面貼上 HTML）</p>
             </div>
-            <textarea id="htmlCode" rows="6" placeholder="<!DOCTYPE html>..." class="mt-2 w-full bg-slate-950 border border-slate-700 rounded-lg p-3 text-xs font-mono text-slate-300 focus:outline-none focus:border-sky-400"></textarea>
+            <textarea id="htmlCode" rows="5" placeholder="<!DOCTYPE html>..." class="mt-2 w-full bg-slate-950 border border-slate-700 rounded-lg p-3 text-xs font-mono text-slate-300 focus:outline-none focus:border-anonpink"></textarea>
           </div>
 
           <div class="flex items-center justify-between pt-2">
@@ -146,76 +295,262 @@
               <input id="useFolderRouting" type="checkbox" checked class="rounded bg-slate-800 border-slate-600" />
               使用資料夾結構（<code>apps/slug/index.html</code>）
             </label>
-            <button id="publishBtn" class="px-5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition disabled:opacity-50">
+            <button id="publishBtn" class="px-5 py-2 rounded-xl bg-anonpink hover:opacity-90 text-ink font-semibold text-sm transition disabled:opacity-50">
               發佈到網站
             </button>
           </div>
         </div>
 
-        <!-- TAB 2: MANAGE EXISTING -->
+        <!-- TAB 2: MANAGE -->
         <div id="tab-manage" class="tab-panel hidden space-y-3">
-          <p class="text-xs text-slate-400">喺呢度可以直接修改清單或移除工具（會自動同步更新 <code>apps.json</code>）。</p>
+          <p class="text-xs text-slate-400">修改或移除現有工具（自動同步 <code>apps.json</code>）。</p>
           <div id="manageList" class="space-y-2"></div>
         </div>
 
-        <!-- TAB 3: SETTINGS -->
-        <div id="tab-settings" class="tab-panel hidden space-y-4">
-          <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 leading-relaxed">
-            Token 只會儲存喺你而家呢個瀏覽器嘅 <code>localStorage</code>，唔會上載去 GitHub。建議建立 <strong>Fine-grained PAT</strong>，權限只開 <code>anon.hk</code> 嘅 <strong>Contents: Read and write</strong>。
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label class="block text-xs text-slate-400 mb-1">GitHub Owner</label>
-              <input id="cfgOwner" type="text" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+        <!-- TAB 3: SETTINGS & PASSWORD -->
+        <div id="tab-settings" class="tab-panel hidden space-y-5">
+          <div class="space-y-3">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">1. GitHub API 連線</h3>
+            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 leading-relaxed">
+              Token 只儲存在你本機瀏覽器 <code>localStorage</code>。請用 Fine-grained PAT（只開 <code>anon.hk</code> 嘅 <strong>Contents: Read and write</strong>）。
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Owner</label>
+                <input id="cfgOwner" type="text" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Repo</label>
+                <input id="cfgRepo" type="text" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Branch</label>
+                <input id="cfgBranch" type="text" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+              </div>
             </div>
             <div>
-              <label class="block text-xs text-slate-400 mb-1">Repo 名稱</label>
-              <input id="cfgRepo" type="text" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+              <label class="block text-xs text-slate-400 mb-1">Personal Access Token (PAT)</label>
+              <input id="cfgToken" type="password" placeholder="github_pat_..." class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono" />
             </div>
-            <div>
-              <label class="block text-xs text-slate-400 mb-1">Branch</label>
-              <input id="cfgBranch" type="text" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+            <div class="flex items-center justify-between">
+              <button id="clearCfgBtn" class="px-3 py-1.5 rounded-lg text-xs text-rose-400 hover:bg-rose-500/10">清除本地 Token</button>
+              <button id="saveCfgBtn" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-xs">儲存並測試連線</button>
             </div>
           </div>
 
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">GitHub Personal Access Token (PAT)</label>
-            <input id="cfgToken" type="password" placeholder="github_pat_..." class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono" />
-          </div>
+          <hr class="border-slate-800" />
 
-          <div class="flex items-center justify-between pt-2">
-            <button id="clearCfgBtn" class="px-3 py-2 rounded-lg text-xs text-rose-400 hover:bg-rose-500/10 transition">清除本地 Token</button>
-            <button id="saveCfgBtn" class="px-5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition">儲存並測試連線</button>
+          <div class="space-y-3">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">2. 更改解鎖密碼（SHA-256 自動寫入 index.html）</h3>
+            <p class="text-xs text-slate-400">設定新密碼後會自動轉成 SHA-256 雜湊並推送去 <code>index.html</code>，唔會明文留低密碼。</p>
+            <div class="flex gap-2">
+              <input id="newPasscodeInput" type="password" placeholder="輸入新密碼..." class="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+              <button id="updatePasscodeBtn" class="px-4 py-2 rounded-xl bg-anonpink text-ink font-semibold text-xs whitespace-nowrap hover:opacity-90">更新密碼</button>
+            </div>
           </div>
         </div>
 
-        <!-- Studio Log Output -->
         <div id="studioLog" class="hidden text-xs px-3.5 py-2.5 rounded-lg border"></div>
       </div>
     </div>
   </div>
 
   <script>
-    // ==================== CONFIG & STATE ====================
-    const DEFAULT_CFG = {
-      owner: 'awch2000-ai',
-      repo: 'anon.hk',
-      branch: 'main',
-      token: ''
+    // ==================== AUTH CONFIG (DO NOT REMOVE MARKERS) ====================
+    /*__AUTH_START__*/
+    const ACCESS_CONFIG = { sha256: "", fallback: "anontokyo" };
+    /*__AUTH_END__*/
+
+    // ==================== STOREFRONT MOCK CATALOG ====================
+    const PRODUCTS = [
+      {
+        code: 'AHK-01',
+        name: 'ANON HONG KONG Boxy Tee',
+        color: 'Sakura Pink / Ink',
+        price: 'HK$ 680',
+        tag: 'SOLD OUT',
+        bg: 'bg-[#FF8899]/20',
+        accent: 'text-[#111]',
+        print: 'ANON\nHONG KONG'
+      },
+      {
+        code: 'AHK-02',
+        name: '“NOT RUNNING AWAY” Heavy Hoodie',
+        color: 'Washed Charcoal',
+        price: 'HK$ 1,480',
+        tag: 'SOLD OUT',
+        bg: 'bg-[#1a1a1a]',
+        accent: 'text-[#FAF9F6]',
+        print: 'LONDON →\nHONG KONG'
+      },
+      {
+        code: 'AHK-03',
+        name: 'RiNG Matcha Mohair Cardigan',
+        color: 'Muted Sage',
+        price: 'HK$ 1,890',
+        tag: 'WAITLIST',
+        bg: 'bg-[#dce3d8]',
+        accent: 'text-[#1f2920]',
+        print: '03 / KNIT\nARCHIVE'
+      },
+      {
+        code: 'AHK-04',
+        name: 'Masquerade Silk Neck Scarf',
+        color: 'Midnight / Crimson',
+        price: 'HK$ 920',
+        tag: 'LIMITED 5',
+        bg: 'bg-[#140d12]',
+        accent: 'text-[#FF8899]',
+        print: 'AVE · HK\nSILK 100%'
+      },
+      {
+        code: 'AHK-05',
+        name: 'Livehouse Tech Sling Bag',
+        color: 'Matte Nylon Black',
+        price: 'HK$ 1,250',
+        tag: 'SOLD OUT',
+        bg: 'bg-[#e8e6e1]',
+        accent: 'text-[#111]',
+        print: 'UTILITY\nSERIES 02'
+      },
+      {
+        code: 'AHK-06',
+        name: 'Harbour Rain Trench Coat',
+        color: 'Stone Gabardine',
+        price: 'HK$ 3,600',
+        tag: 'ARCHIVE',
+        bg: 'bg-[#d8d1c5]',
+        accent: 'text-[#222]',
+        print: 'MAIGO\nOUTERWEAR'
+      }
+    ];
+
+    const $ = (id) => document.getElementById(id);
+
+    function renderStorefront() {
+      $('productGrid').innerHTML = PRODUCTS.map((p) => `
+        <article class="garment-card group cursor-pointer" onclick="showStoreToast('${p.name} — Currently ${p.tag}.')">
+          <div class="aspect-[4/5] ${p.bg} ${p.accent} p-6 flex flex-col justify-between overflow-hidden relative mb-4 border border-black/5">
+            <div class="flex justify-between items-center text-[10px] tracking-editorial uppercase opacity-60">
+              <span>${p.code}</span>
+              <span class="px-2 py-0.5 border border-current">${p.tag}</span>
+            </div>
+            <div class="garment-art transition duration-500 my-auto text-center">
+              <p class="font-serif text-2xl sm:text-3xl tracking-[0.16em] whitespace-pre-line leading-snug">${p.print}</p>
+            </div>
+            <div class="text-[10px] tracking-editorial uppercase opacity-50 flex justify-between">
+              <span>AW26</span>
+              <span>ANON HK</span>
+            </div>
+          </div>
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-medium group-hover:text-anonpink transition">${p.name}</h3>
+              <p class="text-xs text-black/50 mt-0.5">${p.color}</p>
+            </div>
+            <span class="text-xs tracking-wider text-black/75 shrink-0">${p.price}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    let toastTimer;
+    function showStoreToast(msg) {
+      const el = $('storeToast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    // ==================== SECRET TRIGGER & PASSWORD GATE ====================
+    let tapCount = 0;
+    let tapTimer;
+
+    function openAuthModal() {
+      if (sessionStorage.getItem('anon_hk_unlocked') === '1') {
+        enterVault();
+        return;
+      }
+      $('passcodeInput').value = '';
+      $('authError').classList.add('hidden');
+      $('authModal').classList.remove('hidden');
+      setTimeout(() => $('passcodeInput').focus(), 50);
+    }
+
+    // Trigger 1: 點擊頁尾 © 2026 ANON HONG KONG 三下
+    $('secretTrigger').addEventListener('click', () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      if (tapCount >= 3) {
+        tapCount = 0;
+        openAuthModal();
+      } else {
+        tapTimer = setTimeout(() => (tapCount = 0), 1200);
+      }
+    });
+
+    // Trigger 2: 鍵盤快捷鍵 Ctrl + Shift + A (或 Cmd + Shift + A)
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        openAuthModal();
+      }
+    });
+
+    $('closeAuthBtn').onclick = () => $('authModal').classList.add('hidden');
+
+    async function sha256Hex(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    $('authForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const input = $('passcodeInput').value;
+      let valid = false;
+
+      if (ACCESS_CONFIG.sha256) {
+        const hash = await sha256Hex(input);
+        valid = hash === ACCESS_CONFIG.sha256;
+      } else {
+        valid = input === ACCESS_CONFIG.fallback;
+      }
+
+      if (valid) {
+        sessionStorage.setItem('anon_hk_unlocked', '1');
+        $('authModal').classList.add('hidden');
+        enterVault();
+      } else {
+        $('authError').textContent = 'Invalid access key.';
+        $('authError').classList.remove('hidden');
+        $('passcodeInput').select();
+      }
     };
+
+    function enterVault() {
+      $('vaultView').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      updateStudioStatusUI();
+      loadApps();
+    }
+
+    $('lockVaultBtn').onclick = () => {
+      sessionStorage.removeItem('anon_hk_unlocked');
+      $('vaultView').classList.add('hidden');
+      $('studioModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    };
+
+    // ==================== VAULT & GITHUB STUDIO LOGIC ====================
+    const DEFAULT_CFG = { owner: 'awch2000-ai', repo: 'anon.hk', branch: 'main', token: '' };
     const STORAGE_KEY = 'anon_hk_studio_cfg_v1';
     let appsData = [];
     let selectedCategory = 'All';
 
-    const $ = (id) => document.getElementById(id);
-
     function getCfg() {
-      try {
-        return { ...DEFAULT_CFG, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') };
-      } catch {
-        return { ...DEFAULT_CFG };
-      }
+      try { return { ...DEFAULT_CFG, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') }; }
+      catch { return { ...DEFAULT_CFG }; }
     }
 
     function saveCfg(cfg) {
@@ -223,7 +558,6 @@
       updateStudioStatusUI();
     }
 
-    // ==================== UTF-8 SAFE BASE64 ====================
     function toBase64(str) {
       const bytes = new TextEncoder().encode(str);
       let bin = '';
@@ -237,10 +571,9 @@
       return new TextDecoder().decode(bytes);
     }
 
-    // ==================== GITHUB REST API ====================
     async function ghRequest(path, options = {}) {
       const cfg = getCfg();
-      if (!cfg.token) throw new Error('未設定 GitHub Token，請先去「GitHub 連線設定」填入 PAT。');
+      if (!cfg.token) throw new Error('未設定 GitHub Token，請先去「GitHub & 密碼設定」填入 PAT。');
       const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/${path}`;
       const res = await fetch(url, {
         ...options,
@@ -260,9 +593,8 @@
 
     async function ghGetFile(filePath) {
       const cfg = getCfg();
-      try {
-        return await ghRequest(`contents/${filePath}?ref=${cfg.branch}`);
-      } catch (e) {
+      try { return await ghRequest(`contents/${filePath}?ref=${cfg.branch}`); }
+      catch (e) {
         if (String(e.message).includes('Not Found') || String(e.message).includes('404')) return null;
         throw e;
       }
@@ -271,16 +603,9 @@
     async function ghPutFile(filePath, contentStr, message) {
       const cfg = getCfg();
       const existing = await ghGetFile(filePath);
-      const body = {
-        message,
-        content: toBase64(contentStr),
-        branch: cfg.branch
-      };
+      const body = { message, content: toBase64(contentStr), branch: cfg.branch };
       if (existing && existing.sha) body.sha = existing.sha;
-      return ghRequest(`contents/${filePath}`, {
-        method: 'PUT',
-        body: JSON.stringify(body)
-      });
+      return ghRequest(`contents/${filePath}`, { method: 'PUT', body: JSON.stringify(body) });
     }
 
     async function ghDeleteFile(filePath, message) {
@@ -289,16 +614,10 @@
       if (!existing) return;
       return ghRequest(`contents/${filePath}`, {
         method: 'DELETE',
-        body: JSON.stringify({
-          message,
-          sha: existing.sha,
-          branch: cfg.branch
-        })
+        body: JSON.stringify({ message, sha: existing.sha, branch: cfg.branch })
       });
     }
 
-    // ==================== NORMALIZE APPS.JSON ====================
-    // 兼容不同欄位寫法（title/name, url/path/link, desc/description）
     function normalizeApp(item, idx) {
       const url = item.url || item.path || item.link || '#';
       const name = item.name || item.title || `App ${idx + 1}`;
@@ -315,7 +634,6 @@
 
     async function loadApps() {
       try {
-        // 如果已登入 Studio，優先從 GitHub API 拎最新 apps.json（避開 Pages 1分鐘快取）
         const cfg = getCfg();
         let raw;
         if (cfg.token) {
@@ -328,6 +646,7 @@
         }
         const list = Array.isArray(raw) ? raw : (raw.apps || []);
         appsData = list.map(normalizeApp);
+        $('statusBanner').classList.add('hidden');
         renderCategories();
         renderApps();
         renderManageList();
@@ -336,22 +655,17 @@
       }
     }
 
-    // ==================== RENDER UI ====================
     function renderCategories() {
       const cats = ['All', ...new Set(appsData.map((a) => a.category).filter(Boolean))];
       $('categoryBar').innerHTML = cats.map((cat) => {
         const active = cat === selectedCategory;
         return `<button data-cat="${cat}" class="cat-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium transition ${
-          active ? 'bg-sky-500 text-slate-950' : 'bg-card text-slate-300 hover:bg-slate-700 border border-slate-700/70'
+          active ? 'bg-anonpink text-ink' : 'bg-vaultcard text-slate-300 hover:bg-slate-700 border border-slate-700/70'
         }">${cat}</button>`;
       }).join('');
 
       document.querySelectorAll('.cat-btn').forEach((btn) => {
-        btn.onclick = () => {
-          selectedCategory = btn.dataset.cat;
-          renderCategories();
-          renderApps();
-        };
+        btn.onclick = () => { selectedCategory = btn.dataset.cat; renderCategories(); renderApps(); };
       });
     }
 
@@ -365,20 +679,18 @@
 
       $('emptyState').classList.toggle('hidden', filtered.length > 0);
       $('appsGrid').innerHTML = filtered.map((app) => `
-        <a href="${app.url}" class="group block bg-card hover:bg-slate-800/90 border border-slate-700/70 hover:border-sky-400/60 rounded-2xl p-5 transition duration-200 flex flex-col justify-between">
+        <a href="${app.url}" class="group block bg-vaultcard hover:bg-slate-800/90 border border-slate-700/70 hover:border-anonpink/60 rounded-2xl p-5 transition flex flex-col justify-between">
           <div>
             <div class="flex items-start justify-between gap-3 mb-3">
-              <div class="w-11 h-11 rounded-xl bg-slate-800 group-hover:bg-sky-500/15 border border-slate-700 flex items-center justify-center text-2xl transition">
-                ${app.icon}
-              </div>
+              <div class="w-11 h-11 rounded-xl bg-slate-800 group-hover:bg-anonpink/15 border border-slate-700 flex items-center justify-center text-2xl transition">${app.icon}</div>
               <span class="text-[11px] px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700/80">${app.category}</span>
             </div>
-            <h3 class="font-semibold text-base text-slate-100 group-hover:text-sky-300 transition">${app.name}</h3>
+            <h3 class="font-semibold text-base text-slate-100 group-hover:text-anonpink transition">${app.name}</h3>
             <p class="text-xs text-slate-400 mt-1.5 line-clamp-2 leading-relaxed">${app.desc || '點擊開啟工具'}</p>
           </div>
           <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-500">
             <span class="font-mono truncate">${app.url}</span>
-            <span class="group-hover:translate-x-1 transition text-sky-400">開啟 →</span>
+            <span class="group-hover:translate-x-1 transition text-anonpink">開啟 →</span>
           </div>
         </a>
       `).join('');
@@ -416,29 +728,27 @@
           $('useFolderRouting').checked = !app.url.endsWith('.html');
           updatePathPreview();
           switchTab('upload');
-          showStudioLog('已載入工具資料：如果你想改程式碼，可以貼上或拖放新 HTML 檔；如果只改文字資料，可以直接按發佈。', 'info');
+          showStudioLog('已載入工具資料：可直接修改文字或貼上新 HTML 後發佈。', 'info');
         };
       });
 
       document.querySelectorAll('[data-del]').forEach((btn) => {
         btn.onclick = async () => {
           const app = appsData[Number(btn.dataset.del)];
-          if (!confirm(`確定要從網站移除「${app.name}」？`)) return;
-          const alsoDeleteFile = confirm('要唔要順便喺 GitHub Repo 刪除埋佢嘅 HTML 檔案？\n（按「確定」連檔刪除，按「取消」只從清單隱藏）');
+          if (!confirm(`確定要移除「${app.name}」？`)) return;
+          const alsoDeleteFile = confirm('順便喺 GitHub 刪除佢嘅 HTML 檔？（按「取消」只從清單隱藏）');
           try {
             showStudioLog('正在同步刪除...', 'info');
             const updated = appsData.filter((a) => a.id !== app.id);
-            await ghPutFile('apps.json', JSON.stringify(updated, null, 2), `Remove ${app.name} from apps.json`);
+            await ghPutFile('apps.json', JSON.stringify(updated, null, 2), `Remove ${app.name}`);
             if (alsoDeleteFile) {
               let targetPath = app.url.replace(/^(\.\/|\/)/, '');
               if (targetPath.endsWith('/')) targetPath += 'index.html';
               await ghDeleteFile(targetPath, `Delete ${targetPath}`);
             }
             appsData = updated;
-            renderCategories();
-            renderApps();
-            renderManageList();
-            showStudioLog(`已移除「${app.name}」！（GitHub Pages 約 30–60 秒後全球生效）`, 'success');
+            renderCategories(); renderApps(); renderManageList();
+            showStudioLog(`已移除「${app.name}」！`, 'success');
           } catch (e) {
             showStudioLog(`刪除失敗：${e.message}`, 'error');
           }
@@ -446,29 +756,24 @@
       });
     }
 
-    // ==================== STUDIO ACTIONS ====================
     function updatePathPreview() {
       const slug = ($('toolSlug').value.trim() || 'slug').toLowerCase().replace(/[^a-z0-9-_]/g, '-');
-      const isFolder = $('useFolderRouting').checked;
-      $('pathPreview').textContent = isFolder ? `apps/${slug}/index.html` : `apps/${slug}.html`;
+      $('pathPreview').textContent = $('useFolderRouting').checked ? `apps/${slug}/index.html` : `apps/${slug}.html`;
     }
 
     $('toolSlug').addEventListener('input', updatePathPreview);
     $('useFolderRouting').addEventListener('change', updatePathPreview);
 
-    // Drag & Drop HTML
     const dropzone = $('dropzone');
     dropzone.onclick = () => $('fileInput').click();
-    dropzone.ondragover = (e) => { e.preventDefault(); dropzone.classList.add('border-sky-400'); };
-    dropzone.ondragleave = () => dropzone.classList.remove('border-sky-400');
+    dropzone.ondragover = (e) => { e.preventDefault(); dropzone.classList.add('border-anonpink'); };
+    dropzone.ondragleave = () => dropzone.classList.remove('border-anonpink');
     dropzone.ondrop = (e) => {
       e.preventDefault();
-      dropzone.classList.remove('border-sky-400');
+      dropzone.classList.remove('border-anonpink');
       if (e.dataTransfer.files[0]) handleFileSelect(e.dataTransfer.files[0]);
     };
-    $('fileInput').onchange = (e) => {
-      if (e.target.files[0]) handleFileSelect(e.target.files[0]);
-    };
+    $('fileInput').onchange = (e) => { if (e.target.files[0]) handleFileSelect(e.target.files[0]); };
 
     function handleFileSelect(file) {
       const reader = new FileReader();
@@ -485,7 +790,6 @@
       reader.readAsText(file);
     }
 
-    // Publish Tool
     $('publishBtn').onclick = async () => {
       const name = $('toolName').value.trim();
       const slug = $('toolSlug').value.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '-');
@@ -495,17 +799,13 @@
       const html = $('htmlCode').value;
       const isFolder = $('useFolderRouting').checked;
 
-      if (!name || !slug) {
-        return showStudioLog('請填寫「工具名稱」同「網址代號 Slug」。', 'error');
-      }
+      if (!name || !slug) return showStudioLog('請填寫「工具名稱」同「網址代號 Slug」。', 'error');
 
       const filePath = isFolder ? `apps/${slug}/index.html` : `apps/${slug}.html`;
       const appUrl = isFolder ? `./apps/${slug}/` : `./apps/${slug}.html`;
       const existingIdx = appsData.findIndex((a) => a.id === slug);
 
-      if (!html.trim() && existingIdx === -1) {
-        return showStudioLog('新增工具必須上載或貼上 HTML 程式碼。', 'error');
-      }
+      if (!html.trim() && existingIdx === -1) return showStudioLog('新增工具必須上載或貼上 HTML 程式碼。', 'error');
 
       $('publishBtn').disabled = true;
       try {
@@ -513,7 +813,6 @@
           showStudioLog(`1/2 正在上載 ${filePath}...`, 'info');
           await ghPutFile(filePath, html, `${existingIdx >= 0 ? 'Update' : 'Add'} tool: ${name}`);
         }
-
         showStudioLog('2/2 正在更新 apps.json...', 'info');
         const newEntry = { id: slug, name, desc, icon, category, url: appUrl };
         const updated = [...appsData];
@@ -521,14 +820,11 @@
         else updated.unshift(newEntry);
 
         await ghPutFile('apps.json', JSON.stringify(updated, null, 2), `Update apps.json for ${name}`);
-
         appsData = updated;
-        renderCategories();
-        renderApps();
-        renderManageList();
+        renderCategories(); renderApps(); renderManageList();
         $('htmlCode').value = '';
         $('fileInfo').textContent = '發佈完成！';
-        showStudioLog(`✅「${name}」已成功推送到 GitHub！GitHub Pages 大約 30–60 秒內完成部署。`, 'success');
+        showStudioLog(`✅「${name}」已推送到 GitHub（約 30–60 秒生效）。`, 'success');
       } catch (e) {
         showStudioLog(`發佈失敗：${e.message}`, 'error');
       } finally {
@@ -536,7 +832,6 @@
       }
     };
 
-    // Settings
     $('saveCfgBtn').onclick = async () => {
       const cfg = {
         owner: $('cfgOwner').value.trim() || DEFAULT_CFG.owner,
@@ -548,7 +843,7 @@
       try {
         showStudioLog('正在測試 GitHub 連線...', 'info');
         const repoInfo = await ghRequest('');
-        showStudioLog(`✅ 連線成功！已連接到 ${repoInfo.full_name}（權限：${repoInfo.permissions?.push ? '可寫入' : '唯讀'}）`, 'success');
+        showStudioLog(`✅ 連線成功：${repoInfo.full_name}（${repoInfo.permissions?.push ? '可寫入' : '唯讀'}）`, 'success');
         loadApps();
       } catch (e) {
         showStudioLog(`連線失敗：${e.message}`, 'error');
@@ -562,12 +857,32 @@
       showStudioLog('已清除本地 Token。', 'info');
     };
 
-    // ==================== HELPERS & EVENTS ====================
+    // 一鍵改密碼並加密寫入 index.html
+    $('updatePasscodeBtn').onclick = async () => {
+      const newPass = $('newPasscodeInput').value.trim();
+      if (newPass.length < 4) return showStudioLog('新密碼最少需要 4 個字元。', 'error');
+      try {
+        showStudioLog('正在產生 SHA-256 雜湊並更新 index.html...', 'info');
+        const hash = await sha256Hex(newPass);
+        const file = await ghGetFile('index.html');
+        if (!file) throw new Error('搵唔到 index.html');
+        const currentHtml = fromBase64(file.content);
+        const replacement = `/*__AUTH_START__*/\n    const ACCESS_CONFIG = { sha256: "${hash}", fallback: "" };\n    /*__AUTH_END__*/`;
+        const updatedHtml = currentHtml.replace(/\/\*__AUTH_START__\*\/[\s\S]*?\/\*__AUTH_END__\*\//, replacement);
+        if (updatedHtml === currentHtml) throw new Error('未能定位 index.html 入面嘅密碼設定區塊');
+        await ghPutFile('index.html', updatedHtml, 'Update vault access hash');
+        ACCESS_CONFIG.sha256 = hash;
+        ACCESS_CONFIG.fallback = '';
+        $('newPasscodeInput').value = '';
+        showStudioLog('✅ 密碼已加密更新並推送到 GitHub！（約 1 分鐘後全網生效）', 'success');
+      } catch (e) {
+        showStudioLog(`更新密碼失敗：${e.message}`, 'error');
+      }
+    };
+
     function showBanner(msg, type = 'info') {
       const el = $('statusBanner');
-      el.className = `mb-6 px-4 py-3 rounded-xl text-sm border ${
-        type === 'error' ? 'bg-rose-500/10 border-rose-500/30 text-rose-300' : 'bg-sky-500/10 border-sky-500/30 text-sky-200'
-      }`;
+      el.className = `mb-6 px-4 py-3 rounded-xl text-sm border ${type === 'error' ? 'bg-rose-500/10 border-rose-500/30 text-rose-300' : 'bg-sky-500/10 border-sky-500/30 text-sky-200'}`;
       el.textContent = msg;
       el.classList.remove('hidden');
     }
@@ -587,11 +902,9 @@
     function switchTab(name) {
       document.querySelectorAll('.studio-tab').forEach((t) => {
         const active = t.dataset.tab === name;
-        t.className = `studio-tab py-3 px-4 border-b-2 font-medium ${active ? 'border-sky-400 text-sky-400' : 'border-transparent text-slate-400 hover:text-slate-200'}`;
+        t.className = `studio-tab py-3 px-4 border-b-2 font-medium whitespace-nowrap ${active ? 'border-anonpink text-anonpink' : 'border-transparent text-slate-400 hover:text-slate-200'}`;
       });
-      document.querySelectorAll('.tab-panel').forEach((p) => {
-        p.classList.toggle('hidden', p.id !== `tab-${name}`);
-      });
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('hidden', p.id !== `tab-${name}`));
     }
 
     function fillCfgInputs() {
@@ -604,14 +917,10 @@
     }
 
     function updateStudioStatusUI() {
-      const cfg = getCfg();
-      $('studioBtnLabel').textContent = cfg.token ? 'Studio ●' : 'Studio';
+      $('studioBtnLabel').textContent = getCfg().token ? 'Studio ●' : 'Studio';
     }
 
-    document.querySelectorAll('.studio-tab').forEach((t) => {
-      t.onclick = () => switchTab(t.dataset.tab);
-    });
-
+    document.querySelectorAll('.studio-tab').forEach((t) => (t.onclick = () => switchTab(t.dataset.tab)));
     $('openStudioBtn').onclick = () => {
       fillCfgInputs();
       $('studioLog').classList.add('hidden');
@@ -622,9 +931,8 @@
     $('searchInput').addEventListener('input', renderApps);
     $('refreshBtn').onclick = loadApps;
 
-    // Init
-    updateStudioStatusUI();
-    loadApps();
+    // Init Storefront
+    renderStorefront();
   </script>
 </body>
 </html>

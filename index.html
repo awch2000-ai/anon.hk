@@ -6,14 +6,14 @@
   <title>ANON HONG KONG — 官方旗艦店</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            serif: ['"Cormorant Garamond"', '"Noto Serif TC"', 'Georgia', 'serif'],
+            serif: ['"Cormorant Garamond"', '"Noto Serif JP"', '"Noto Serif TC"', 'Georgia', 'serif'],
             sans: ['"Noto Sans TC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
           },
           colors: {
@@ -138,7 +138,7 @@
       <div class="max-w-3xl mx-auto text-center space-y-6">
         <p class="text-[11px] tracking-[0.3em] text-anonpink">品牌理念</p>
         <blockquote class="font-serif text-2xl sm:text-4xl leading-relaxed">
-          「迷子でもいい、<br class="hidden sm:inline" />迷子でも進め。」
+          「迷子でもいい、迷子でも進め。」
         </blockquote>
         <p class="text-xs text-white/60 tracking-wide leading-relaxed max-w-xl mx-auto">
           作為獨立工作室品牌，ANON HONG KONG 將 Livehouse 嘅寬鬆街頭輪廓與內斂剪裁結合。每一件單品均附獨立編號，極少補貨。
@@ -209,6 +209,7 @@
           <button id="openStudioBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition flex items-center gap-1.5">
             <span>⚙️</span>
             <span id="studioBtnLabel">Studio</span>
+            <span id="studioDot" class="hidden w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]"></span>
           </button>
           <button id="lockVaultBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 transition">
             鎖定返回
@@ -258,6 +259,17 @@
       <div class="p-6 overflow-y-auto flex-1 space-y-5">
         <!-- TAB 1: UPLOAD -->
         <div id="tab-upload" class="tab-panel space-y-4">
+          <!-- Gemini 自動生成列 -->
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-anonpink/10 border border-anonpink/30">
+            <div class="text-xs text-slate-300">
+              <span class="font-semibold text-anonpink">✨ AI 風格統一助手</span>
+              <span class="hidden sm:inline text-slate-400"> — 根據程式碼與現有清單自動生成名稱及簡介</span>
+            </div>
+            <button id="aiGenBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-anonpink hover:opacity-90 text-ink font-semibold text-xs whitespace-nowrap transition disabled:opacity-50">
+              ✨ 自動生成
+            </button>
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs text-slate-400 mb-1">工具名稱 *</label>
@@ -316,9 +328,9 @@
         <!-- TAB 3: SETTINGS & PASSWORD -->
         <div id="tab-settings" class="tab-panel hidden space-y-5">
           <div class="space-y-3">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">1. GitHub API 連線</h3>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">1. GitHub &amp; Gemini API 連線</h3>
             <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 leading-relaxed">
-              Token 只儲存在你本機瀏覽器 <code>localStorage</code>。請用 Fine-grained PAT（只開 <code>anon.hk</code> 嘅 <strong>Contents: Read and write</strong>）。
+              所有 Token / API Key 只儲存在你本機瀏覽器 <code>localStorage</code>。GitHub 請用 Fine-grained PAT（只開 <code>anon.hk</code> 嘅 <strong>Contents: Read and write</strong>）。
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
@@ -335,11 +347,15 @@
               </div>
             </div>
             <div>
-              <label class="block text-xs text-slate-400 mb-1">Personal Access Token (PAT)</label>
+              <label class="block text-xs text-slate-400 mb-1">GitHub Personal Access Token (PAT)</label>
               <input id="cfgToken" type="password" placeholder="github_pat_..." class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono" />
             </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Gemini API Key（用於自動生成工具名稱與簡介）</label>
+              <input id="cfgGeminiKey" type="password" placeholder="AIzaSy..." class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono" />
+            </div>
             <div class="flex items-center justify-between">
-              <button id="clearCfgBtn" class="px-3 py-1.5 rounded-lg text-xs text-rose-400 hover:bg-rose-500/10">清除本地 Token</button>
+              <button id="clearCfgBtn" class="px-3 py-1.5 rounded-lg text-xs text-rose-400 hover:bg-rose-500/10">清除本地金鑰</button>
               <button id="saveCfgBtn" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-xs">儲存並測試連線</button>
             </div>
           </div>
@@ -563,7 +579,7 @@
     };
 
     // ==================== VAULT & GITHUB STUDIO ====================
-    const DEFAULT_CFG = { owner: 'awch2000-ai', repo: 'anon.hk', branch: 'main', token: '' };
+    const DEFAULT_CFG = { owner: 'awch2000-ai', repo: 'anon.hk', branch: 'main', token: '', geminiKey: '' };
     const STORAGE_KEY = 'anon_hk_studio_cfg_v1';
     let appsData = [];
     let selectedCategory = 'All';
@@ -749,7 +765,7 @@
           $('useFolderRouting').checked = !app.url.endsWith('.html');
           updatePathPreview();
           switchTab('upload');
-          showStudioLog('已載入工具資料：可直接修改文字或貼上新 HTML 後發佈。', 'info');
+          showStudioLog('已載入工具資料：可直接按「✨ 自動生成」統一風格，或修改後按發佈。', 'info');
         };
       });
 
@@ -811,6 +827,113 @@
       reader.readAsText(file);
     }
 
+    // ==================== GEMINI AUTO-GENERATE METADATA ====================
+    function compactHtmlForAI(html) {
+      return html
+        .replace(/<style[\s\S]*?<\/style>/gi, '')
+        .replace(/<svg[\s\S]*?<\/svg>/gi, '')
+        .replace(/data:image\/[^;]+;base64,[a-zA-Z0-9+/=]+/g, '[image]')
+        .replace(/\s+/g, ' ')
+        .slice(0, 15000);
+    }
+
+    $('aiGenBtn').onclick = async () => {
+      const cfg = getCfg();
+      if (!cfg.geminiKey) {
+        switchTab('settings');
+        return showStudioLog('請先喺「GitHub & 密碼設定」填入 Gemini API Key。', 'error');
+      }
+
+      let html = $('htmlCode').value.trim();
+      const slug = $('toolSlug').value.trim().toLowerCase();
+
+      if (!html && slug) {
+        const existing = appsData.find((a) => a.id === slug);
+        if (existing && cfg.token) {
+          try {
+            showStudioLog('正在從 GitHub 讀取現有程式碼以供 AI 分析...', 'info');
+            let targetPath = existing.url.replace(/^(\.\/|\/)/, '');
+            if (targetPath.endsWith('/')) targetPath += 'index.html';
+            const file = await ghGetFile(targetPath);
+            if (file && file.content) html = fromBase64(file.content);
+          } catch (e) {
+            // 若讀取失敗則沿用文字欄位推斷
+          }
+        }
+      }
+
+      if (!html && !$('toolName').value.trim()) {
+        return showStudioLog('請先拖放 / 貼上 HTML 程式碼，或者填寫工具名稱。', 'error');
+      }
+
+      $('aiGenBtn').disabled = true;
+      showStudioLog('✨ Gemini 正在分析工具內容並對齊網站風格...', 'info');
+
+      try {
+        const styleExamples = appsData.slice(0, 8).map((a) => ({
+          name: a.name,
+          desc: a.desc,
+          category: a.category,
+          icon: a.icon
+        }));
+
+        const prompt = `你係個人工具網站嘅編輯助手。請根據以下網頁工具嘅程式碼，生成符合網站風格嘅「工具名稱」、「簡介」、「分類」同「Emoji 圖示」。
+
+【現有工具風格參考（請嚴格模仿佢哋嘅語言、語氣、字數長度同分類命名方式）】：
+${JSON.stringify(styleExamples, null, 2)}
+
+【目標工具資訊】：
+- 網址代號 Slug：${slug || '未指定'}
+- 現有名稱（如有）：${$('toolName').value.trim() || '無'}
+- HTML 程式碼摘要：
+${html ? compactHtmlForAI(html) : '（未提供程式碼，請根據名稱與代號推斷）'}
+
+請只輸出 JSON，格式如下：
+{
+  "name": "簡潔有力嘅工具名稱",
+  "desc": "一句話簡介（約 15–35 字，繁體中文/中英夾雜視乎參考風格）",
+  "category": "盡量沿用現有參考入面出現過嘅分類",
+  "icon": "1 個最貼切嘅 Emoji"
+}`;
+
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(cfg.geminiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: {
+                responseMimeType: 'application/json',
+                temperature: 0.4
+              }
+            })
+          }
+        );
+
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.error?.message || `Gemini API 錯誤 (${res.status})`);
+        }
+
+        const data = await res.json();
+        const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!text) throw new Error('Gemini 冇回傳有效內容');
+
+        const result = JSON.parse(text);
+        if (result.name) $('toolName').value = result.name;
+        if (result.desc) $('toolDesc').value = result.desc;
+        if (result.category) $('toolCategory').value = result.category;
+        if (result.icon) $('toolIcon').value = result.icon;
+
+        showStudioLog('✅ 已用 Gemini 自動生成名稱、簡介、分類同圖示！滿意就可以直接按「發佈到網站」。', 'success');
+      } catch (e) {
+        showStudioLog(`AI 生成失敗：${e.message}`, 'error');
+      } finally {
+        $('aiGenBtn').disabled = false;
+      }
+    };
+
     $('publishBtn').onclick = async () => {
       const name = $('toolName').value.trim();
       const slug = $('toolSlug').value.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '-');
@@ -858,13 +981,17 @@
         owner: $('cfgOwner').value.trim() || DEFAULT_CFG.owner,
         repo: $('cfgRepo').value.trim() || DEFAULT_CFG.repo,
         branch: $('cfgBranch').value.trim() || DEFAULT_CFG.branch,
-        token: $('cfgToken').value.trim()
+        token: $('cfgToken').value.trim(),
+        geminiKey: $('cfgGeminiKey').value.trim()
       };
       saveCfg(cfg);
+      if (!cfg.token) {
+        return showStudioLog('✅ 已儲存設定（未填 GitHub Token，暫時只啟用本地／AI 設定）。', 'success');
+      }
       try {
         showStudioLog('正在測試 GitHub 連線...', 'info');
         const repoInfo = await ghRequest('');
-        showStudioLog(`✅ 連線成功：${repoInfo.full_name}（${repoInfo.permissions?.push ? '可寫入' : '唯讀'}）`, 'success');
+        showStudioLog(`✅ 連線成功：${repoInfo.full_name}（${repoInfo.permissions?.push ? '可寫入' : '唯讀'}）${cfg.geminiKey ? ' · 已儲存 Gemini Key' : ''}`, 'success');
         loadApps();
       } catch (e) {
         showStudioLog(`連線失敗：${e.message}`, 'error');
@@ -875,7 +1002,7 @@
       localStorage.removeItem(STORAGE_KEY);
       fillCfgInputs();
       updateStudioStatusUI();
-      showStudioLog('已清除本地 Token。', 'info');
+      showStudioLog('已清除本地 GitHub Token 及 Gemini Key。', 'info');
     };
 
     $('updatePasscodeBtn').onclick = async () => {
@@ -933,11 +1060,14 @@
       $('cfgRepo').value = cfg.repo;
       $('cfgBranch').value = cfg.branch;
       $('cfgToken').value = cfg.token;
+      $('cfgGeminiKey').value = cfg.geminiKey || '';
       $('repoTargetLabel').textContent = `${cfg.owner}/${cfg.repo} (${cfg.branch})`;
     }
 
     function updateStudioStatusUI() {
-      $('studioBtnLabel').textContent = getCfg().token ? 'Studio ●' : 'Studio';
+      const connected = Boolean(getCfg().token);
+      $('studioBtnLabel').textContent = 'Studio';
+      $('studioDot').classList.toggle('hidden', !connected);
     }
 
     document.querySelectorAll('.studio-tab').forEach((t) => (t.onclick = () => switchTab(t.dataset.tab)));

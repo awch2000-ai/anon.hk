@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-HK">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ANON HONG KONG — Official Store</title>
+  <title>ANON HONG KONG — 官方旗艦店</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Noto Sans TC"', 'sans-serif']
+            serif: ['"Cormorant Garamond"', '"Noto Serif TC"', 'Georgia', 'serif'],
+            sans: ['"Noto Sans TC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
           },
           colors: {
             ivory: '#FAF9F6',
@@ -29,141 +29,149 @@
   </script>
   <style>
     html { scroll-behavior: smooth; }
-    .tracking-editorial { letter-spacing: 0.22em; }
-    .garment-card:hover .garment-art { transform: scale(1.03); }
+    .tracking-editorial { letter-spacing: 0.2em; }
+    .garment-card:hover .garment-media { transform: scale(1.04); }
     .no-select { user-select: none; -webkit-user-select: none; }
   </style>
 </head>
 <body class="bg-ivory text-ink font-sans antialiased selection:bg-anonpink/40">
 
-  <!-- ==================== PUBLIC STOREFRONT: ANON HONG KONG ==================== -->
+  <!-- ==================== 公開前台：ANON HONG KONG ==================== -->
   <div id="storefront">
-    <!-- Announcement Bar -->
-    <div class="bg-ink text-ivory text-[10px] sm:text-[11px] tracking-editorial uppercase text-center py-2.5 px-4">
-      AW26 "LOST IN HARBOUR" COLLECTION — COMPLIMENTARY SHIPPING TO LONDON &amp; TOKYO
+    <!-- 頂部公告欄 -->
+    <div class="bg-ink text-ivory text-[11px] tracking-editorial text-center py-2.5 px-4">
+      AW26「迷失維港」系列 — 倫敦、東京及香港地區免運費
     </div>
 
-    <!-- Header -->
+    <!-- 導覽列 -->
     <header class="sticky top-0 z-30 bg-ivory/90 backdrop-blur-md border-b border-black/10">
       <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
-        <nav class="hidden sm:flex items-center gap-7 text-xs tracking-editorial uppercase">
-          <a href="#collection" class="hover:text-anonpink transition">Collection</a>
-          <a href="#manifesto" class="hover:text-anonpink transition">Maison</a>
+        <nav class="hidden sm:flex items-center gap-7 text-xs tracking-editorial">
+          <a href="#collection" class="hover:text-anonpink transition">系列單品</a>
+          <a href="#manifesto" class="hover:text-anonpink transition">品牌理念</a>
         </nav>
 
         <a href="#" class="text-center mx-auto sm:mx-0">
           <span class="font-serif text-2xl sm:text-3xl font-semibold tracking-[0.18em] block leading-none">ANON HONG KONG</span>
-          <span class="text-[9px] tracking-[0.35em] uppercase text-black/50 block mt-1">London · Tokyo · Hong Kong</span>
+          <span class="text-[10px] tracking-[0.32em] text-black/50 block mt-1">倫敦 · 東京 · 香港</span>
         </a>
 
-        <div class="hidden sm:flex items-center gap-6 text-xs tracking-editorial uppercase">
-          <button onclick="showStoreToast('Private Lookbook appointments are currently full.')" class="hover:text-anonpink transition">Stockists</button>
-          <button onclick="showStoreToast('Your shopping bag is currently empty.')" class="hover:text-anonpink transition">Bag (0)</button>
+        <div class="hidden sm:flex items-center gap-6 text-xs tracking-editorial">
+          <button onclick="showStoreToast('私人陳列室預約名額已滿，敬請留意下季通知。')" class="hover:text-anonpink transition">銷售點</button>
+          <button onclick="showStoreToast('你的購物袋目前為空。')" class="hover:text-anonpink transition">購物袋 (0)</button>
         </div>
       </div>
     </header>
 
-    <!-- Hero Editorial -->
+    <!-- 主視覺 Hero -->
     <section class="relative overflow-hidden border-b border-black/10">
-      <div class="max-w-6xl mx-auto px-5 py-20 sm:py-28 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="max-w-6xl mx-auto px-5 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-7 space-y-6">
-          <p class="text-[11px] tracking-editorial uppercase text-anonpink font-medium">Season 02 · Masquerade &amp; Rain</p>
-          <h1 class="font-serif text-5xl sm:text-7xl leading-[0.95] font-medium">
-            Too lost to stay.<br />
-            <span class="italic text-black/75">Too loud to fade.</span>
+          <p class="text-xs tracking-editorial text-anonpink font-medium">第二季 · 假面與微雨</p>
+          <h1 class="font-serif text-4xl sm:text-6xl leading-[1.15] font-semibold">
+            迷途而不止步，<br />
+            <span class="text-black/70">喧囂而不褪色。</span>
           </h1>
           <p class="text-sm text-black/65 max-w-md leading-relaxed">
-            Reinterpreting Tokyo street silhouettes for humid Victoria Harbour nights. Designed for spontaneous detours, stage lights, and unapologetic main-character energy.
+            將東京街頭剪裁重新演繹於潮濕嘅維多利亞港夜色之中。為即興嘅繞道、舞台射燈，以及毫不掩飾嘅主角氣場而生。
           </p>
           <div class="flex flex-wrap items-center gap-4 pt-2">
-            <a href="#collection" class="px-7 py-3.5 bg-ink text-ivory text-xs tracking-editorial uppercase hover:bg-anonpink hover:text-ink transition">
-              Explore AW26
+            <a href="#collection" class="px-7 py-3.5 bg-ink text-ivory text-xs tracking-editorial hover:bg-anonpink hover:text-ink transition">
+              探索 AW26 系列
             </a>
-            <button onclick="showStoreToast('You have been added to the AW26 private waitlist.')" class="px-7 py-3.5 border border-ink text-xs tracking-editorial uppercase hover:bg-ink hover:text-ivory transition">
-              Join Waitlist
+            <button onclick="showStoreToast('已將你加入 AW26 私人候補名單。')" class="px-7 py-3.5 border border-ink text-xs tracking-editorial hover:bg-ink hover:text-ivory transition">
+              加入候補名單
             </button>
           </div>
         </div>
 
-        <!-- Editorial Graphic Poster -->
+        <!-- 主視覺圖片佔位（放好 assets/lookbook/hero.jpg 後自動顯示） -->
         <div class="lg:col-span-5">
-          <div class="aspect-[4/5] bg-ink text-ivory p-8 flex flex-col justify-between relative overflow-hidden">
-            <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-anonpink/25 blur-2xl"></div>
-            <div class="flex justify-between items-start text-[10px] tracking-editorial uppercase text-white/60">
-              <span>LOOK 01 / 06</span>
-              <span>HKG — 22.3193° N</span>
-            </div>
-            <div class="my-auto text-center space-y-3">
-              <div class="inline-block border border-anonpink/70 px-4 py-1 text-[10px] tracking-[0.3em] text-anonpink uppercase">
-                Signature Edition
+          <div class="aspect-[4/5] bg-ink text-ivory relative overflow-hidden border border-black/10">
+            <img
+              src="./assets/lookbook/hero.jpg"
+              alt="ANON HONG KONG AW26 Look 01"
+              class="w-full h-full object-cover absolute inset-0 z-10"
+              onerror="this.style.display='none'"
+            />
+            <!-- Fallback Placeholder -->
+            <div class="w-full h-full p-8 flex flex-col justify-between relative">
+              <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-anonpink/25 blur-2xl"></div>
+              <div class="flex justify-between items-start text-[10px] tracking-editorial text-white/60">
+                <span>LOOK 01 / 06</span>
+                <span>HKG — 22.3193° N</span>
               </div>
-              <p class="font-serif text-4xl sm:text-5xl tracking-[0.14em] leading-tight">
-                ANON<br/>HONG KONG
-              </p>
-              <p class="text-[11px] tracking-[0.25em] text-white/50 uppercase">Heavyweight Boxy Silhouette</p>
-            </div>
-            <div class="flex justify-between items-end text-[10px] tracking-editorial uppercase text-white/50 border-t border-white/15 pt-4">
-              <span>100% Cotton · 340GSM</span>
-              <span class="text-anonpink">Archive Only</span>
+              <div class="my-auto text-center space-y-3">
+                <div class="inline-block border border-anonpink/70 px-4 py-1 text-[10px] tracking-[0.28em] text-anonpink">
+                  主視覺預留位
+                </div>
+                <p class="font-serif text-4xl sm:text-5xl tracking-[0.14em] leading-tight">
+                  ANON<br/>HONG KONG
+                </p>
+                <p class="text-[11px] font-mono text-white/45">assets/lookbook/hero.jpg</p>
+              </div>
+              <div class="flex justify-between items-end text-[10px] tracking-editorial text-white/50 border-t border-white/15 pt-4">
+                <span>100% 重磅純棉 · 340GSM</span>
+                <span class="text-anonpink">典藏限定</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Collection Grid -->
+    <!-- 單品展示區 -->
     <section id="collection" class="max-w-6xl mx-auto px-5 py-20">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
         <div>
-          <p class="text-[11px] tracking-editorial uppercase text-black/45 mb-2">Capsule Release</p>
-          <h2 class="font-serif text-3xl sm:text-4xl">Selected Garments</h2>
+          <p class="text-[11px] tracking-editorial text-black/45 mb-2">膠囊系列發售</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold">精選單品</h2>
         </div>
-        <p class="text-xs text-black/50 tracking-wider uppercase">All pieces produced in strictly limited runs</p>
+        <p class="text-xs text-black/50 tracking-wider">全系列均採極少量編號生產，售完即止</p>
       </div>
 
       <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-12"></div>
     </section>
 
-    <!-- Manifesto -->
+    <!-- 品牌宣言 -->
     <section id="manifesto" class="bg-ink text-ivory py-24 px-5">
       <div class="max-w-3xl mx-auto text-center space-y-6">
-        <p class="text-[11px] tracking-[0.3em] uppercase text-anonpink">The Maison</p>
-        <blockquote class="font-serif text-3xl sm:text-4xl italic leading-snug">
-          “Even if we lose our way between London, Tokyo, and Central, we might as well look iconic doing it.”
+        <p class="text-[11px] tracking-[0.3em] text-anonpink">品牌理念</p>
+        <blockquote class="font-serif text-2xl sm:text-4xl leading-relaxed">
+          「就算喺倫敦、東京同中環之間迷失方向，<br class="hidden sm:inline" />我哋都要迷路迷得最耀眼。」
         </blockquote>
-        <p class="text-xs text-white/55 tracking-wide leading-relaxed max-w-xl mx-auto">
-          Founded as an independent studio label, ANON HONG KONG bridges oversized livehouse streetwear with understated tailoring. Every piece is numbered, archived, and rarely restocked.
+        <p class="text-xs text-white/60 tracking-wide leading-relaxed max-w-xl mx-auto">
+          作為獨立工作室品牌，ANON HONG KONG 將 Livehouse 嘅寬鬆街頭輪廓與內斂剪裁結合。每一件單品均附獨立編號，極少補貨。
         </p>
       </div>
     </section>
 
-    <!-- Footer (Secret Trigger on Copyright) -->
+    <!-- 頁尾（隱藏入口：連續點擊版權文字 3 下） -->
     <footer class="border-t border-black/10 py-12 px-5 bg-ivory">
-      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-[11px] tracking-editorial uppercase text-black/50">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-[11px] tracking-editorial text-black/50">
         <div class="flex items-center gap-6">
-          <button onclick="showStoreToast('Instagram: @anon.hongkong (Private)')" class="hover:text-ink transition">Instagram</button>
-          <button onclick="showStoreToast('Press inquiries: studio@anon.hk')" class="hover:text-ink transition">Press</button>
-          <button onclick="showStoreToast('Shipping worldwide from Hong Kong.')" class="hover:text-ink transition">Shipping</button>
+          <button onclick="showStoreToast('Instagram：@anon.hongkong（不公開帳號）')" class="hover:text-ink transition">Instagram</button>
+          <button onclick="showStoreToast('媒體查詢：studio@anon.hk')" class="hover:text-ink transition">媒體查詢</button>
+          <button onclick="showStoreToast('由香港工作室直送全球。')" class="hover:text-ink transition">運送政策</button>
         </div>
 
-        <!-- SECRET TRIGGER: 點擊 3 下解鎖密碼視窗 -->
         <p id="secretTrigger" class="no-select cursor-default hover:text-black/70 transition">
           &copy; 2026 ANON HONG KONG
         </p>
       </div>
     </footer>
 
-    <!-- Store Toast -->
+    <!-- 提示 Toast -->
     <div id="storeToast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 hidden bg-ink text-ivory text-xs tracking-wider px-5 py-3 shadow-xl border border-white/15"></div>
   </div>
 
-  <!-- ==================== PASSWORD GATE MODAL ==================== -->
+  <!-- ==================== 密碼解鎖視窗 ==================== -->
   <div id="authModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-ivory text-ink border border-black/15 w-full max-w-sm p-7 shadow-2xl space-y-5">
       <div class="flex items-start justify-between">
         <div>
-          <p class="text-[10px] tracking-[0.3em] uppercase text-anonpink font-semibold">Private Showroom</p>
-          <h3 class="font-serif text-2xl mt-1">Client Access</h3>
+          <p class="text-[10px] tracking-[0.28em] text-anonpink font-semibold">私人陳列室</p>
+          <h3 class="font-serif text-2xl mt-1 font-semibold">貴賓通行驗證</h3>
         </div>
         <button id="closeAuthBtn" class="text-black/40 hover:text-ink text-xl leading-none">&times;</button>
       </div>
@@ -173,26 +181,25 @@
           id="passcodeInput"
           type="password"
           autocomplete="off"
-          placeholder="Enter access key..."
+          placeholder="請輸入通行密碼..."
           class="w-full bg-white border border-black/20 px-3.5 py-2.5 text-sm focus:outline-none focus:border-ink"
         />
         <p id="authError" class="hidden text-xs text-rose-600"></p>
-        <button type="submit" class="w-full py-2.5 bg-ink text-ivory text-xs tracking-editorial uppercase hover:bg-anonpink hover:text-ink transition">
-          Enter
+        <button type="submit" class="w-full py-2.5 bg-ink text-ivory text-xs tracking-editorial hover:bg-anonpink hover:text-ink transition">
+          進入空間
         </button>
       </form>
     </div>
   </div>
 
-  <!-- ==================== HIDDEN VAULT (YOUR TOOLS HUB + STUDIO) ==================== -->
+  <!-- ==================== 隱藏空間（原有工具庫 + Studio） ==================== -->
   <div id="vaultView" class="hidden fixed inset-0 z-40 bg-vault text-slate-100 overflow-y-auto flex flex-col">
-    <!-- Vault Header -->
     <header class="sticky top-0 z-30 bg-vault/90 backdrop-blur-md border-b border-slate-800">
       <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-anonpink/20 border border-anonpink/40 flex items-center justify-center text-base">⚡</div>
           <div>
-            <h1 class="font-bold text-base tracking-tight leading-none">anon.hk Vault</h1>
+            <h1 class="font-bold text-base tracking-tight leading-none">anon.hk 私人工具庫</h1>
             <p class="text-[11px] text-slate-400 mt-0.5">Private Tools &amp; Studio</p>
           </div>
         </div>
@@ -210,7 +217,6 @@
       </div>
     </header>
 
-    <!-- Vault Main -->
     <main class="max-w-5xl w-full mx-auto px-4 py-8 flex-1">
       <div class="flex flex-col sm:flex-row gap-3 mb-6">
         <input
@@ -271,7 +277,7 @@
             </div>
             <div class="sm:col-span-2">
               <label class="block text-xs text-slate-400 mb-1">分類 Category</label>
-              <input id="toolCategory" type="text" placeholder="例如：Fitness / Utility / AI" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+              <input id="toolCategory" type="text" placeholder="例如：健身 / 工具 / AI" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
             </div>
           </div>
 
@@ -361,64 +367,70 @@
     const ACCESS_CONFIG = { sha256: "", fallback: "anontokyo" };
     /*__AUTH_END__*/
 
-    // ==================== STOREFRONT MOCK CATALOG ====================
+    // ==================== 單品資料（含圖片路徑佔位） ====================
     const PRODUCTS = [
       {
         code: 'AHK-01',
-        name: 'ANON HONG KONG Boxy Tee',
-        color: 'Sakura Pink / Ink',
+        image: './assets/lookbook/ahk-01.jpg',
+        name: 'ANON HONG KONG 寬身重磅短 Tee',
+        color: '櫻花粉 / 墨黑',
         price: 'HK$ 680',
-        tag: 'SOLD OUT',
+        tag: '已售罄',
         bg: 'bg-[#FF8899]/20',
         accent: 'text-[#111]',
         print: 'ANON\nHONG KONG'
       },
       {
         code: 'AHK-02',
-        name: '“NOT RUNNING AWAY” Heavy Hoodie',
-        color: 'Washed Charcoal',
+        image: './assets/lookbook/ahk-02.jpg',
+        name: '「絕不逃跑」重磅連帽衛衣',
+        color: '水洗炭灰',
         price: 'HK$ 1,480',
-        tag: 'SOLD OUT',
+        tag: '已售罄',
         bg: 'bg-[#1a1a1a]',
         accent: 'text-[#FAF9F6]',
         print: 'LONDON →\nHONG KONG'
       },
       {
         code: 'AHK-03',
-        name: 'RiNG Matcha Mohair Cardigan',
-        color: 'Muted Sage',
+        image: './assets/lookbook/ahk-03.jpg',
+        name: 'RiNG 抹茶馬海毛針織開衫',
+        color: '霧面鼠尾草綠',
         price: 'HK$ 1,890',
-        tag: 'WAITLIST',
+        tag: '候補中',
         bg: 'bg-[#dce3d8]',
         accent: 'text-[#1f2920]',
         print: '03 / KNIT\nARCHIVE'
       },
       {
         code: 'AHK-04',
-        name: 'Masquerade Silk Neck Scarf',
-        color: 'Midnight / Crimson',
+        image: './assets/lookbook/ahk-04.jpg',
+        name: '假面舞會真絲領巾',
+        color: '午夜黑 / 緋紅',
         price: 'HK$ 920',
-        tag: 'LIMITED 5',
+        tag: '限量 5 件',
         bg: 'bg-[#140d12]',
         accent: 'text-[#FF8899]',
         print: 'AVE · HK\nSILK 100%'
       },
       {
         code: 'AHK-05',
-        name: 'Livehouse Tech Sling Bag',
-        color: 'Matte Nylon Black',
+        image: './assets/lookbook/ahk-05.jpg',
+        name: 'Livehouse 機能斜孭袋',
+        color: '啞面尼龍黑',
         price: 'HK$ 1,250',
-        tag: 'SOLD OUT',
+        tag: '已售罄',
         bg: 'bg-[#e8e6e1]',
         accent: 'text-[#111]',
         print: 'UTILITY\nSERIES 02'
       },
       {
         code: 'AHK-06',
-        name: 'Harbour Rain Trench Coat',
-        color: 'Stone Gabardine',
+        image: './assets/lookbook/ahk-06.jpg',
+        name: '維港微雨長身乾濕褸',
+        color: '石灰色斜紋布',
         price: 'HK$ 3,600',
-        tag: 'ARCHIVE',
+        tag: '典藏系列',
         bg: 'bg-[#d8d1c5]',
         accent: 'text-[#222]',
         print: 'MAIGO\nOUTERWEAR'
@@ -429,18 +441,28 @@
 
     function renderStorefront() {
       $('productGrid').innerHTML = PRODUCTS.map((p) => `
-        <article class="garment-card group cursor-pointer" onclick="showStoreToast('${p.name} — Currently ${p.tag}.')">
-          <div class="aspect-[4/5] ${p.bg} ${p.accent} p-6 flex flex-col justify-between overflow-hidden relative mb-4 border border-black/5">
-            <div class="flex justify-between items-center text-[10px] tracking-editorial uppercase opacity-60">
-              <span>${p.code}</span>
-              <span class="px-2 py-0.5 border border-current">${p.tag}</span>
-            </div>
-            <div class="garment-art transition duration-500 my-auto text-center">
-              <p class="font-serif text-2xl sm:text-3xl tracking-[0.16em] whitespace-pre-line leading-snug">${p.print}</p>
-            </div>
-            <div class="text-[10px] tracking-editorial uppercase opacity-50 flex justify-between">
-              <span>AW26</span>
-              <span>ANON HK</span>
+        <article class="garment-card group cursor-pointer" onclick="showStoreToast('${p.name} — 目前狀態：${p.tag}。')">
+          <div class="aspect-[4/5] ${p.bg} ${p.accent} overflow-hidden relative mb-4 border border-black/5">
+            <img
+              src="${p.image}"
+              alt="${p.name}"
+              class="garment-media transition duration-500 w-full h-full object-cover absolute inset-0 z-10"
+              onerror="this.style.display='none'"
+            />
+            <!-- Fallback Placeholder -->
+            <div class="garment-media transition duration-500 w-full h-full p-6 flex flex-col justify-between">
+              <div class="flex justify-between items-center text-[10px] tracking-editorial opacity-60">
+                <span>${p.code}</span>
+                <span class="px-2 py-0.5 border border-current">${p.tag}</span>
+              </div>
+              <div class="my-auto text-center space-y-2">
+                <p class="font-serif text-2xl sm:text-3xl tracking-[0.16em] whitespace-pre-line leading-snug">${p.print}</p>
+                <p class="text-[10px] font-mono opacity-45">${p.image.replace('./', '')}</p>
+              </div>
+              <div class="text-[10px] tracking-editorial opacity-50 flex justify-between">
+                <span>AW26</span>
+                <span>ANON HK</span>
+              </div>
             </div>
           </div>
           <div class="flex items-start justify-between gap-3">
@@ -463,7 +485,7 @@
       toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
     }
 
-    // ==================== SECRET TRIGGER & PASSWORD GATE ====================
+    // ==================== 隱藏入口與密碼驗證 ====================
     let tapCount = 0;
     let tapTimer;
 
@@ -478,7 +500,6 @@
       setTimeout(() => $('passcodeInput').focus(), 50);
     }
 
-    // Trigger 1: 點擊頁尾 © 2026 ANON HONG KONG 三下
     $('secretTrigger').addEventListener('click', () => {
       tapCount++;
       clearTimeout(tapTimer);
@@ -490,7 +511,6 @@
       }
     });
 
-    // Trigger 2: 鍵盤快捷鍵 Ctrl + Shift + A (或 Cmd + Shift + A)
     document.addEventListener('keydown', (e) => {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
         e.preventDefault();
@@ -522,7 +542,7 @@
         $('authModal').classList.add('hidden');
         enterVault();
       } else {
-        $('authError').textContent = 'Invalid access key.';
+        $('authError').textContent = '通行密碼不正確。';
         $('authError').classList.remove('hidden');
         $('passcodeInput').select();
       }
@@ -542,7 +562,7 @@
       document.body.style.overflow = '';
     };
 
-    // ==================== VAULT & GITHUB STUDIO LOGIC ====================
+    // ==================== VAULT & GITHUB STUDIO ====================
     const DEFAULT_CFG = { owner: 'awch2000-ai', repo: 'anon.hk', branch: 'main', token: '' };
     const STORAGE_KEY = 'anon_hk_studio_cfg_v1';
     let appsData = [];
@@ -627,7 +647,7 @@
         name,
         desc: item.desc || item.description || '',
         icon: item.icon || item.emoji || '🧩',
-        category: item.category || 'General',
+        category: item.category || '一般',
         url
       };
     }
@@ -659,9 +679,10 @@
       const cats = ['All', ...new Set(appsData.map((a) => a.category).filter(Boolean))];
       $('categoryBar').innerHTML = cats.map((cat) => {
         const active = cat === selectedCategory;
+        const label = cat === 'All' ? '全部' : cat;
         return `<button data-cat="${cat}" class="cat-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium transition ${
           active ? 'bg-anonpink text-ink' : 'bg-vaultcard text-slate-300 hover:bg-slate-700 border border-slate-700/70'
-        }">${cat}</button>`;
+        }">${label}</button>`;
       }).join('');
 
       document.querySelectorAll('.cat-btn').forEach((btn) => {
@@ -794,7 +815,7 @@
       const name = $('toolName').value.trim();
       const slug = $('toolSlug').value.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '-');
       const icon = $('toolIcon').value.trim() || '🛠️';
-      const category = $('toolCategory').value.trim() || 'General';
+      const category = $('toolCategory').value.trim() || '一般';
       const desc = $('toolDesc').value.trim();
       const html = $('htmlCode').value;
       const isFolder = $('useFolderRouting').checked;
@@ -857,7 +878,6 @@
       showStudioLog('已清除本地 Token。', 'info');
     };
 
-    // 一鍵改密碼並加密寫入 index.html
     $('updatePasscodeBtn').onclick = async () => {
       const newPass = $('newPasscodeInput').value.trim();
       if (newPass.length < 4) return showStudioLog('新密碼最少需要 4 個字元。', 'error');
@@ -931,7 +951,6 @@
     $('searchInput').addEventListener('input', renderApps);
     $('refreshBtn').onclick = loadApps;
 
-    // Init Storefront
     renderStorefront();
   </script>
 </body>

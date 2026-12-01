@@ -1,5 +1,13 @@
 [
   {
+    "id": "reppulse",
+    "name": "RepPulse | 七日健身循環追蹤器",
+    "desc": "一鍵記錄重訓組數、組間倒數與有氧時間，維持每週穩定節奏。",
+    "icon": "🏋️‍♂️",
+    "category": "實用工具",
+    "url": "./apps/reppulse/"
+  },
+  {
     "id": "7dayworkout",
     "name": "7DayWorkout | 七天健身訓練追蹤器",
     "desc": "互動式七天健身訓練追蹤器，方便規劃每日訓練與休息節奏並記錄進度。",

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-HK">
+<html lang="zh-HK" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,18 +14,24 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
                     },
                     colors: {
+                        canvas: '#0B1120',
+                        surface: '#162032',
+                        surfaceHover: '#1E293B',
+                        anonpink: '#FF8899',
+                        ink: '#111111',
                         brand: {
-                            50: '#ecfdf5',
-                            100: '#d1fae5',
-                            500: '#10b981',
-                            600: '#059669',
-                            700: '#047857',
+                            50: '#2d1820',
+                            100: '#3f1f2b',
+                            500: '#FF8899',
+                            600: '#FF6B81',
+                            700: '#f43f5e',
                         }
                     }
                 }
@@ -33,9 +39,10 @@
         };
     </script>
     <style>
+        html { color-scheme: dark; }
         body {
-            background-color: #f8fafc;
-            color: #0f172a;
+            background-color: #0B1120;
+            color: #f1f5f9;
             -webkit-tap-highlight-color: transparent;
         }
         /* Custom scrollbar */
@@ -44,11 +51,14 @@
             height: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #f1f5f9;
+            background: #0B1120;
         }
         ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 3px;
+            background: #334155;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF8899;
         }
         .progress-ring__circle {
             transition: stroke-dashoffset 0.5s ease-in-out;
@@ -68,59 +78,63 @@
 <body class="min-h-screen pb-24 md:pb-10 font-sans">
 
     <!-- Top Navigation Bar -->
-    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <header class="sticky top-0 z-30 bg-canvas/90 backdrop-blur-md border-b border-slate-800">
         <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
             <!-- Brand Identity -->
             <div class="flex items-center space-x-2.5 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-md shadow-emerald-500/20 shrink-0">
+                <a href="../../" title="返回 anon.hk 工具庫" class="px-2.5 py-2 rounded-xl bg-surface hover:bg-surfaceHover border border-slate-700/80 hover:border-anonpink/60 text-slate-300 hover:text-anonpink text-xs font-semibold transition flex items-center gap-1 shrink-0">
+                    <span>←</span>
+                    <span class="hidden sm:inline">工具庫</span>
+                </a>
+                <div class="w-9 h-9 rounded-xl bg-anonpink/20 border border-anonpink/40 flex items-center justify-center text-anonpink shrink-0">
                     <i data-lucide="utensils-crossed" class="w-5 h-5"></i>
                 </div>
                 <div class="min-w-0">
-                    <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 truncate">
-                        營記 NutriSnap
+                    <h1 class="text-base sm:text-lg font-bold tracking-tight text-white truncate">
+                        NutriSnap
                     </h1>
-                    <p class="text-xs text-slate-500 hidden sm:block truncate">一鍵影相或輸入文字，Gemini 即時估算卡路里與三大營養素</p>
+                    <p class="text-[11px] sm:text-xs text-slate-400 hidden sm:block truncate">AI 飲食營養追蹤 · 影相或文字即時估算卡路里與營養素</p>
                 </div>
             </div>
 
             <!-- Action Buttons (API Config, Target Setting, Backup) -->
             <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
                 <!-- API Config Button -->
-                <button type="button" onclick="openApiConfigModal()" id="apiNavBtn" class="flex items-center space-x-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition border border-transparent" title="設定 Gemini API Key 及模型">
+                <button type="button" onclick="openApiConfigModal()" id="apiNavBtn" class="flex items-center space-x-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition border border-transparent" title="設定 Gemini API Key 及模型">
                     <span id="apiStatusDot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-                    <i data-lucide="key-round" class="w-3.5 h-3.5 text-slate-600"></i>
+                    <i data-lucide="key-round" class="w-3.5 h-3.5 text-slate-300"></i>
                     <span>API 設定</span>
                 </button>
 
                 <!-- Daily Goals Button -->
-                <button type="button" onclick="openGoalsModal()" class="flex items-center space-x-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition">
-                    <i data-lucide="target" class="w-4 h-4 text-emerald-600"></i>
+                <button type="button" onclick="openGoalsModal()" class="flex items-center space-x-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition">
+                    <i data-lucide="target" class="w-4 h-4 text-anonpink"></i>
                     <span class="hidden sm:inline">每日目標</span>
                 </button>
 
                 <!-- Data Management Dropdown -->
                 <div class="relative">
-                    <button type="button" onclick="toggleDataMenu()" id="dataMenuBtn" class="flex items-center space-x-1 px-2.5 sm:px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition">
-                        <i data-lucide="database" class="w-4 h-4 text-slate-600"></i>
+                    <button type="button" onclick="toggleDataMenu()" id="dataMenuBtn" class="flex items-center space-x-1 px-2.5 sm:px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition">
+                        <i data-lucide="database" class="w-4 h-4 text-slate-300"></i>
                         <span class="hidden sm:inline">數據管理</span>
                     </button>
                     <!-- Dropdown -->
-                    <div id="dataDropdown" class="hidden absolute right-0 mt-2 w-52 bg-white rounded-xl shadow-xl border border-slate-100 py-1.5 z-50 text-xs">
-                        <button type="button" onclick="loadSampleData(false)" class="w-full px-4 py-2.5 text-left hover:bg-slate-50 flex items-center space-x-2 text-slate-700">
+                    <div id="dataDropdown" class="hidden absolute right-0 mt-2 w-52 bg-slate-900 rounded-xl shadow-2xl border border-slate-700 py-1.5 z-50 text-xs">
+                        <button type="button" onclick="loadSampleData(false)" class="w-full px-4 py-2.5 text-left hover:bg-slate-800/70 flex items-center space-x-2 text-slate-200">
                             <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
                             <span>載入香港飲食示範數據</span>
                         </button>
-                        <button type="button" onclick="exportData()" class="w-full px-4 py-2.5 text-left hover:bg-slate-50 flex items-center space-x-2 text-slate-700">
+                        <button type="button" onclick="exportData()" class="w-full px-4 py-2.5 text-left hover:bg-slate-800/70 flex items-center space-x-2 text-slate-200">
                             <i data-lucide="download" class="w-4 h-4 text-blue-500"></i>
                             <span>匯出備份 (JSON)</span>
                         </button>
-                        <label class="w-full px-4 py-2.5 text-left hover:bg-slate-50 flex items-center space-x-2 text-slate-700 cursor-pointer">
+                        <label class="w-full px-4 py-2.5 text-left hover:bg-slate-800/70 flex items-center space-x-2 text-slate-200 cursor-pointer">
                             <i data-lucide="upload" class="w-4 h-4 text-emerald-500"></i>
                             <span>匯入備份 (JSON)</span>
                             <input type="file" id="importFileInput" accept=".json" class="hidden" onchange="importData(event)">
                         </label>
-                        <hr class="my-1 border-slate-100">
-                        <button type="button" onclick="openClearConfirmModal()" class="w-full px-4 py-2.5 text-left hover:bg-red-50 flex items-center space-x-2 text-red-600">
+                        <hr class="my-1 border-slate-800">
+                        <button type="button" onclick="openClearConfirmModal()" class="w-full px-4 py-2.5 text-left hover:bg-rose-500/15 flex items-center space-x-2 text-rose-400">
                             <i data-lucide="trash-2" class="w-4 h-4"></i>
                             <span>清空所有記錄</span>
                         </button>
@@ -134,24 +148,24 @@
     <main class="max-w-5xl mx-auto px-4 pt-4">
 
         <!-- Shared Date Navigator Bar -->
-        <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-200/80 mb-5 flex flex-wrap items-center justify-between gap-2">
+        <div class="bg-surface rounded-2xl p-3 shadow-sm border border-slate-800 mb-5 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center space-x-1.5">
-                <button type="button" onclick="changeSelectedDate(-1)" class="p-2 rounded-xl hover:bg-slate-100 text-slate-600 transition" title="前一日">
+                <button type="button" onclick="changeSelectedDate(-1)" class="p-2 rounded-xl hover:bg-slate-800 text-slate-300 transition" title="前一日">
                     <i data-lucide="chevron-left" class="w-5 h-5"></i>
                 </button>
                 <div class="relative flex items-center">
-                    <input type="date" id="globalDatePicker" onchange="onGlobalDateChange(this.value)" class="pl-3 pr-2 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer">
+                    <input type="date" id="globalDatePicker" onchange="onGlobalDateChange(this.value)" class="pl-3 pr-2 py-1.5 bg-slate-900 border border-slate-700/80 rounded-xl text-sm font-semibold text-slate-100 focus:outline-none focus:ring-2 focus:ring-anonpink cursor-pointer">
                 </div>
-                <button type="button" onclick="changeSelectedDate(1)" class="p-2 rounded-xl hover:bg-slate-100 text-slate-600 transition" title="後一日">
+                <button type="button" onclick="changeSelectedDate(1)" class="p-2 rounded-xl hover:bg-slate-800 text-slate-300 transition" title="後一日">
                     <i data-lucide="chevron-right" class="w-5 h-5"></i>
                 </button>
-                <button type="button" onclick="goToToday()" id="todayBadgeBtn" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-semibold transition">
+                <button type="button" onclick="goToToday()" id="todayBadgeBtn" class="px-2.5 py-1.5 rounded-lg bg-anonpink/15 text-anonpink hover:bg-emerald-100 text-xs font-semibold transition">
                     今日
                 </button>
             </div>
 
             <!-- Desktop Navigation Tabs -->
-            <div class="hidden md:flex bg-slate-100 p-1 rounded-xl space-x-1">
+            <div class="hidden md:flex bg-slate-800 p-1 rounded-xl space-x-1">
                 <button type="button" onclick="switchTab('record')" id="tabBtn-record-desktop" class="px-4 py-1.5 rounded-lg text-xs font-semibold transition flex items-center space-x-1.5">
                     <i data-lucide="camera" class="w-4 h-4"></i>
                     <span>📸 記錄飲食</span>
@@ -172,13 +186,13 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
                 <!-- Left Column: Input Form (Multi-Photo + Text + Time) -->
-                <div class="lg:col-span-6 bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-5">
-                    <div class="flex items-center justify-between border-b border-slate-100 pb-3 gap-2">
+                <div class="lg:col-span-6 bg-surface rounded-2xl p-5 shadow-sm border border-slate-800 space-y-5">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3 gap-2">
                         <div class="flex items-center space-x-2">
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                            <h2 class="font-bold text-slate-800 text-base">AI 智能飲食分析</h2>
+                            <span class="w-2.5 h-2.5 rounded-full bg-anonpink"></span>
+                            <h2 class="font-bold text-slate-100 text-base">AI 智能飲食分析</h2>
                         </div>
-                        <button type="button" onclick="openApiConfigModal()" id="modelBadgeBtn" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-600 hover:text-emerald-700 font-medium transition flex items-center gap-1 max-w-[180px]" title="點擊切換 Gemini 模型">
+                        <button type="button" onclick="openApiConfigModal()" id="modelBadgeBtn" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-anonpink/15 text-slate-300 hover:text-anonpink font-medium transition flex items-center gap-1 max-w-[180px]" title="點擊切換 Gemini 模型">
                             <i data-lucide="cpu" class="w-3 h-3 shrink-0"></i>
                             <span id="currentModelLabel" class="truncate">gemini-4-hydrogen</span>
                         </button>
@@ -187,16 +201,16 @@
                     <!-- Date, Time & Meal Category Selector -->
                     <div class="grid grid-cols-3 gap-2.5">
                         <div>
-                            <label class="block text-xs font-medium text-slate-500 mb-1">進食日期</label>
-                            <input type="date" id="mealDateInput" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <label class="block text-xs font-medium text-slate-400 mb-1">進食日期</label>
+                            <input type="date" id="mealDateInput" class="w-full px-2.5 py-2 bg-slate-900 border border-slate-700/80 rounded-xl text-xs font-medium text-slate-100 focus:outline-none focus:ring-2 focus:ring-anonpink">
                         </div>
                         <div>
-                            <label class="block text-xs font-medium text-slate-500 mb-1">進食時間</label>
-                            <input type="time" id="mealTimeInput" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <label class="block text-xs font-medium text-slate-400 mb-1">進食時間</label>
+                            <input type="time" id="mealTimeInput" class="w-full px-2.5 py-2 bg-slate-900 border border-slate-700/80 rounded-xl text-xs font-medium text-slate-100 focus:outline-none focus:ring-2 focus:ring-anonpink">
                         </div>
                         <div>
-                            <label class="block text-xs font-medium text-slate-500 mb-1">餐別</label>
-                            <select id="mealTypeInput" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <label class="block text-xs font-medium text-slate-400 mb-1">餐別</label>
+                            <select id="mealTypeInput" class="w-full px-2.5 py-2 bg-slate-900 border border-slate-700/80 rounded-xl text-xs font-medium text-slate-100 focus:outline-none focus:ring-2 focus:ring-anonpink">
                                 <option value="早餐">🌅 早餐</option>
                                 <option value="午餐">☀️ 午餐</option>
                                 <option value="下午茶">🧋 下午茶</option>
@@ -209,26 +223,26 @@
                     <!-- Multi-Photo Upload Section (Android Camera + Multi-Select Gallery) -->
                     <div>
                         <div class="flex items-center justify-between mb-1.5 gap-2">
-                            <label class="block text-xs font-medium text-slate-600">1. 影相或上傳食物相片（選填，最多 5 張）</label>
+                            <label class="block text-xs font-medium text-slate-300">1. 影相或上傳食物相片（選填，最多 5 張）</label>
                             <div id="photoCountActions" class="hidden flex items-center space-x-2 shrink-0">
-                                <span id="photoCounterBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">已加入 0 / 5 張</span>
-                                <button type="button" onclick="clearAllImages()" class="text-[11px] text-red-500 hover:text-red-700 font-semibold transition">清除全部</button>
+                                <span id="photoCounterBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-anonpink/20 text-anonpink">已加入 0 / 5 張</span>
+                                <button type="button" onclick="clearAllImages()" class="text-[11px] text-red-500 hover:text-rose-300 font-semibold transition">清除全部</button>
                             </div>
                         </div>
 
-                        <div id="imageDropZone" class="relative border-2 border-dashed border-slate-300 rounded-2xl p-4 text-center transition bg-slate-50/60 space-y-3">
+                        <div id="imageDropZone" class="relative border-2 border-dashed border-slate-700 rounded-2xl p-4 text-center transition bg-canvas/60 space-y-3">
                             <!-- Hidden Native File Inputs -->
                             <input type="file" id="cameraImageInput" accept="image/*" capture="environment" class="hidden" onchange="handleImageUpload(event)">
                             <input type="file" id="galleryImageInput" accept="image/*" multiple class="hidden" onchange="handleImageUpload(event)">
 
                             <!-- Side-by-side Camera & Gallery Buttons -->
                             <div class="grid grid-cols-2 gap-2.5">
-                                <button type="button" onclick="triggerCameraUpload()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm flex items-center justify-center space-x-1.5 transition active:scale-[0.98]">
+                                <button type="button" onclick="triggerCameraUpload()" class="py-2.5 px-3 rounded-xl bg-anonpink hover:opacity-90 text-ink text-xs font-bold shadow-sm flex items-center justify-center space-x-1.5 transition active:scale-[0.98]">
                                     <i data-lucide="camera" class="w-4 h-4 shrink-0"></i>
                                     <span>📸 即時影相</span>
                                 </button>
-                                <button type="button" onclick="triggerGalleryUpload()" class="py-2.5 px-3 rounded-xl bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 hover:border-emerald-300 text-xs font-bold shadow-sm flex items-center justify-center space-x-1.5 transition active:scale-[0.98]">
-                                    <i data-lucide="images" class="w-4 h-4 shrink-0 text-emerald-600"></i>
+                                <button type="button" onclick="triggerGalleryUpload()" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-anonpink border border-slate-700/80 hover:border-anonpink/50 text-xs font-bold shadow-sm flex items-center justify-center space-x-1.5 transition active:scale-[0.98]">
+                                    <i data-lucide="images" class="w-4 h-4 shrink-0 text-anonpink"></i>
                                     <span>🖼️ 相簿揀相 (可多選)</span>
                                 </button>
                             </div>
@@ -246,53 +260,53 @@
                     <!-- Text Description Input + Quick Presets -->
                     <div>
                         <div class="flex items-center justify-between mb-1.5">
-                            <label class="block text-xs font-medium text-slate-600">2. 文字描述 / 補充細節（例如少飯、走汁、份量）</label>
-                            <span class="text-[11px] text-emerald-600 font-medium">淨係打字都得！</span>
+                            <label class="block text-xs font-medium text-slate-300">2. 文字描述 / 補充細節（例如少飯、走汁、份量）</label>
+                            <span class="text-[11px] text-anonpink font-medium">淨係打字都得！</span>
                         </div>
-                        <textarea id="foodTextInput" rows="3" placeholder="例如：茶餐廳叉雞飯少飯走汁 + 凍檸茶少甜、或者「兩隻烚蛋加一杯無糖豆漿」..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition"></textarea>
+                        <textarea id="foodTextInput" rows="3" placeholder="例如：茶餐廳叉雞飯少飯走汁 + 凍檸茶少甜、或者「兩隻烚蛋加一杯無糖豆漿」..." class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-anonpink focus:bg-surface transition"></textarea>
 
                         <!-- Quick Cantonese Presets -->
                         <div class="mt-2 flex flex-wrap gap-1.5">
                             <span class="text-[11px] text-slate-400 self-center mr-1">常見快選：</span>
-                            <button type="button" onclick="fillPreset('沙嗲牛肉麵配炒蛋牛油多士 + 熱奶茶無糖')" class="text-xs px-2.5 py-1 rounded-full bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 transition">🍜 茶記常餐</button>
-                            <button type="button" onclick="fillPreset('燒味雙拼：去皮切雞拼瘦叉燒飯（少飯、走汁）')" class="text-xs px-2.5 py-1 rounded-full bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 transition">🍗 叉雞飯少飯</button>
-                            <button type="button" onclick="fillPreset('米線一碗：清湯底、雞肉、生菜、響鈴兩條')" class="text-xs px-2.5 py-1 rounded-full bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 transition">🍲 譚仔清湯米線</button>
-                            <button type="button" onclick="fillPreset('兩隻烚雞蛋 + 一杯無糖高鈣豆漿 + 一條香蕉')" class="text-xs px-2.5 py-1 rounded-full bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 transition">🥚 增肌減脂早餐</button>
+                            <button type="button" onclick="fillPreset('沙嗲牛肉麵配炒蛋牛油多士 + 熱奶茶無糖')" class="text-xs px-2.5 py-1 rounded-full bg-slate-800 hover:bg-anonpink/15 hover:text-anonpink text-slate-300 transition">🍜 茶記常餐</button>
+                            <button type="button" onclick="fillPreset('燒味雙拼：去皮切雞拼瘦叉燒飯（少飯、走汁）')" class="text-xs px-2.5 py-1 rounded-full bg-slate-800 hover:bg-anonpink/15 hover:text-anonpink text-slate-300 transition">🍗 叉雞飯少飯</button>
+                            <button type="button" onclick="fillPreset('米線一碗：清湯底、雞肉、生菜、響鈴兩條')" class="text-xs px-2.5 py-1 rounded-full bg-slate-800 hover:bg-anonpink/15 hover:text-anonpink text-slate-300 transition">🍲 譚仔清湯米線</button>
+                            <button type="button" onclick="fillPreset('兩隻烚雞蛋 + 一杯無糖高鈣豆漿 + 一條香蕉')" class="text-xs px-2.5 py-1 rounded-full bg-slate-800 hover:bg-anonpink/15 hover:text-anonpink text-slate-300 transition">🥚 增肌減脂早餐</button>
                         </div>
                     </div>
 
                     <!-- Analyze Action Button -->
-                    <button type="button" id="analyzeBtn" onclick="analyzeFoodWithGemini()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold text-sm shadow-md shadow-emerald-500/20 flex items-center justify-center space-x-2 transition transform active:scale-[0.99]">
+                    <button type="button" id="analyzeBtn" onclick="analyzeFoodWithGemini()" class="w-full py-3 px-4 rounded-xl bg-anonpink hover:opacity-90 text-ink font-bold text-sm shadow-md shadow-emerald-500/20 flex items-center justify-center space-x-2 transition transform active:scale-[0.99]">
                         <i data-lucide="sparkles" class="w-5 h-5"></i>
                         <span>用 Gemini AI 估算卡路里 &amp; 營養素</span>
                     </button>
                 </div>
 
                 <!-- Right Column: AI Estimation Result & Editable Form -->
-                <div class="lg:col-span-6 bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+                <div class="lg:col-span-6 bg-surface rounded-2xl p-5 shadow-sm border border-slate-800 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
                             <div class="flex items-center space-x-2">
-                                <i data-lucide="clipboard-check" class="w-5 h-5 text-emerald-600"></i>
-                                <h2 class="font-bold text-slate-800 text-base">估算結果與微調儲存</h2>
+                                <i data-lucide="clipboard-check" class="w-5 h-5 text-anonpink"></i>
+                                <h2 class="font-bold text-slate-100 text-base">估算結果與微調儲存</h2>
                             </div>
-                            <button type="button" onclick="resetAnalysisForm()" class="text-xs text-slate-400 hover:text-slate-600 flex items-center space-x-1">
+                            <button type="button" onclick="resetAnalysisForm()" class="text-xs text-slate-400 hover:text-slate-300 flex items-center space-x-1">
                                 <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
                                 <span>重設</span>
                             </button>
                         </div>
 
                         <!-- API Error Banner -->
-                        <div id="apiErrorBanner" class="hidden mb-4 p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-800 space-y-2">
+                        <div id="apiErrorBanner" class="hidden mb-4 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-200 space-y-2">
                             <div class="flex items-start justify-between gap-2">
                                 <div class="flex items-start gap-2">
-                                    <i data-lucide="alert-circle" class="w-4 h-4 text-red-600 shrink-0 mt-0.5"></i>
+                                    <i data-lucide="alert-circle" class="w-4 h-4 text-rose-400 shrink-0 mt-0.5"></i>
                                     <div>
                                         <span class="font-bold">AI 分析發生錯誤：</span>
-                                        <p id="apiErrorText" class="mt-0.5 text-red-700 leading-relaxed break-words"></p>
+                                        <p id="apiErrorText" class="mt-0.5 text-rose-300 leading-relaxed break-words"></p>
                                     </div>
                                 </div>
-                                <button type="button" onclick="hideEl('apiErrorBanner')" class="text-red-400 hover:text-red-600 shrink-0">
+                                <button type="button" onclick="hideEl('apiErrorBanner')" class="text-red-400 hover:text-rose-400 shrink-0">
                                     <i data-lucide="x" class="w-4 h-4"></i>
                                 </button>
                             </div>
@@ -306,51 +320,51 @@
 
                         <!-- Loading State Overlay -->
                         <div id="aiLoadingBox" class="hidden py-12 text-center space-y-3">
-                            <div class="w-12 h-12 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
-                            <p class="text-sm font-semibold text-slate-700">Gemini 營養師緊密分析緊你嘅餐點...</p>
+                            <div class="w-12 h-12 border-4 border-anonpink border-t-transparent rounded-full animate-spin mx-auto"></div>
+                            <p class="text-sm font-semibold text-slate-200">Gemini 營養師緊密分析緊你嘅餐點...</p>
                             <p class="text-xs text-slate-400">正在拆解食材份量、蛋白質、碳水化合物及脂肪含量</p>
                         </div>
 
                         <!-- Result Form (Editable for both AI & Manual entry) -->
                         <div id="resultEditForm" class="space-y-4">
                             <div>
-                                <label class="block text-xs font-medium text-slate-500 mb-1">餐點名稱（可自行修改）</label>
-                                <input type="text" id="resDishName" placeholder="AI 分析後會自動填寫，或直接手動輸入..." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <label class="block text-xs font-medium text-slate-400 mb-1">餐點名稱（可自行修改）</label>
+                                <input type="text" id="resDishName" placeholder="AI 分析後會自動填寫，或直接手動輸入..." class="w-full px-3.5 py-2 bg-slate-900 border border-slate-700/80 rounded-xl text-sm font-bold text-slate-100 focus:outline-none focus:ring-2 focus:ring-anonpink">
                             </div>
 
                             <!-- 4 Macro Cards (Editable Inputs) -->
                             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                                <div class="p-3 rounded-xl bg-orange-50/70 border border-orange-100">
-                                    <label class="block text-[11px] font-semibold text-orange-600">🔥 總熱量 (kcal)</label>
-                                    <input type="number" id="resCalories" value="0" min="0" class="w-full mt-1 bg-transparent text-lg font-extrabold text-slate-900 focus:outline-none border-b border-transparent focus:border-orange-400">
+                                <div class="p-3 rounded-xl bg-orange-500/10 border border-orange-500/25">
+                                    <label class="block text-[11px] font-semibold text-orange-400">🔥 總熱量 (kcal)</label>
+                                    <input type="number" id="resCalories" value="0" min="0" class="w-full mt-1 bg-transparent text-lg font-extrabold text-white focus:outline-none border-b border-transparent focus:border-orange-400">
                                 </div>
-                                <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-100">
-                                    <label class="block text-[11px] font-semibold text-blue-600">🥩 蛋白質 (g)</label>
-                                    <input type="number" id="resProtein" value="0" min="0" step="0.1" class="w-full mt-1 bg-transparent text-lg font-extrabold text-slate-900 focus:outline-none border-b border-transparent focus:border-blue-400">
+                                <div class="p-3 rounded-xl bg-sky-500/10 border border-sky-500/25">
+                                    <label class="block text-[11px] font-semibold text-sky-400">🥩 蛋白質 (g)</label>
+                                    <input type="number" id="resProtein" value="0" min="0" step="0.1" class="w-full mt-1 bg-transparent text-lg font-extrabold text-white focus:outline-none border-b border-transparent focus:border-blue-400">
                                 </div>
-                                <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-100">
-                                    <label class="block text-[11px] font-semibold text-amber-600">🍚 碳水 (g)</label>
-                                    <input type="number" id="resCarbs" value="0" min="0" step="0.1" class="w-full mt-1 bg-transparent text-lg font-extrabold text-slate-900 focus:outline-none border-b border-transparent focus:border-amber-400">
+                                <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25">
+                                    <label class="block text-[11px] font-semibold text-amber-400">🍚 碳水 (g)</label>
+                                    <input type="number" id="resCarbs" value="0" min="0" step="0.1" class="w-full mt-1 bg-transparent text-lg font-extrabold text-white focus:outline-none border-b border-transparent focus:border-amber-400">
                                 </div>
-                                <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-100">
-                                    <label class="block text-[11px] font-semibold text-rose-600">🥑 脂肪 (g)</label>
-                                    <input type="number" id="resFat" value="0" min="0" step="0.1" class="w-full mt-1 bg-transparent text-lg font-extrabold text-slate-900 focus:outline-none border-b border-transparent focus:border-rose-400">
+                                <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25">
+                                    <label class="block text-[11px] font-semibold text-rose-400">🥑 脂肪 (g)</label>
+                                    <input type="number" id="resFat" value="0" min="0" step="0.1" class="w-full mt-1 bg-transparent text-lg font-extrabold text-white focus:outline-none border-b border-transparent focus:border-rose-400">
                                 </div>
                             </div>
 
                             <!-- Ingredient Breakdown List -->
                             <div id="breakdownSection" class="hidden space-y-2">
                                 <div class="flex items-center justify-between">
-                                    <span class="text-xs font-semibold text-slate-600">🔍 AI 食材拆解明細</span>
+                                    <span class="text-xs font-semibold text-slate-300">🔍 AI 食材拆解明細</span>
                                     <span class="text-[11px] text-slate-400">數值僅供估算參考</span>
                                 </div>
                                 <div id="breakdownItemsContainer" class="max-h-44 overflow-y-auto space-y-1.5 pr-1"></div>
                             </div>
 
                             <!-- AI Nutritionist Cantonese Tip -->
-                            <div id="aiTipBox" class="hidden p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200/80 flex items-start space-x-2.5">
-                                <i data-lucide="message-square-heart" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
-                                <div class="text-xs text-emerald-900 leading-relaxed">
+                            <div id="aiTipBox" class="hidden p-3.5 rounded-xl bg-anonpink/10 border border-anonpink/30 flex items-start space-x-2.5">
+                                <i data-lucide="message-square-heart" class="w-5 h-5 text-anonpink shrink-0 mt-0.5"></i>
+                                <div class="text-xs text-emerald-200 leading-relaxed">
                                     <span class="font-bold">AI 營養師貼士：</span>
                                     <span id="aiTipText"></span>
                                 </div>
@@ -359,9 +373,9 @@
                     </div>
 
                     <!-- Save to Daily Log Button -->
-                    <div class="pt-4 mt-4 border-t border-slate-100">
-                        <button type="button" onclick="saveMealRecord()" class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-sm flex items-center justify-center space-x-2 transition">
-                            <i data-lucide="plus-circle" class="w-5 h-5 text-emerald-400"></i>
+                    <div class="pt-4 mt-4 border-t border-slate-800">
+                        <button type="button" onclick="saveMealRecord()" class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-md shadow-emerald-500/20 flex items-center justify-center space-x-2 transition">
+                            <i data-lucide="plus-circle" class="w-5 h-5 text-slate-950"></i>
                             <span>儲存到飲食日記</span>
                         </button>
                     </div>
@@ -369,13 +383,13 @@
             </div>
 
             <!-- Selected Date Quick Preview List -->
-            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+            <div class="bg-surface rounded-2xl p-5 shadow-sm border border-slate-800">
                 <div class="flex items-center justify-between mb-3">
-                    <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
-                        <i data-lucide="clock" class="w-4 h-4 text-emerald-600"></i>
+                    <h3 class="font-bold text-slate-100 text-sm flex items-center gap-2">
+                        <i data-lucide="clock" class="w-4 h-4 text-anonpink"></i>
                         <span>所選日期 (<span id="quickPreviewDateLabel">今日</span>) 已記錄餐點</span>
                     </h3>
-                    <button type="button" onclick="switchTab('daily')" class="text-xs text-emerald-600 hover:text-emerald-700 font-semibold flex items-center gap-1">
+                    <button type="button" onclick="switchTab('daily')" class="text-xs text-anonpink hover:text-anonpink font-semibold flex items-center gap-1">
                         <span>睇完整統計</span>
                         <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                     </button>
@@ -387,15 +401,15 @@
         <!-- TAB 2: Daily Diet Log & Nutrition Summary (📅 每日統計) -->
         <section id="tab-daily" class="hidden space-y-6">
             <!-- Top Summary Dashboard Card -->
-            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+            <div class="bg-surface rounded-2xl p-5 shadow-sm border border-slate-800">
                 <div class="flex items-center justify-between mb-4">
                     <div>
-                        <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                        <h2 class="text-base font-bold text-slate-100 flex items-center gap-2">
                             <span id="dailyDashboardDateTitle">今日營養攝取總覽</span>
                         </h2>
                         <p class="text-xs text-slate-400">根據你設定嘅每日目標計算進度</p>
                     </div>
-                    <button type="button" onclick="openGoalsModal()" class="text-xs text-emerald-600 hover:underline font-medium flex items-center gap-1">
+                    <button type="button" onclick="openGoalsModal()" class="text-xs text-anonpink hover:underline font-medium flex items-center gap-1">
                         <i data-lucide="sliders" class="w-3.5 h-3.5"></i>
                         <span>調整目標</span>
                     </button>
@@ -403,22 +417,22 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                     <!-- Calorie Ring -->
-                    <div class="md:col-span-5 flex items-center justify-center sm:justify-start space-x-5 bg-slate-50/80 p-4 rounded-2xl border border-slate-100">
+                    <div class="md:col-span-5 flex items-center justify-center sm:justify-start space-x-5 bg-canvas/70 p-4 rounded-2xl border border-slate-800">
                         <div class="relative w-28 h-28 shrink-0">
                             <svg class="w-28 h-28" viewBox="0 0 120 120">
-                                <circle class="text-slate-200" stroke-width="10" stroke="currentColor" fill="transparent" r="50" cx="60" cy="60"/>
-                                <circle id="calorieProgressCircle" class="text-emerald-500 progress-ring__circle" stroke-width="10" stroke-dasharray="314.16" stroke-dashoffset="314.16" stroke-linecap="round" stroke="currentColor" fill="transparent" r="50" cx="60" cy="60"/>
+                                <circle class="text-slate-800" stroke-width="10" stroke="currentColor" fill="transparent" r="50" cx="60" cy="60"/>
+                                <circle id="calorieProgressCircle" class="text-anonpink progress-ring__circle" stroke-width="10" stroke-dasharray="314.16" stroke-dashoffset="314.16" stroke-linecap="round" stroke="currentColor" fill="transparent" r="50" cx="60" cy="60"/>
                             </svg>
                             <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-                                <span id="dailyTotalCalories" class="text-xl font-extrabold text-slate-900">0</span>
+                                <span id="dailyTotalCalories" class="text-xl font-extrabold text-white">0</span>
                                 <span class="text-[10px] text-slate-400 font-medium">/ <span id="dailyGoalCalories">2000</span> kcal</span>
                             </div>
                         </div>
                         <div class="space-y-1.5">
-                            <div class="text-xs font-medium text-slate-500">熱量狀態</div>
-                            <div id="calorieRemainBadge" class="text-base font-bold text-emerald-600">仲可以攝取 2000 kcal</div>
+                            <div class="text-xs font-medium text-slate-400">熱量狀態</div>
+                            <div id="calorieRemainBadge" class="text-base font-bold text-anonpink">仲可以攝取 2000 kcal</div>
                             <div class="text-[11px] text-slate-400">
-                                已記錄 <span id="dailyMealCount" class="font-semibold text-slate-700">0</span> 餐
+                                已記錄 <span id="dailyMealCount" class="font-semibold text-slate-200">0</span> 餐
                             </div>
                         </div>
                     </div>
@@ -428,16 +442,16 @@
                         <!-- Protein -->
                         <div>
                             <div class="flex justify-between text-xs mb-1">
-                                <span class="font-bold text-slate-700 flex items-center gap-1.5">
+                                <span class="font-bold text-slate-200 flex items-center gap-1.5">
                                     <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
                                     蛋白質 (Protein)
                                 </span>
-                                <span class="text-slate-600 font-medium">
-                                    <strong id="dailyProteinVal" class="text-slate-900">0</strong> / <span id="goalProteinVal">125</span> g
+                                <span class="text-slate-300 font-medium">
+                                    <strong id="dailyProteinVal" class="text-white">0</strong> / <span id="goalProteinVal">125</span> g
                                     <span id="dailyProteinPct" class="text-[11px] text-slate-400 ml-1">(0%)</span>
                                 </span>
                             </div>
-                            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
                                 <div id="barProtein" class="h-full bg-blue-500 rounded-full transition-all duration-500" style="width: 0%"></div>
                             </div>
                         </div>
@@ -445,16 +459,16 @@
                         <!-- Carbs -->
                         <div>
                             <div class="flex justify-between text-xs mb-1">
-                                <span class="font-bold text-slate-700 flex items-center gap-1.5">
+                                <span class="font-bold text-slate-200 flex items-center gap-1.5">
                                     <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
                                     碳水化合物 (Carbs)
                                 </span>
-                                <span class="text-slate-600 font-medium">
-                                    <strong id="dailyCarbsVal" class="text-slate-900">0</strong> / <span id="goalCarbsVal">225</span> g
+                                <span class="text-slate-300 font-medium">
+                                    <strong id="dailyCarbsVal" class="text-white">0</strong> / <span id="goalCarbsVal">225</span> g
                                     <span id="dailyCarbsPct" class="text-[11px] text-slate-400 ml-1">(0%)</span>
                                 </span>
                             </div>
-                            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
                                 <div id="barCarbs" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width: 0%"></div>
                             </div>
                         </div>
@@ -462,16 +476,16 @@
                         <!-- Fat -->
                         <div>
                             <div class="flex justify-between text-xs mb-1">
-                                <span class="font-bold text-slate-700 flex items-center gap-1.5">
+                                <span class="font-bold text-slate-200 flex items-center gap-1.5">
                                     <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
                                     脂肪 (Fat)
                                 </span>
-                                <span class="text-slate-600 font-medium">
-                                    <strong id="dailyFatVal" class="text-slate-900">0</strong> / <span id="goalFatVal">65</span> g
+                                <span class="text-slate-300 font-medium">
+                                    <strong id="dailyFatVal" class="text-white">0</strong> / <span id="goalFatVal">65</span> g
                                     <span id="dailyFatPct" class="text-[11px] text-slate-400 ml-1">(0%)</span>
                                 </span>
                             </div>
-                            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
                                 <div id="barFat" class="h-full bg-rose-500 rounded-full transition-all duration-500" style="width: 0%"></div>
                             </div>
                         </div>
@@ -480,13 +494,13 @@
             </div>
 
             <!-- Detailed Timeline Meal List -->
-            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+            <div class="bg-surface rounded-2xl p-5 shadow-sm border border-slate-800">
                 <div class="flex items-center justify-between mb-4">
-                    <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
-                        <i data-lucide="list-ordered" class="w-5 h-5 text-emerald-600"></i>
+                    <h3 class="font-bold text-slate-100 text-base flex items-center gap-2">
+                        <i data-lucide="list-ordered" class="w-5 h-5 text-anonpink"></i>
                         <span>當日飲食時間軸</span>
                     </h3>
-                    <button type="button" onclick="switchTab('record')" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold flex items-center gap-1 transition">
+                    <button type="button" onclick="switchTab('record')" class="px-3 py-1.5 rounded-xl bg-anonpink/15 hover:bg-anonpink/150/25 text-anonpink text-xs font-semibold flex items-center gap-1 transition">
                         <i data-lucide="plus" class="w-4 h-4"></i>
                         <span>新增記錄</span>
                     </button>
@@ -500,34 +514,34 @@
         <section id="tab-weekly" class="hidden space-y-6">
             <!-- Weekly Summary Cards -->
             <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5">
-                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80">
+                <div class="bg-surface p-4 rounded-2xl shadow-sm border border-slate-800">
                     <span class="text-xs text-slate-400 font-medium">7日平均卡路里</span>
                     <div class="mt-1 flex items-baseline space-x-1">
-                        <span id="weekAvgCal" class="text-2xl font-extrabold text-slate-900">0</span>
-                        <span class="text-xs text-slate-500">kcal/日</span>
+                        <span id="weekAvgCal" class="text-2xl font-extrabold text-white">0</span>
+                        <span class="text-xs text-slate-400">kcal/日</span>
                     </div>
-                    <p id="weekCalSub" class="text-[11px] text-emerald-600 mt-1">目標: 2000 kcal</p>
+                    <p id="weekCalSub" class="text-[11px] text-anonpink mt-1">目標: 2000 kcal</p>
                 </div>
-                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80">
+                <div class="bg-surface p-4 rounded-2xl shadow-sm border border-slate-800">
                     <span class="text-xs text-slate-400 font-medium">7日平均蛋白質</span>
                     <div class="mt-1 flex items-baseline space-x-1">
-                        <span id="weekAvgProtein" class="text-2xl font-extrabold text-blue-600">0</span>
-                        <span class="text-xs text-slate-500">g/日</span>
+                        <span id="weekAvgProtein" class="text-2xl font-extrabold text-sky-400">0</span>
+                        <span class="text-xs text-slate-400">g/日</span>
                     </div>
                     <p class="text-[11px] text-slate-400 mt-1">增肌修復指標</p>
                 </div>
-                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80">
+                <div class="bg-surface p-4 rounded-2xl shadow-sm border border-slate-800">
                     <span class="text-xs text-slate-400 font-medium">7日平均碳水 / 脂肪</span>
                     <div class="mt-1 flex items-baseline space-x-1">
-                        <span id="weekAvgCarbsFat" class="text-xl font-extrabold text-slate-800">0g / 0g</span>
+                        <span id="weekAvgCarbsFat" class="text-xl font-extrabold text-slate-100">0g / 0g</span>
                     </div>
                     <p class="text-[11px] text-slate-400 mt-1">碳水與脂肪日均</p>
                 </div>
-                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80">
+                <div class="bg-surface p-4 rounded-2xl shadow-sm border border-slate-800">
                     <span class="text-xs text-slate-400 font-medium">過去7日記錄天數</span>
                     <div class="mt-1 flex items-baseline space-x-1">
-                        <span id="weekLoggedDays" class="text-2xl font-extrabold text-emerald-600">0 / 7</span>
-                        <span class="text-xs text-slate-500">日</span>
+                        <span id="weekLoggedDays" class="text-2xl font-extrabold text-anonpink">0 / 7</span>
+                        <span class="text-xs text-slate-400">日</span>
                     </div>
                     <p class="text-[11px] text-slate-400 mt-1">持續記錄有助達成目標</p>
                 </div>
@@ -536,13 +550,13 @@
             <!-- Charts Grid -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <!-- 7-Day Calorie Chart -->
-                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80">
+                <div class="bg-surface p-5 rounded-2xl shadow-sm border border-slate-800">
                     <div class="flex items-center justify-between mb-4">
                         <div>
-                            <h3 class="font-bold text-slate-800 text-sm">🔥 過去 7 日卡路里攝取趨勢</h3>
+                            <h3 class="font-bold text-slate-100 text-sm">🔥 過去 7 日卡路里攝取趨勢</h3>
                             <p class="text-xs text-slate-400">連同每日熱量目標虛線對比</p>
                         </div>
-                        <span id="weekRangeLabel1" class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg"></span>
+                        <span id="weekRangeLabel1" class="text-xs font-medium text-slate-400 bg-slate-800 px-2.5 py-1 rounded-lg"></span>
                     </div>
                     <div class="h-64 relative">
                         <canvas id="weeklyCalorieChart"></canvas>
@@ -550,10 +564,10 @@
                 </div>
 
                 <!-- 7-Day Macros Stacked Chart -->
-                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80">
+                <div class="bg-surface p-5 rounded-2xl shadow-sm border border-slate-800">
                     <div class="flex items-center justify-between mb-4">
                         <div>
-                            <h3 class="font-bold text-slate-800 text-sm">🥗 過去 7 日三大營養素分佈 (克)</h3>
+                            <h3 class="font-bold text-slate-100 text-sm">🥗 過去 7 日三大營養素分佈 (克)</h3>
                             <p class="text-xs text-slate-400">蛋白質、碳水化合物、脂肪每日攝取量</p>
                         </div>
                     </div>
@@ -564,11 +578,11 @@
             </div>
 
             <!-- Weekly Day-by-Day Table Breakdown -->
-            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 overflow-x-auto">
-                <h3 class="font-bold text-slate-800 text-sm mb-3">📋 過去 7 日詳細數值表</h3>
+            <div class="bg-surface rounded-2xl p-5 shadow-sm border border-slate-800 overflow-x-auto">
+                <h3 class="font-bold text-slate-100 text-sm mb-3">📋 過去 7 日詳細數值表</h3>
                 <table class="w-full text-left border-collapse text-xs">
                     <thead>
-                        <tr class="border-b border-slate-200 text-slate-400">
+                        <tr class="border-b border-slate-700/80 text-slate-400">
                             <th class="py-2.5 px-2">日期</th>
                             <th class="py-2.5 px-2">餐數</th>
                             <th class="py-2.5 px-2">總熱量 (kcal)</th>
@@ -578,15 +592,16 @@
                             <th class="py-2.5 px-2 text-right">操作</th>
                         </tr>
                     </thead>
-                    <tbody id="weeklyTableBody" class="divide-y divide-slate-100 text-slate-700"></tbody>
+                    <tbody id="weeklyTableBody" class="divide-y divide-slate-800 text-slate-200"></tbody>
                 </table>
             </div>
         </section>
 
+        <footer class="pt-6 pb-2 text-center text-[11px] text-slate-500">anon.hk Vault · NutriSnap ・ 所有飲食記錄均自動儲存於本機瀏覽器</footer>
     </main>
 
     <!-- Mobile Bottom Tab Navigation -->
-    <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-40 flex justify-around py-2 px-2 shadow-lg">
+    <nav class="md:hidden fixed bottom-0 inset-x-0 bg-surface/95 backdrop-blur-md border-t border-slate-800 z-40 flex justify-around py-2 px-2 shadow-lg">
         <button type="button" onclick="switchTab('record')" id="tabBtn-record-mobile" class="flex flex-col items-center py-1 px-4 rounded-xl text-xs font-semibold transition">
             <i data-lucide="camera" class="w-5 h-5 mb-0.5"></i>
             <span>記錄飲食</span>
@@ -602,21 +617,21 @@
     </nav>
 
     <!-- MODAL 0: Gemini API Configuration Modal -->
-    <div id="apiConfigModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-100 space-y-4 max-h-[92vh] overflow-y-auto">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
-                    <i data-lucide="key-round" class="w-5 h-5 text-emerald-600"></i>
+    <div id="apiConfigModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-800 space-y-4 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="font-bold text-white text-base flex items-center gap-2">
+                    <i data-lucide="key-round" class="w-5 h-5 text-anonpink"></i>
                     <span>Gemini API 設定</span>
                 </h3>
-                <button type="button" onclick="closeApiConfigModal()" class="text-slate-400 hover:text-slate-600 p-1">
+                <button type="button" onclick="closeApiConfigModal()" class="text-slate-400 hover:text-slate-300 p-1">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
 
             <!-- Prompt Notice -->
-            <div id="apiModalReasonBox" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800 flex items-start gap-2">
-                <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+            <div id="apiModalReasonBox" class="hidden p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 flex items-start gap-2">
+                <i data-lucide="info" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
                 <span id="apiModalReasonText">請先輸入你嘅 Gemini API Key 先可以用 AI 分析食物！</span>
             </div>
 
@@ -624,15 +639,15 @@
                 <!-- API Key Field -->
                 <div>
                     <div class="flex items-center justify-between mb-1">
-                        <label class="font-semibold text-slate-700">Gemini API Key</label>
-                        <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-emerald-600 hover:text-emerald-700 hover:underline font-medium flex items-center gap-1">
+                        <label class="font-semibold text-slate-200">Gemini API Key</label>
+                        <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-anonpink hover:text-anonpink hover:underline font-medium flex items-center gap-1">
                             <span>免費獲取 API Key</span>
                             <i data-lucide="external-link" class="w-3 h-3"></i>
                         </a>
                     </div>
                     <div class="relative">
-                        <input type="password" id="inputApiKey" placeholder="AIzaSy..." class="w-full pl-3.5 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white">
-                        <button type="button" onclick="toggleApiKeyVisibility()" class="absolute inset-y-0 right-0 px-3 text-slate-400 hover:text-slate-600 flex items-center" title="顯示/隱藏 API Key">
+                        <input type="password" id="inputApiKey" placeholder="AIzaSy..." class="w-full pl-3.5 pr-10 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-sm font-mono text-slate-100 focus:outline-none focus:ring-2 focus:ring-anonpink focus:bg-surface">
+                        <button type="button" onclick="toggleApiKeyVisibility()" class="absolute inset-y-0 right-0 px-3 text-slate-400 hover:text-slate-300 flex items-center" title="顯示/隱藏 API Key">
                             <i id="apiKeyEyeIcon" data-lucide="eye" class="w-4 h-4"></i>
                         </button>
                     </div>
@@ -642,13 +657,13 @@
                 <!-- Model Selector + Auto-Fetch Button -->
                 <div>
                     <div class="flex items-center justify-between mb-1 gap-2">
-                        <label class="font-semibold text-slate-700">選擇 Gemini 模型 (Model)</label>
-                        <button type="button" id="fetchModelsBtn" onclick="fetchAvailableModels(false)" class="text-[11px] px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold flex items-center gap-1 transition shrink-0">
+                        <label class="font-semibold text-slate-200">選擇 Gemini 模型 (Model)</label>
+                        <button type="button" id="fetchModelsBtn" onclick="fetchAvailableModels(false)" class="text-[11px] px-2.5 py-1 rounded-lg bg-anonpink/15 hover:bg-anonpink/150/25 text-anonpink font-semibold flex items-center gap-1 transition shrink-0">
                             <i data-lucide="refresh-cw" class="w-3 h-3"></i>
                             <span>🔄 自動讀取可用模型</span>
                         </button>
                     </div>
-                    <select id="inputApiModel" onchange="handleModelSelectChange()" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <select id="inputApiModel" onchange="handleModelSelectChange()" class="w-full px-3 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs font-semibold text-slate-100 focus:outline-none focus:ring-2 focus:ring-anonpink">
                         <optgroup id="liveModelsOptGroup" label="🌐 帳號實時可用模型 (Live)" class="hidden"></optgroup>
                         <optgroup label="🚀 Gemini 4 Series (Latest Frontier)">
                             <option value="gemini-4-hydrogen">gemini-4-hydrogen [⚡ 快速 ~2-5s] — Gemini 4 Hydrogen</option>
@@ -677,8 +692,8 @@
 
                 <!-- Custom Model ID Input (Revealed when 'custom' is selected) -->
                 <div id="customModelContainer" class="hidden pt-1">
-                    <label class="block font-semibold text-slate-700 mb-1">輸入自訂模型 ID (Custom Model String)</label>
-                    <input type="text" id="inputCustomModel" placeholder="例如：gemini-4-hydrogen-exp 或 gemini-3.8-pro" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white">
+                    <label class="block font-semibold text-slate-200 mb-1">輸入自訂模型 ID (Custom Model String)</label>
+                    <input type="text" id="inputCustomModel" placeholder="例如：gemini-4-hydrogen-exp 或 gemini-3.8-pro" class="w-full px-3.5 py-2 bg-slate-900 border border-slate-700/80 rounded-xl text-xs font-mono text-slate-100 focus:outline-none focus:ring-2 focus:ring-anonpink focus:bg-surface">
                     <p class="text-[11px] text-slate-400 mt-1">支援直接輸入 Google AI Studio 推出嘅任何最新模型代號。</p>
                 </div>
 
@@ -686,81 +701,81 @@
                 <div id="apiTestResultBox" class="hidden p-3 rounded-xl text-xs font-medium leading-relaxed"></div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800">
                 <div class="flex items-center space-x-1.5">
-                    <button type="button" id="testApiBtn" onclick="testGeminiConnection()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
-                        <i data-lucide="plug-zap" class="w-3.5 h-3.5 text-emerald-600"></i>
+                    <button type="button" id="testApiBtn" onclick="testGeminiConnection()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition">
+                        <i data-lucide="plug-zap" class="w-3.5 h-3.5 text-anonpink"></i>
                         <span>測試連線</span>
                     </button>
-                    <button type="button" onclick="clearSavedApiKey()" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold transition">
+                    <button type="button" onclick="clearSavedApiKey()" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-semibold transition">
                         清除 Key
                     </button>
                 </div>
                 <div class="flex items-center space-x-2">
-                    <button type="button" onclick="closeApiConfigModal()" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-semibold hover:bg-slate-200">取消</button>
-                    <button type="button" onclick="saveApiConfig()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 shadow-sm">儲存設定</button>
+                    <button type="button" onclick="closeApiConfigModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold hover:bg-slate-700">取消</button>
+                    <button type="button" onclick="saveApiConfig()" class="px-4 py-2 rounded-xl bg-anonpink text-ink text-xs font-bold hover:opacity-90 shadow-sm">儲存設定</button>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- MODAL 1: Daily Nutrition Goals Setting -->
-    <div id="goalsModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-100 space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
-                    <i data-lucide="target" class="w-5 h-5 text-emerald-600"></i>
+    <div id="goalsModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-800 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="font-bold text-white text-base flex items-center gap-2">
+                    <i data-lucide="target" class="w-5 h-5 text-anonpink"></i>
                     <span>設定每日營養目標</span>
                 </h3>
-                <button type="button" onclick="closeGoalsModal()" class="text-slate-400 hover:text-slate-600 p-1">
+                <button type="button" onclick="closeGoalsModal()" class="text-slate-400 hover:text-slate-300 p-1">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
 
             <div class="space-y-3 text-xs">
                 <div class="flex gap-2">
-                    <button type="button" onclick="applyGoalPreset(1600, 110, 160, 50)" class="flex-1 py-2 px-2 rounded-xl bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 font-semibold transition">減脂 (1600)</button>
-                    <button type="button" onclick="applyGoalPreset(2000, 125, 225, 65)" class="flex-1 py-2 px-2 rounded-xl bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 font-semibold transition">維持 (2000)</button>
-                    <button type="button" onclick="applyGoalPreset(2500, 160, 290, 75)" class="flex-1 py-2 px-2 rounded-xl bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 font-semibold transition">增肌 (2500)</button>
+                    <button type="button" onclick="applyGoalPreset(1600, 110, 160, 50)" class="flex-1 py-2 px-2 rounded-xl bg-slate-800 hover:bg-anonpink/15 hover:text-anonpink font-semibold transition">減脂 (1600)</button>
+                    <button type="button" onclick="applyGoalPreset(2000, 125, 225, 65)" class="flex-1 py-2 px-2 rounded-xl bg-slate-800 hover:bg-anonpink/15 hover:text-anonpink font-semibold transition">維持 (2000)</button>
+                    <button type="button" onclick="applyGoalPreset(2500, 160, 290, 75)" class="flex-1 py-2 px-2 rounded-xl bg-slate-800 hover:bg-anonpink/15 hover:text-anonpink font-semibold transition">增肌 (2500)</button>
                 </div>
 
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">🔥 每日目標總熱量 (kcal)</label>
-                    <input type="number" id="inputGoalCal" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <label class="block font-semibold text-slate-200 mb-1">🔥 每日目標總熱量 (kcal)</label>
+                    <input type="number" id="inputGoalCal" class="w-full px-3 py-2 border border-slate-700/80 rounded-xl text-sm font-bold text-slate-100 focus:outline-none focus:ring-2 focus:ring-anonpink">
                 </div>
                 <div class="grid grid-cols-3 gap-2.5">
                     <div>
-                        <label class="block font-semibold text-blue-600 mb-1">蛋白質 (g)</label>
-                        <input type="number" id="inputGoalProtein" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <label class="block font-semibold text-sky-400 mb-1">蛋白質 (g)</label>
+                        <input type="number" id="inputGoalProtein" class="w-full px-3 py-2 border border-slate-700/80 rounded-xl text-sm font-bold text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500">
                     </div>
                     <div>
-                        <label class="block font-semibold text-amber-600 mb-1">碳水 (g)</label>
-                        <input type="number" id="inputGoalCarbs" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <label class="block font-semibold text-amber-400 mb-1">碳水 (g)</label>
+                        <input type="number" id="inputGoalCarbs" class="w-full px-3 py-2 border border-slate-700/80 rounded-xl text-sm font-bold text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500">
                     </div>
                     <div>
-                        <label class="block font-semibold text-rose-600 mb-1">脂肪 (g)</label>
-                        <input type="number" id="inputGoalFat" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500">
+                        <label class="block font-semibold text-rose-400 mb-1">脂肪 (g)</label>
+                        <input type="number" id="inputGoalFat" class="w-full px-3 py-2 border border-slate-700/80 rounded-xl text-sm font-bold text-slate-100 focus:outline-none focus:ring-2 focus:ring-rose-500">
                     </div>
                 </div>
             </div>
 
             <div class="flex justify-end space-x-2 pt-2">
-                <button type="button" onclick="closeGoalsModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-semibold hover:bg-slate-200">取消</button>
-                <button type="button" onclick="saveGoals()" class="px-5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 shadow-sm">儲存目標</button>
+                <button type="button" onclick="closeGoalsModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold hover:bg-slate-700">取消</button>
+                <button type="button" onclick="saveGoals()" class="px-5 py-2 rounded-xl bg-anonpink text-ink text-xs font-bold hover:opacity-90 shadow-sm">儲存目標</button>
             </div>
         </div>
     </div>
 
     <!-- MODAL 2: Clear All Data Confirmation -->
-    <div id="clearConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-100 space-y-4 text-center">
-            <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto">
+    <div id="clearConfirmModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-800 space-y-4 text-center">
+            <div class="w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center mx-auto">
                 <i data-lucide="alert-triangle" class="w-6 h-6"></i>
             </div>
-            <h3 class="font-bold text-slate-900 text-base">確定要清空所有飲食記錄？</h3>
-            <p class="text-xs text-slate-500">呢個動作會刪除瀏覽器入面儲存嘅所有飲食記錄，無法復原。</p>
+            <h3 class="font-bold text-white text-base">確定要清空所有飲食記錄？</h3>
+            <p class="text-xs text-slate-400">呢個動作會刪除瀏覽器入面儲存嘅所有飲食記錄，無法復原。</p>
             <div class="flex space-x-2 pt-2">
-                <button type="button" onclick="closeClearConfirmModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">取消</button>
+                <button type="button" onclick="closeClearConfirmModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-slate-200 text-xs font-semibold">取消</button>
                 <button type="button" onclick="confirmClearAllData()" class="flex-1 py-2.5 rounded-xl bg-red-600 text-white text-xs font-semibold hover:bg-red-700">確定清空</button>
             </div>
         </div>
@@ -1013,11 +1028,11 @@
             const hasKey = Boolean(apiConfig.apiKey && apiConfig.apiKey.trim().length > 5);
             if (dot && navBtn) {
                 if (hasKey) {
-                    dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-                    navBtn.className = 'flex items-center space-x-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold transition border border-emerald-200/80';
+                    dot.className = 'w-2 h-2 rounded-full bg-anonpink';
+                    navBtn.className = 'flex items-center space-x-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-anonpink/15 hover:bg-anonpink/150/25 text-emerald-300 text-xs font-semibold transition border border-anonpink/30';
                 } else {
                     dot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-pulse';
-                    navBtn.className = 'flex items-center space-x-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition border border-transparent';
+                    navBtn.className = 'flex items-center space-x-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition border border-transparent';
                 }
             }
         }
@@ -1236,7 +1251,7 @@
 
             const testBox = $id('apiTestResultBox');
             if (testBox) {
-                testBox.className = 'p-3 rounded-xl text-xs font-medium bg-slate-100 text-slate-600';
+                testBox.className = 'p-3 rounded-xl text-xs font-medium bg-slate-800 text-slate-300';
                 testBox.textContent = '已清除瀏覽器儲存嘅 API Key。';
                 testBox.classList.remove('hidden');
             }
@@ -1251,7 +1266,7 @@
 
             if (!keyVal) {
                 if (testBox) {
-                    testBox.className = 'p-3 rounded-xl text-xs font-medium bg-red-50 text-red-700 border border-red-200';
+                    testBox.className = 'p-3 rounded-xl text-xs font-medium bg-rose-500/10 text-rose-300 border border-rose-500/30';
                     testBox.textContent = '❌ 請先喺上方輸入你嘅 Gemini API Key 先可以測試連線。';
                     testBox.classList.remove('hidden');
                 }
@@ -1263,7 +1278,7 @@
                 testBtn.classList.add('opacity-60');
             }
             if (testBox) {
-                testBox.className = 'p-3 rounded-xl text-xs font-medium bg-slate-100 text-slate-700';
+                testBox.className = 'p-3 rounded-xl text-xs font-medium bg-slate-800 text-slate-200';
                 testBox.textContent = `⏳ 正在測試連線並量度 ${modelVal} 回應延遲...`;
                 testBox.classList.remove('hidden');
             }
@@ -1290,12 +1305,12 @@
 
                 const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'OK';
                 if (testBox) {
-                    testBox.className = 'p-3 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200';
+                    testBox.className = 'p-3 rounded-xl text-xs font-semibold bg-anonpink/15 text-emerald-300 border border-anonpink/30';
                     testBox.textContent = `✅ 連線成功！實測延遲：${elapsedSec} 秒 (${elapsedMs} ms) — 模型 (${modelVal}) 回應正常 (${reply.trim().slice(0, 20)})。記得撳「儲存設定」！`;
                 }
             } catch (err) {
                 if (testBox) {
-                    testBox.className = 'p-3 rounded-xl text-xs font-medium bg-red-50 text-red-700 border border-red-200';
+                    testBox.className = 'p-3 rounded-xl text-xs font-medium bg-rose-500/10 text-rose-300 border border-rose-500/30';
                     testBox.textContent = `❌ 連線失敗：${err.message || '請檢查 API Key 是否正確或更換模型'}`;
                 }
             } finally {
@@ -1322,15 +1337,15 @@
                 const dBtn = $id(`tabBtn-${t}-desktop`);
                 if (dBtn) {
                     dBtn.className = (t === tabName)
-                        ? 'px-4 py-1.5 rounded-lg text-xs font-semibold transition flex items-center space-x-1.5 bg-white text-emerald-700 shadow-sm'
-                        : 'px-4 py-1.5 rounded-lg text-xs font-semibold transition flex items-center space-x-1.5 text-slate-600 hover:text-slate-900';
+                        ? 'px-4 py-1.5 rounded-lg text-xs font-semibold transition flex items-center space-x-1.5 bg-anonpink text-ink font-bold shadow-sm'
+                        : 'px-4 py-1.5 rounded-lg text-xs font-semibold transition flex items-center space-x-1.5 text-slate-400 hover:text-white';
                 }
 
                 const mBtn = $id(`tabBtn-${t}-mobile`);
                 if (mBtn) {
                     mBtn.className = (t === tabName)
-                        ? 'flex flex-col items-center py-1 px-4 rounded-xl text-xs font-bold text-emerald-600 bg-emerald-50/80 transition'
-                        : 'flex flex-col items-center py-1 px-4 rounded-xl text-xs font-medium text-slate-500 hover:text-slate-800 transition';
+                        ? 'flex flex-col items-center py-1 px-4 rounded-xl text-xs font-bold text-anonpink bg-anonpink/15 transition'
+                        : 'flex flex-col items-center py-1 px-4 rounded-xl text-xs font-medium text-slate-400 hover:text-white transition';
                 }
             });
 
@@ -1484,7 +1499,7 @@
             showEl('uploadedImagesGrid');
 
             grid.innerHTML = currentUploadedImages.map((imgObj, idx) => `
-                <div class="relative group aspect-square rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+                <div class="relative group aspect-square rounded-xl overflow-hidden border border-slate-700/80 bg-surface shadow-sm">
                     <img src="${imgObj.previewUrl}" alt="Food ${idx + 1}" class="w-full h-full object-cover">
                     <span class="absolute bottom-1 left-1 bg-slate-900/70 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-md">#${idx + 1}</span>
                     <button type="button" onclick="removeUploadedImage('${imgObj.id}')" class="absolute top-1 right-1 bg-slate-900/75 hover:bg-red-600 text-white p-1 rounded-full shadow transition" title="移除此相片">
@@ -1684,13 +1699,13 @@
             if (currentDetectedItems.length > 0 && breakdownContainer) {
                 showEl('breakdownSection');
                 breakdownContainer.innerHTML = currentDetectedItems.map(item => `
-                    <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 border border-slate-100 text-xs gap-2">
+                    <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs gap-2">
                         <div class="min-w-0">
-                            <span class="font-semibold text-slate-800">${escapeHtml(item.name)}</span>
+                            <span class="font-semibold text-slate-100">${escapeHtml(item.name)}</span>
                             <span class="text-slate-400 ml-1">(${escapeHtml(item.portion)})</span>
                         </div>
-                        <div class="text-right text-[11px] text-slate-600 space-x-1.5 shrink-0">
-                            <span class="font-bold text-orange-600">${Math.round(Number(item.calories) || 0)} kcal</span>
+                        <div class="text-right text-[11px] text-slate-300 space-x-1.5 shrink-0">
+                            <span class="font-bold text-orange-400">${Math.round(Number(item.calories) || 0)} kcal</span>
                             <span>P:${Math.round(Number(item.protein) || 0)}g</span>
                             <span>C:${Math.round(Number(item.carbs) || 0)}g</span>
                             <span>F:${Math.round(Number(item.fat) || 0)}g</span>
@@ -1791,8 +1806,8 @@
             const todayBadgeBtn = $id('todayBadgeBtn');
             if (todayBadgeBtn) {
                 todayBadgeBtn.className = isToday
-                    ? 'px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold transition'
-                    : 'px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-semibold transition';
+                    ? 'px-2.5 py-1.5 rounded-lg bg-anonpink text-ink text-xs font-bold transition'
+                    : 'px-2.5 py-1.5 rounded-lg bg-anonpink/15 text-anonpink hover:bg-emerald-100 text-xs font-semibold transition';
             }
 
             renderDailyView();
@@ -1810,11 +1825,11 @@
 
         function getMealBadgeColor(mealType) {
             switch (mealType) {
-                case '早餐': return 'bg-amber-100 text-amber-800';
-                case '午餐': return 'bg-emerald-100 text-emerald-800';
-                case '下午茶': return 'bg-purple-100 text-purple-800';
-                case '晚餐': return 'bg-indigo-100 text-indigo-800';
-                default: return 'bg-rose-100 text-rose-800';
+                case '早餐': return 'bg-amber-500/20 text-amber-300';
+                case '午餐': return 'bg-anonpink/20 text-emerald-300';
+                case '下午茶': return 'bg-purple-500/20 text-purple-300';
+                case '晚餐': return 'bg-indigo-500/20 text-indigo-300';
+                default: return 'bg-rose-500/20 text-rose-300';
             }
         }
 
@@ -1852,13 +1867,13 @@
             if (remainBadge && circleEl) {
                 if (remain >= 0) {
                     remainBadge.textContent = `仲可以攝取 ${remain} kcal`;
-                    remainBadge.className = 'text-base font-bold text-emerald-600';
+                    remainBadge.className = 'text-base font-bold text-anonpink';
                     circleEl.classList.remove('text-red-500');
-                    circleEl.classList.add('text-emerald-500');
+                    circleEl.classList.add('text-anonpink');
                 } else {
                     remainBadge.textContent = `超出目標 ${Math.abs(remain)} kcal`;
-                    remainBadge.className = 'text-base font-bold text-red-600';
-                    circleEl.classList.remove('text-emerald-500');
+                    remainBadge.className = 'text-base font-bold text-rose-400';
+                    circleEl.classList.remove('text-anonpink');
                     circleEl.classList.add('text-red-500');
                 }
             }
@@ -1891,7 +1906,7 @@
 
             if (dayMeals.length === 0) {
                 const emptyHtml = `
-                    <div class="text-center py-8 bg-slate-50/70 rounded-2xl border border-dashed border-slate-200">
+                    <div class="text-center py-8 bg-canvas/60 rounded-2xl border border-dashed border-slate-700/80">
                         <p class="text-xs text-slate-400">呢一日暫時仲未有飲食記錄</p>
                     </div>
                 `;
@@ -1909,32 +1924,32 @@
 
                 const thumbHtml = thumbsList.length > 0
                     ? `<div class="relative w-14 h-14 shrink-0">
-                         <img src="${thumbsList[0]}" alt="meal" class="w-14 h-14 rounded-xl object-cover border border-slate-200">
+                         <img src="${thumbsList[0]}" alt="meal" class="w-14 h-14 rounded-xl object-cover border border-slate-700/80">
                          ${extraCount > 0 ? `<span class="absolute -bottom-1 -right-1 bg-slate-900/85 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-md shadow">+${extraCount}</span>` : ''}
                        </div>`
-                    : `<div class="w-14 h-14 rounded-xl bg-slate-100 flex items-center justify-center text-slate-400 shrink-0">
+                    : `<div class="w-14 h-14 rounded-xl bg-slate-800 flex items-center justify-center text-slate-400 shrink-0">
                          <i data-lucide="utensils" class="w-6 h-6"></i>
                        </div>`;
 
                 const itemsBreakdownHtml = (Array.isArray(meal.items) && meal.items.length > 0)
-                    ? `<div class="mt-2 pt-2 border-t border-slate-100 flex flex-wrap gap-1.5">
-                        ${meal.items.map(it => `<span class="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">${escapeHtml(it.name)} (${Math.round(Number(it.calories) || 0)}kcal)</span>`).join('')}
+                    ? `<div class="mt-2 pt-2 border-t border-slate-800 flex flex-wrap gap-1.5">
+                        ${meal.items.map(it => `<span class="text-[11px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded-md">${escapeHtml(it.name)} (${Math.round(Number(it.calories) || 0)}kcal)</span>`).join('')}
                        </div>`
                     : '';
 
                 // Collapsible AI Nutritionist Comment
                 const tipHtml = meal.tip
                     ? `<details class="mt-2 group/tip">
-                         <summary class="list-none cursor-pointer inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1 rounded-lg transition select-none">
+                         <summary class="list-none cursor-pointer inline-flex items-center gap-1.5 text-[11px] font-semibold text-anonpink bg-anonpink/15 hover:bg-anonpink/150/25 px-2.5 py-1 rounded-lg transition select-none">
                            <span>💡 AI 營養師點評</span>
-                           <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-emerald-600 transition-transform duration-200 group-open/tip:rotate-180"></i>
+                           <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-anonpink transition-transform duration-200 group-open/tip:rotate-180"></i>
                          </summary>
-                         <div class="mt-1.5 text-[11px] text-emerald-900 bg-emerald-50/75 border border-emerald-200/70 px-3 py-2 rounded-xl leading-relaxed">${escapeHtml(meal.tip)}</div>
+                         <div class="mt-1.5 text-[11px] text-emerald-200 bg-anonpink/10 border border-anonpink/25 px-3 py-2 rounded-xl leading-relaxed">${escapeHtml(meal.tip)}</div>
                        </details>`
                     : '';
 
                 return `
-                    <div class="p-3.5 rounded-2xl bg-slate-50/60 hover:bg-slate-50 border border-slate-200/70 transition flex items-start justify-between gap-3">
+                    <div class="p-3.5 rounded-2xl bg-canvas/60 hover:bg-slate-800/70 border border-slate-800 transition flex items-start justify-between gap-3">
                         <div class="flex items-start space-x-3 min-w-0 flex-1">
                             ${thumbHtml}
                             <div class="min-w-0 flex-1">
@@ -1942,18 +1957,18 @@
                                     <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${badgeClass}">${escapeHtml(meal.mealType)}</span>
                                     <span class="text-xs text-slate-400 font-medium">${escapeHtml(meal.time)}</span>
                                 </div>
-                                <h4 class="text-sm font-bold text-slate-900 break-words">${escapeHtml(meal.dishName)}</h4>
+                                <h4 class="text-sm font-bold text-white break-words">${escapeHtml(meal.dishName)}</h4>
                                 <div class="flex flex-wrap items-center gap-2 mt-1.5 text-xs">
-                                    <span class="font-extrabold text-orange-600">🔥 ${meal.calories} kcal</span>
-                                    <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 font-medium">蛋白質 ${meal.protein}g</span>
-                                    <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 font-medium">碳水 ${meal.carbs}g</span>
-                                    <span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 font-medium">脂肪 ${meal.fat}g</span>
+                                    <span class="font-extrabold text-orange-400">🔥 ${meal.calories} kcal</span>
+                                    <span class="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 font-medium">蛋白質 ${meal.protein}g</span>
+                                    <span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 font-medium">碳水 ${meal.carbs}g</span>
+                                    <span class="px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-300 font-medium">脂肪 ${meal.fat}g</span>
                                 </div>
                                 ${itemsBreakdownHtml}
                                 ${tipHtml}
                             </div>
                         </div>
-                        <button type="button" onclick="deleteMealById('${escapeHtml(meal.id)}')" class="p-1.5 text-slate-400 hover:text-red-600 rounded-lg hover:bg-red-50 transition shrink-0" title="刪除記錄">
+                        <button type="button" onclick="deleteMealById('${escapeHtml(meal.id)}')" class="p-1.5 text-slate-400 hover:text-rose-400 rounded-lg hover:bg-rose-500/15 transition shrink-0" title="刪除記錄">
                             <i data-lucide="trash-2" class="w-4 h-4"></i>
                         </button>
                     </div>
@@ -2019,15 +2034,15 @@
             const tbody = $id('weeklyTableBody');
             if (tbody) {
                 tbody.innerHTML = dailyStats.slice().reverse().map(st => `
-                    <tr class="hover:bg-slate-50 transition">
+                    <tr class="hover:bg-slate-800/70 transition">
                         <td class="py-2.5 px-2 font-semibold">${st.dateStr}</td>
                         <td class="py-2.5 px-2">${st.mealCount} 餐</td>
-                        <td class="py-2.5 px-2 font-bold text-orange-600">${st.calories} kcal</td>
-                        <td class="py-2.5 px-2 text-blue-600 font-medium">${st.protein}g</td>
-                        <td class="py-2.5 px-2 text-amber-600 font-medium">${st.carbs}g</td>
-                        <td class="py-2.5 px-2 text-rose-600 font-medium">${st.fat}g</td>
+                        <td class="py-2.5 px-2 font-bold text-orange-400">${st.calories} kcal</td>
+                        <td class="py-2.5 px-2 text-sky-400 font-medium">${st.protein}g</td>
+                        <td class="py-2.5 px-2 text-amber-400 font-medium">${st.carbs}g</td>
+                        <td class="py-2.5 px-2 text-rose-400 font-medium">${st.fat}g</td>
                         <td class="py-2.5 px-2 text-right">
-                            <button type="button" onclick="jumpToDateDailyView('${st.dateStr}')" class="text-emerald-600 hover:underline font-semibold">查看明細</button>
+                            <button type="button" onclick="jumpToDateDailyView('${st.dateStr}')" class="text-anonpink hover:underline font-semibold">查看明細</button>
                         </td>
                     </tr>
                 `).join('');
@@ -2069,11 +2084,11 @@
                         responsive: true,
                         maintainAspectRatio: false,
                         plugins: {
-                            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+                            legend: { position: 'bottom', labels: { color: '#cbd5e1', boxWidth: 12, font: { size: 11 } } }
                         },
                         scales: {
-                            y: { beginAtZero: true, grid: { color: '#f1f5f9' } },
-                            x: { grid: { display: false } }
+                            y: { beginAtZero: true, grid: { color: 'rgba(148, 163, 184, 0.12)' }, ticks: { color: '#94a3b8' } },
+                            x: { grid: { display: false }, ticks: { color: '#94a3b8' } }
                         }
                     }
                 });
@@ -2115,11 +2130,11 @@
                         responsive: true,
                         maintainAspectRatio: false,
                         plugins: {
-                            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+                            legend: { position: 'bottom', labels: { color: '#cbd5e1', boxWidth: 12, font: { size: 11 } } }
                         },
                         scales: {
-                            x: { stacked: true, grid: { display: false } },
-                            y: { stacked: true, beginAtZero: true, grid: { color: '#f1f5f9' } }
+                            x: { stacked: true, grid: { display: false }, ticks: { color: '#94a3b8' } },
+                            y: { stacked: true, beginAtZero: true, grid: { color: 'rgba(148, 163, 184, 0.12)' }, ticks: { color: '#94a3b8' } }
                         }
                     }
                 });

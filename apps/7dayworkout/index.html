@@ -19,15 +19,22 @@
             sans: ['Inter', 'Noto Sans TC', 'system-ui', '-apple-system', 'sans-serif'],
           },
           colors: {
-            canvas: '#0b0f14',
-            surface: '#131922',
-            surfaceHover: '#1a2230',
+            canvas: '#0B1120',
+            surface: '#162032',
+            surfaceHover: '#1E293B',
+            anonpink: '#FF8899',
+            ink: '#111111',
           }
         }
       }
     }
   </script>
   <style>
+    html { color-scheme: dark; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0B1120; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #FF8899; }
     /* 隱藏橫向捲軸但保留觸控滑動 */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -42,7 +49,7 @@
     input[type=number] { -moz-appearance: textfield; }
   </style>
 </head>
-<body class="bg-canvas text-slate-100 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200 min-h-screen pb-44">
+<body class="bg-canvas text-slate-100 font-sans antialiased selection:bg-anonpink/30 selection:text-anonpink min-h-screen pb-44">
 
   <!-- ==================== 頂部導覽列 ==================== -->
   <header class="sticky top-0 z-30 bg-canvas/90 backdrop-blur-md border-b border-slate-800/80">
@@ -50,14 +57,18 @@
       <div class="flex items-center justify-between gap-2">
         <!-- 專案標題 -->
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 shrink-0">
-            <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <a href="../../" title="返回 anon.hk 工具庫" class="px-2.5 py-2 rounded-xl bg-surface hover:bg-surfaceHover border border-slate-700/80 hover:border-anonpink/60 text-slate-300 hover:text-anonpink text-xs font-semibold transition flex items-center gap-1 shrink-0">
+            <span>←</span>
+            <span class="hidden sm:inline">工具庫</span>
+          </a>
+          <div class="w-9 h-9 rounded-xl bg-anonpink/20 border border-anonpink/40 flex items-center justify-center text-anonpink shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 6.5h2v11h-2zM15.5 6.5h2v11h-2zM3.5 9h3v6h-3zM17.5 9h3v6h-3zM8.5 12h7" />
             </svg>
           </div>
           <div class="truncate">
-            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white truncate">7天健身訓練追蹤器</h1>
-            <p class="text-[11px] sm:text-xs text-slate-400 truncate">7-Day Workout Tracker・第 <span id="weekNumberDisplay" class="text-emerald-400 font-semibold">1</span> 週</p>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white truncate">7DayWorkout</h1>
+            <p class="text-[11px] sm:text-xs text-slate-400 truncate">七天健身訓練追蹤器・第 <span id="weekNumberDisplay" class="text-anonpink font-semibold">1</span> 週</p>
           </div>
         </div>
 
@@ -97,7 +108,7 @@
         </label>
         <div class="flex items-center gap-2 flex-1 max-w-xs sm:max-w-sm">
           <select id="gymSelector"
-            class="w-full px-3 py-1.5 rounded-xl bg-surface border border-slate-700 text-xs sm:text-sm font-semibold text-white focus:outline-none focus:border-emerald-500 transition">
+            class="w-full px-3 py-1.5 rounded-xl bg-surface border border-slate-700 text-xs sm:text-sm font-semibold text-white focus:outline-none focus:border-anonpink transition">
             <!-- 由 JS 依據 GYM_PROFILES 動態載入 -->
           </select>
         </div>
@@ -137,10 +148,10 @@
       <div>
         <div class="flex items-center justify-between text-xs mb-1.5">
           <span class="text-slate-400">每週總組數達成率</span>
-          <span id="statWeeklyPercent" class="font-bold text-emerald-400 tabular-nums">0%</span>
+          <span id="statWeeklyPercent" class="font-bold text-anonpink tabular-nums">0%</span>
         </div>
         <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
-          <div id="statWeeklyProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-500" style="width: 0%;"></div>
+          <div id="statWeeklyProgressBar" class="h-full bg-gradient-to-r from-anonpink to-rose-400 rounded-full transition-all duration-500" style="width: 0%;"></div>
         </div>
       </div>
     </section>
@@ -158,18 +169,18 @@
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
           <div>
             <div class="flex items-center gap-2">
-              <span id="activeDayBadge" class="px-2.5 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-400 text-xs font-bold border border-emerald-500/30">Day 1</span>
+              <span id="activeDayBadge" class="px-2.5 py-0.5 rounded-lg bg-anonpink/15 text-anonpink text-xs font-bold border border-anonpink/30">Day 1</span>
               <h2 id="activeDayTitle" class="text-lg sm:text-xl font-bold text-white">胸＋三頭</h2>
             </div>
             <p id="activeDaySubtitle" class="text-xs text-slate-400 mt-1">先重訓、後有氧・組間休息 60–90 秒</p>
           </div>
           <div class="text-right">
             <span class="text-xs text-slate-400 block">當日進度</span>
-            <span id="dayProgressText" class="text-xl font-extrabold text-emerald-400 tabular-nums">0%</span>
+            <span id="dayProgressText" class="text-xl font-extrabold text-anonpink tabular-nums">0%</span>
           </div>
         </div>
         <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
-          <div id="dayProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-300" style="width: 0%;"></div>
+          <div id="dayProgressBar" class="h-full bg-gradient-to-r from-anonpink to-rose-400 rounded-full transition-all duration-300" style="width: 0%;"></div>
         </div>
       </div>
 
@@ -181,7 +192,7 @@
 
     <!-- 頁尾 -->
     <footer class="pt-4 pb-2 text-center text-[11px] text-slate-500">
-      7-Day Workout Tracker ・ 所有紀錄均自動儲存於本機瀏覽器 (localStorage)
+      anon.hk Vault · 7DayWorkout ・ 所有紀錄均自動儲存於本機瀏覽器
     </footer>
 
   </main>
@@ -269,14 +280,14 @@
         <div>
           <label id="subLabelName" for="subInputName" class="block text-xs text-slate-400 mb-1">動作名稱</label>
           <input id="subInputName" type="text" required
-            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-semibold focus:outline-none focus:border-emerald-500" />
+            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-semibold focus:outline-none focus:border-anonpink" />
         </div>
 
         <!-- 器械下拉選單 -->
         <div>
           <label for="subSelectEquip" class="block text-xs text-slate-400 mb-1">使用器械（目前健身室可用）</label>
           <select id="subSelectEquip"
-            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-semibold focus:outline-none focus:border-emerald-500">
+            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-semibold focus:outline-none focus:border-anonpink">
             <!-- 由 JS 動態填入 -->
           </select>
         </div>
@@ -293,12 +304,12 @@
           <div>
             <label for="subInputSets" class="block text-xs text-slate-400 mb-1">目標組數</label>
             <input id="subInputSets" type="number" min="1" max="10" required
-              class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-bold focus:outline-none focus:border-emerald-500 tabular-nums" />
+              class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-bold focus:outline-none focus:border-anonpink tabular-nums" />
           </div>
           <div>
             <label for="subInputRepRange" class="block text-xs text-slate-400 mb-1">次數／秒數提示</label>
             <input id="subInputRepRange" type="text" required placeholder="例如 10–12下"
-              class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-semibold focus:outline-none focus:border-emerald-500" />
+              class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-semibold focus:outline-none focus:border-anonpink" />
           </div>
         </div>
 
@@ -306,7 +317,7 @@
         <div id="subCardioFields" class="hidden">
           <label for="subInputCardioTarget" class="block text-xs text-slate-400 mb-1">建議有氧時間（分鐘）</label>
           <input id="subInputCardioTarget" type="number" min="5" max="180"
-            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-bold focus:outline-none focus:border-emerald-500 tabular-nums" />
+            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-bold focus:outline-none focus:border-anonpink tabular-nums" />
         </div>
 
         <!-- 操作按鈕 -->
@@ -1086,7 +1097,7 @@
           btn.type = 'button';
           btn.className = `shrink-0 min-w-[84px] sm:min-w-0 px-2.5 py-2.5 rounded-2xl border text-left transition active:scale-95 flex flex-col justify-between gap-1.5 ${
             isActive
-              ? 'bg-emerald-500/15 border-emerald-500 shadow-lg shadow-emerald-500/10'
+              ? 'bg-anonpink/15 border-anonpink shadow-lg shadow-anonpink/10'
               : 'bg-surface border-slate-800 hover:border-slate-700 hover:bg-surfaceHover/60'
           }`;
 
@@ -1103,7 +1114,7 @@
 
           btn.innerHTML = `
             <div class="flex items-center justify-between w-full">
-              <span class="text-[11px] font-bold ${isActive ? 'text-emerald-400' : 'text-slate-400'}">Day ${plan.day}</span>
+              <span class="text-[11px] font-bold ${isActive ? 'text-anonpink' : 'text-slate-400'}">Day ${plan.day}</span>
               ${statusIcon}
             </div>
             <div class="text-xs font-bold truncate ${isActive ? 'text-white' : 'text-slate-300'}">${plan.shortTitle}</div>
@@ -1258,7 +1269,7 @@
               weightInput.inputMode = 'decimal';
               weightInput.placeholder = ex.isBodyweight ? '自重/0' : 'kg';
               weightInput.value = setObj.weight;
-              weightInput.className = 'w-full py-2 px-2 rounded-lg bg-slate-900 border border-slate-700/90 text-center text-sm font-bold text-white focus:outline-none focus:border-emerald-500 tabular-nums';
+              weightInput.className = 'w-full py-2 px-2 rounded-lg bg-slate-900 border border-slate-700/90 text-center text-sm font-bold text-white focus:outline-none focus:border-anonpink tabular-nums';
               weightInput.addEventListener('input', (e) => {
                 setObj.weight = e.target.value;
                 saveState();
@@ -1273,7 +1284,7 @@
               repsInput.inputMode = 'numeric';
               repsInput.placeholder = ex.unit;
               repsInput.value = setObj.reps;
-              repsInput.className = 'w-full py-2 px-2 rounded-lg bg-slate-900 border border-slate-700/90 text-center text-sm font-bold text-white focus:outline-none focus:border-emerald-500 tabular-nums';
+              repsInput.className = 'w-full py-2 px-2 rounded-lg bg-slate-900 border border-slate-700/90 text-center text-sm font-bold text-white focus:outline-none focus:border-anonpink tabular-nums';
               repsInput.addEventListener('input', (e) => {
                 setObj.reps = e.target.value;
                 saveState();
@@ -1360,7 +1371,7 @@
                 <label class="block text-[11px] text-slate-400 mb-1">實際完成時間</label>
                 <div class="relative">
                   <input id="inputCardioMin" type="number" min="0" max="300" inputmode="numeric" value="${cLog.minutes}"
-                    class="w-full px-3 py-2.5 pr-12 rounded-xl bg-slate-900 border border-slate-700 text-sm font-bold text-white focus:outline-none focus:border-emerald-500 tabular-nums" />
+                    class="w-full px-3 py-2.5 pr-12 rounded-xl bg-slate-900 border border-slate-700 text-sm font-bold text-white focus:outline-none focus:border-anonpink tabular-nums" />
                   <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">分鐘</span>
                 </div>
               </div>

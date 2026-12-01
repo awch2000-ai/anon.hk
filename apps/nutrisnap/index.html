@@ -211,9 +211,9 @@
                             <span class="w-2.5 h-2.5 rounded-full bg-anonpink"></span>
                             <h2 class="font-bold text-slate-100 text-base">AI 智能飲食分析</h2>
                         </div>
-                        <button type="button" onclick="openApiConfigModal()" id="modelBadgeBtn" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-anonpink/15 text-slate-300 hover:text-anonpink font-medium transition flex items-center gap-1 max-w-[180px]" title="點擊切換 Gemini 模型">
-                            <i data-lucide="cpu" class="w-3 h-3 shrink-0"></i>
-                            <span id="currentModelLabel" class="truncate">gemini-4-hydrogen</span>
+                        <button type="button" onclick="openApiConfigModal()" id="modelBadgeBtn" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-anonpink/15 text-slate-300 hover:text-anonpink font-medium transition flex items-center gap-1" title="設定 Gemini API Key">
+                            <i data-lucide="cpu" class="w-3 h-3 shrink-0 text-anonpink"></i>
+                            <span>自動模型輪換</span>
                         </button>
                     </div>
 
@@ -637,11 +637,11 @@
 
     <!-- MODAL 0: Gemini API Configuration Modal -->
     <div id="apiConfigModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-800 space-y-4 max-h-[92vh] overflow-y-auto">
+        <div class="bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-800 space-y-4">
             <div class="flex items-center justify-between border-b border-slate-800 pb-3">
                 <h3 class="font-bold text-white text-base flex items-center gap-2">
                     <i data-lucide="key-round" class="w-5 h-5 text-anonpink"></i>
-                    <span>Gemini API 設定</span>
+                    <span>Gemini API Key 設定</span>
                 </h3>
                 <button type="button" onclick="closeApiConfigModal()" class="text-slate-400 hover:text-slate-300 p-1">
                     <i data-lucide="x" class="w-5 h-5"></i>
@@ -654,66 +654,25 @@
                 <span id="apiModalReasonText">請先輸入你嘅 Gemini API Key 先可以用 AI 分析食物！</span>
             </div>
 
-            <div class="space-y-3.5 text-xs">
+            <div class="space-y-3 text-xs">
                 <!-- API Key Field -->
                 <div>
                     <div class="flex items-center justify-between mb-1">
                         <label class="font-semibold text-slate-200">Gemini API Key</label>
-                        <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-anonpink hover:text-anonpink hover:underline font-medium flex items-center gap-1">
+                        <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-anonpink hover:underline font-medium flex items-center gap-1">
                             <span>免費獲取 API Key</span>
                             <i data-lucide="external-link" class="w-3 h-3"></i>
                         </a>
                     </div>
                     <div class="relative">
-                        <input type="password" id="inputApiKey" placeholder="AIzaSy..." class="w-full pl-3.5 pr-10 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-sm font-mono text-slate-100 focus:outline-none focus:ring-2 focus:ring-anonpink focus:bg-surface">
+                        <input type="password" id="inputApiKey" placeholder="AIzaSy..." class="w-full pl-3.5 pr-10 py-2.5 bg-slate-950 border border-slate-700/80 rounded-xl text-sm font-mono text-slate-100 focus:outline-none focus:ring-2 focus:ring-anonpink">
                         <button type="button" onclick="toggleApiKeyVisibility()" class="absolute inset-y-0 right-0 px-3 text-slate-400 hover:text-slate-300 flex items-center" title="顯示/隱藏 API Key">
                             <i id="apiKeyEyeIcon" data-lucide="eye" class="w-4 h-4"></i>
                         </button>
                     </div>
-                    <p class="text-[11px] text-slate-400 mt-1">API Key 只會安全儲存喺你部機嘅瀏覽器，唔會傳送到第三方伺服器。</p>
-                </div>
-
-                <!-- Model Selector + Auto-Fetch Button -->
-                <div>
-                    <div class="flex items-center justify-between mb-1 gap-2">
-                        <label class="font-semibold text-slate-200">選擇 Gemini 模型 (Model)</label>
-                        <button type="button" id="fetchModelsBtn" onclick="fetchAvailableModels(false)" class="text-[11px] px-2.5 py-1 rounded-lg bg-anonpink/15 hover:bg-anonpink/150/25 text-anonpink font-semibold flex items-center gap-1 transition shrink-0">
-                            <i data-lucide="refresh-cw" class="w-3 h-3"></i>
-                            <span>🔄 自動讀取可用模型</span>
-                        </button>
-                    </div>
-                    <select id="inputApiModel" onchange="handleModelSelectChange()" class="w-full px-3 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs font-semibold text-slate-100 focus:outline-none focus:ring-2 focus:ring-anonpink">
-                        <optgroup id="liveModelsOptGroup" label="🌐 帳號實時可用模型 (Live)" class="hidden"></optgroup>
-                        <optgroup label="🚀 Gemini 4 Series (Latest Frontier)">
-                            <option value="gemini-4-hydrogen">gemini-4-hydrogen [⚡ 快速 ~2-5s] — Gemini 4 Hydrogen</option>
-                            <option value="gemini-4-carbon">gemini-4-carbon [🧠 深度 ~6-15s] — Gemini 4 Carbon</option>
-                            <option value="gemini-4-argon">gemini-4-argon [🧠 深度 ~6-15s] — Gemini 4 Argon</option>
-                        </optgroup>
-                        <optgroup label="⚡ Gemini 3.8 &amp; 3.x Series">
-                            <option value="gemini-3.8-flash">gemini-3.8-flash [⚡ 快速 ~2-5s] — Gemini 3.8 Flash</option>
-                            <option value="gemini-3.6-flash">gemini-3.6-flash [⚡ 快速 ~2-5s] — Gemini 3.6 Flash</option>
-                            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite [⚡ 極速 ~1-3s] — Gemini 3.5 Flash-Lite</option>
-                            <option value="gemini-3.1-pro-preview">gemini-3.1-pro-preview [🧠 深度 ~6-15s] — Gemini 3.1 Pro Preview</option>
-                            <option value="gemini-3-flash-preview">gemini-3-flash-preview [⚡ 快速 ~2-5s] — Gemini 3 Flash Preview</option>
-                        </optgroup>
-                        <optgroup label="📦 Gemini 2.5 Series">
-                            <option value="gemini-2.5-flash">gemini-2.5-flash [⚡ 快速 ~2-5s] — Gemini 2.5 Flash</option>
-                            <option value="gemini-2.5-pro">gemini-2.5-pro [🧠 深度 ~6-15s] — Gemini 2.5 Pro</option>
-                        </optgroup>
-                        <optgroup label="🛠️ 進階自訂">
-                            <option value="custom">自訂模型 ID (Custom Endpoint)...</option>
-                        </optgroup>
-                    </select>
-                    <p id="modelFetchStatusText" class="text-[11px] text-slate-400 mt-1.5 leading-relaxed">
-                        ℹ️ Google API 並無提供即時預測回應時間，選單內嘅速度標籤為模型級別估算；撳下方「測試連線」可實測準確延遲。
+                    <p class="text-[11px] text-slate-400 mt-1.5 leading-relaxed">
+                        Key 只儲存喺本機瀏覽器。系統已內置自動後備模型輪換，遇高負載會自動切換，唔使手動揀模型。
                     </p>
-                </div>
-
-                <!-- Custom Model ID Input (Revealed when 'custom' is selected) -->
-                <div id="customModelContainer" class="hidden pt-1">
-                    <label class="block font-semibold text-slate-200 mb-1">輸入自訂模型 ID (Custom Model String)</label>
-                    <input type="text" id="inputCustomModel" placeholder="例如：gemini-4-hydrogen-exp 或 gemini-3.8-pro" class="w-full px-3.5 py-2 bg-slate-900 border border-slate-700/80 rounded-xl text-xs font-mono text-slate-100 focus:outline-none focus:ring-2 focus:ring-anonpink focus:bg-surface">
-                    <p class="text-[11px] text-slate-400 mt-1">支援直接輸入 Google AI Studio 推出嘅任何最新模型代號。</p>
                 </div>
 
                 <!-- Test Connection Feedback Box -->
@@ -732,7 +691,7 @@
                 </div>
                 <div class="flex items-center space-x-2">
                     <button type="button" onclick="closeApiConfigModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold hover:bg-slate-700">取消</button>
-                    <button type="button" onclick="saveApiConfig()" class="px-4 py-2 rounded-xl bg-anonpink text-ink text-xs font-bold hover:opacity-90 shadow-sm">儲存設定</button>
+                    <button type="button" onclick="saveApiConfig()" class="px-4 py-2 rounded-xl bg-anonpink text-ink text-xs font-bold hover:opacity-90 shadow-sm">儲存</button>
                 </div>
             </div>
         </div>
@@ -882,9 +841,15 @@
         // Environment fallback API key (empty by default)
         const envApiKey = '';
 
+        const FALLBACK_MODELS = [
+            'gemini-4-hydrogen',
+            'gemini-3.8-flash',
+            'gemini-3.6-flash',
+            'gemini-3.5-flash-lite'
+        ];
+
         let apiConfig = {
-            apiKey: '',
-            model: 'gemini-4-hydrogen'
+            apiKey: ''
         };
 
         let mealsData = [];
@@ -1012,7 +977,6 @@
                     const parsedApi = JSON.parse(savedApi);
                     if (parsedApi && typeof parsedApi === 'object') {
                         apiConfig.apiKey = String(parsedApi.apiKey || '').trim();
-                        apiConfig.model = String(parsedApi.model || 'gemini-4-hydrogen').trim() || 'gemini-4-hydrogen';
                     }
                 } catch (e) {
                     console.warn('Invalid API config JSON');
@@ -1037,18 +1001,16 @@
         }
 
         // ==========================================
-        // Gemini API Configuration, Auto-Fetch Models & Latency Test
+        // Gemini API Key Configuration (Auto-Fallback Models)
         // ==========================================
         function updateApiStatusUI() {
             const dot = $id('apiStatusDot');
             const navBtn = $id('apiNavBtn');
-            setText('currentModelLabel', apiConfig.model || 'gemini-4-hydrogen');
-
             const hasKey = Boolean(apiConfig.apiKey && apiConfig.apiKey.trim().length > 5);
             if (dot && navBtn) {
                 if (hasKey) {
-                    dot.className = 'w-2 h-2 rounded-full bg-anonpink';
-                    navBtn.className = 'flex items-center space-x-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-anonpink/15 hover:bg-anonpink/150/25 text-emerald-300 text-xs font-semibold transition border border-anonpink/30';
+                    dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]';
+                    navBtn.className = 'flex items-center space-x-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold transition border border-slate-700';
                 } else {
                     dot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-pulse';
                     navBtn.className = 'flex items-center space-x-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition border border-transparent';
@@ -1056,145 +1018,8 @@
             }
         }
 
-        function getModelSpeedBadge(modelId) {
-            const id = String(modelId || '').toLowerCase();
-            if (id.includes('lite') || id.includes('8b') || id.includes('nano')) {
-                return '⚡ 極速 ~1-3s';
-            }
-            if (id.includes('pro') || id.includes('carbon') || id.includes('argon') || id.includes('thinking') || id.includes('ultra')) {
-                return '🧠 深度 ~6-15s';
-            }
-            if (id.includes('flash') || id.includes('hydrogen')) {
-                return '⚡ 快速 ~2-5s';
-            }
-            return '⚖️ 均衡 ~3-6s';
-        }
-
-        function handleModelSelectChange() {
-            const selectEl = $id('inputApiModel');
-            if (!selectEl) return;
-            if (selectEl.value === 'custom') {
-                showEl('customModelContainer');
-                const customInput = $id('inputCustomModel');
-                if (customInput) customInput.focus();
-            } else {
-                hideEl('customModelContainer');
-            }
-        }
-
-        function getSelectedModelFromModal() {
-            const selectVal = getVal('inputApiModel', 'gemini-4-hydrogen');
-            if (selectVal === 'custom') {
-                const customVal = getVal('inputCustomModel', '').trim();
-                return customVal || 'gemini-4-hydrogen';
-            }
-            return selectVal || 'gemini-4-hydrogen';
-        }
-
-        function syncModalModelSelection(targetModel) {
-            const selectEl = $id('inputApiModel');
-            if (!selectEl) return;
-            const modelId = String(targetModel || 'gemini-4-hydrogen').trim();
-            const matchingOption = Array.from(selectEl.options).find(opt => opt.value === modelId && opt.value !== 'custom');
-
-            if (matchingOption) {
-                selectEl.value = modelId;
-                setVal('inputCustomModel', '');
-            } else {
-                selectEl.value = 'custom';
-                setVal('inputCustomModel', modelId);
-            }
-            handleModelSelectChange();
-        }
-
-        async function fetchAvailableModels(silent = false) {
-            const keyVal = getVal('inputApiKey', '').trim() || apiConfig.apiKey || envApiKey;
-            const fetchBtn = $id('fetchModelsBtn');
-            const statusText = $id('modelFetchStatusText');
-            const liveOptGroup = $id('liveModelsOptGroup');
-
-            if (!keyVal) {
-                if (!silent) {
-                    showToast('請先輸入 Gemini API Key 先可以讀取可用模型！', 'error');
-                }
-                return;
-            }
-
-            const prevSelected = getSelectedModelFromModal();
-            if (fetchBtn) {
-                fetchBtn.disabled = true;
-                fetchBtn.classList.add('opacity-60');
-            }
-            if (!silent && statusText) {
-                statusText.textContent = '⏳ 正在向 Google API 讀取你帳號實時可用嘅 Gemini 模型...';
-            }
-
-            try {
-                const url = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(keyVal)}&pageSize=100`;
-                const response = await fetch(url);
-                const data = await response.json().catch(() => ({}));
-
-                if (!response.ok) {
-                    throw new Error(data?.error?.message || `HTTP ${response.status}`);
-                }
-
-                const rawModels = Array.isArray(data.models) ? data.models : [];
-                const geminiModels = rawModels
-                    .filter(m => {
-                        const name = String(m.name || '').toLowerCase();
-                        const methods = Array.isArray(m.supportedGenerationMethods) ? m.supportedGenerationMethods : [];
-                        return name.includes('gemini') && methods.includes('generateContent');
-                    })
-                    .map(m => {
-                        const cleanId = String(m.name || '').replace(/^models\//, '');
-                        return {
-                            id: cleanId,
-                            speedBadge: getModelSpeedBadge(cleanId)
-                        };
-                    })
-                    .sort((a, b) => b.id.localeCompare(a.id));
-
-                if (liveOptGroup) {
-                    if (geminiModels.length > 0) {
-                        liveOptGroup.innerHTML = geminiModels.map(m => {
-                            const label = `${m.id} [${m.speedBadge}]`;
-                            return `<option value="${escapeHtml(m.id)}">${escapeHtml(label)}</option>`;
-                        }).join('');
-                        liveOptGroup.classList.remove('hidden');
-                        syncModalModelSelection(prevSelected || apiConfig.model);
-
-                        if (statusText) {
-                            statusText.textContent = `✅ 已讀取 ${geminiModels.length} 個帳號實時可用模型。Google API 唔提供即時預測延遲，速度標籤為級別估算，按「測試連線」可實測準確延遲。`;
-                        }
-                        if (!silent) {
-                            showToast(`✅ 成功讀取 ${geminiModels.length} 個可用 Gemini 模型！`);
-                        }
-                    } else {
-                        liveOptGroup.classList.add('hidden');
-                        if (statusText) {
-                            statusText.textContent = '⚠️ 未能搵到支援 generateContent 嘅 Gemini 模型，請使用下方預設或自訂模型。';
-                        }
-                    }
-                }
-            } catch (err) {
-                console.error('Fetch models error:', err);
-                if (!silent) {
-                    showToast(`讀取模型失敗：${err.message || '請檢查 API Key'}`, 'error');
-                    if (statusText) {
-                        statusText.textContent = `❌ 讀取可用模型失敗 (${err.message || '請檢查 API Key'})。仍可使用下方預設清單或自訂模型。`;
-                    }
-                }
-            } finally {
-                if (fetchBtn) {
-                    fetchBtn.disabled = false;
-                    fetchBtn.classList.remove('opacity-60');
-                }
-            }
-        }
-
         function openApiConfigModal(reasonMessage = '') {
             setVal('inputApiKey', apiConfig.apiKey || '');
-            syncModalModelSelection(apiConfig.model || 'gemini-4-hydrogen');
             hideEl('apiTestResultBox');
 
             if (reasonMessage) {
@@ -1206,11 +1031,6 @@
 
             showEl('apiConfigModal');
             refreshIcons();
-
-            // Auto-fetch live available models if API key is already saved
-            if (apiConfig.apiKey && apiConfig.apiKey.trim().length > 5) {
-                fetchAvailableModels(true);
-            }
         }
 
         function closeApiConfigModal() {
@@ -1233,16 +1053,7 @@
 
         function saveApiConfig() {
             const keyVal = getVal('inputApiKey', '').trim();
-            const selectVal = getVal('inputApiModel', 'gemini-4-hydrogen');
-
-            if (selectVal === 'custom' && !getVal('inputCustomModel', '').trim()) {
-                showToast('請輸入自訂模型 ID！', 'error');
-                return;
-            }
-
-            const modelVal = getSelectedModelFromModal();
             apiConfig.apiKey = keyVal;
-            apiConfig.model = modelVal;
             safeStorageSet(STORAGE_KEY_API, JSON.stringify(apiConfig));
 
             updateApiStatusUI();
@@ -1250,9 +1061,9 @@
             hideEl('apiErrorBanner');
 
             if (keyVal) {
-                showToast(`✅ 已儲存 Gemini API Key 及模型 (${modelVal})`);
+                showToast('✅ 已儲存 Gemini API Key');
             } else {
-                showToast(`已更新模型設定為 ${modelVal}（未填寫自訂 Key）`, 'info');
+                showToast('已清除 API Key', 'info');
             }
         }
 
@@ -1261,12 +1072,6 @@
             setVal('inputApiKey', '');
             safeStorageSet(STORAGE_KEY_API, JSON.stringify(apiConfig));
             updateApiStatusUI();
-
-            const liveOptGroup = $id('liveModelsOptGroup');
-            if (liveOptGroup) {
-                liveOptGroup.innerHTML = '';
-                liveOptGroup.classList.add('hidden');
-            }
 
             const testBox = $id('apiTestResultBox');
             if (testBox) {
@@ -1279,7 +1084,6 @@
 
         async function testGeminiConnection() {
             const keyVal = getVal('inputApiKey', '').trim() || envApiKey;
-            const modelVal = getSelectedModelFromModal();
             const testBox = $id('apiTestResultBox');
             const testBtn = $id('testApiBtn');
 
@@ -1298,39 +1102,44 @@
             }
             if (testBox) {
                 testBox.className = 'p-3 rounded-xl text-xs font-medium bg-slate-800 text-slate-200';
-                testBox.textContent = `⏳ 正在測試連線並量度 ${modelVal} 回應延遲...`;
+                testBox.textContent = '⏳ 正在測試 API 連線...';
                 testBox.classList.remove('hidden');
             }
 
             try {
-                const startTime = performance.now();
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelVal)}:generateContent?key=${encodeURIComponent(keyVal)}`;
-                const response = await fetch(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        contents: [{ role: 'user', parts: [{ text: '請只回覆 OK' }] }]
-                    })
-                });
+                let lastErr = '';
+                for (const model of FALLBACK_MODELS) {
+                    const startTime = performance.now();
+                    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(keyVal)}`;
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ role: 'user', parts: [{ text: '請只回覆 OK' }] }]
+                        })
+                    });
 
-                const data = await response.json().catch(() => ({}));
-                const elapsedMs = Math.round(performance.now() - startTime);
-                const elapsedSec = (elapsedMs / 1000).toFixed(2);
+                    const data = await response.json().catch(() => ({}));
+                    const elapsedSec = ((performance.now() - startTime) / 1000).toFixed(2);
 
-                if (!response.ok) {
-                    const errMsg = data?.error?.message || `HTTP ${response.status}`;
-                    throw new Error(errMsg);
+                    if (response.ok) {
+                        if (testBox) {
+                            testBox.className = 'p-3 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+                            testBox.textContent = `✅ 連線成功！(${model} · ${elapsedSec} 秒) 記得撳「儲存」！`;
+                        }
+                        return;
+                    }
+
+                    lastErr = data?.error?.message || `HTTP ${response.status}`;
+                    if (response.status === 400 || response.status === 401 || response.status === 403) {
+                        throw new Error(lastErr);
+                    }
                 }
-
-                const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'OK';
-                if (testBox) {
-                    testBox.className = 'p-3 rounded-xl text-xs font-semibold bg-anonpink/15 text-emerald-300 border border-anonpink/30';
-                    testBox.textContent = `✅ 連線成功！實測延遲：${elapsedSec} 秒 (${elapsedMs} ms) — 模型 (${modelVal}) 回應正常 (${reply.trim().slice(0, 20)})。記得撳「儲存設定」！`;
-                }
+                throw new Error(`所有備用模型暫時忙碌：${lastErr}`);
             } catch (err) {
                 if (testBox) {
                     testBox.className = 'p-3 rounded-xl text-xs font-medium bg-rose-500/10 text-rose-300 border border-rose-500/30';
-                    testBox.textContent = `❌ 連線失敗：${err.message || '請檢查 API Key 是否正確或更換模型'}`;
+                    testBox.textContent = `❌ 連線失敗：${err.message || '請檢查 API Key 是否正確'}`;
                 }
             } finally {
                 if (testBtn) {
@@ -1576,7 +1385,6 @@
             }
 
             const effectiveApiKey = (apiConfig.apiKey && apiConfig.apiKey.trim()) ? apiConfig.apiKey.trim() : envApiKey;
-            const selectedModel = apiConfig.model || 'gemini-4-hydrogen';
 
             if (!effectiveApiKey) {
                 openApiConfigModal('偵測到尚未設定 Gemini API Key，請先輸入你嘅 API Key！');
@@ -1593,8 +1401,6 @@
             }
             showEl('aiLoadingBox');
             if (resultForm) resultForm.classList.add('opacity-40', 'pointer-events-none');
-
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(selectedModel)}:generateContent?key=${encodeURIComponent(effectiveApiKey)}`;
 
             const systemPrompt = '你係一位專業嘅香港註冊營養師，熟悉香港茶餐廳、酒樓點心、兩餸飯、街頭小食以及各國料理嘅卡路里同三大營養素（蛋白質、碳水化合物、脂肪）。請根據用家提供嘅所有食物相片及/或文字描述，準確估算呢一餐嘅總卡路里(kcal)、蛋白質(g)、碳水化合物(g)同埋脂肪(g)，並拆解入面嘅主要食材項目。請用繁體中文（廣東話口吻）撰寫簡短實用嘅營養師貼士（例如點樣配搭更健康、少汁少飯建議等）。';
 
@@ -1657,15 +1463,8 @@
                 }
             };
 
-            const candidateModels = Array.from(new Set([
-                selectedModel,
-                'gemini-3.8-flash',
-                'gemini-3.6-flash',
-                'gemini-3.5-flash-lite',
-                'gemini-4-hydrogen'
-            ]));
-
-            let usedModel = selectedModel;
+            const candidateModels = FALLBACK_MODELS;
+            let usedModel = candidateModels[0];
 
             try {
                 let result = null;
@@ -1690,7 +1489,7 @@
                     lastErrMsg = resJson?.error?.message || `HTTP 錯誤 (${response.status})`;
 
                     if (response.status === 400 || response.status === 401 || response.status === 403) {
-                        openApiConfigModal(`API 驗證失敗 (${lastErrMsg})。請輸入有效嘅 Gemini API Key 或切換可用模型後再試！`);
+                        openApiConfigModal(`API 驗證失敗 (${lastErrMsg})。請檢查並重新輸入有效嘅 Gemini API Key！`);
                         throw new Error(lastErrMsg);
                     }
                 }
@@ -1711,13 +1510,13 @@
 
                 const parsed = JSON.parse(jsonText);
                 populateAnalysisResult(parsed);
-                showToast(usedModel === selectedModel ? '✨ Gemini 分析完成！確認數值後可儲存記錄' : `✨ 已自動切換至 ${usedModel} 完成分析！`);
+                showToast(`✨ Gemini (${usedModel}) 分析完成！確認數值後可儲存記錄`);
             } catch (err) {
                 console.error('Gemini API Error:', err);
                 const errDetail = err.message || '未知網絡或 API 錯誤';
                 setText('apiErrorText', `${errDetail} （嘗試模型：${usedModel}）`);
                 showEl('apiErrorBanner');
-                showToast('AI 分析未能完成，請檢查 API Key 或模型設定', 'error');
+                showToast('AI 分析未能完成，請檢查 API Key 或稍後再試', 'error');
             } finally {
                 if (analyzeBtn) {
                     analyzeBtn.disabled = false;

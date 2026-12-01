@@ -1,152 +1,629 @@
 <!DOCTYPE html>
-<html lang="zh-HK">
+<html lang="zh-HK" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>anon.hk | 應用程式中心</title>
+  <title>anon.hk — Tools Hub</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            surface: '#0f172a',
+            card: '#1e293b',
+            accent: '#38bdf8'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; }
+    .glass { background: rgba(30, 41, 59, 0.72); backdrop-filter: blur(12px); }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans">
+<body class="bg-surface text-slate-100 min-h-screen flex flex-col">
 
-  <!-- 頂部導航欄 -->
-  <header class="border-b border-slate-800 bg-slate-900/60 backdrop-blur sticky top-0 z-10">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-30 glass border-b border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center font-bold text-lg shadow-lg shadow-indigo-600/30">
-          A
-        </div>
+        <div class="w-9 h-9 rounded-xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-lg">⚡</div>
         <div>
-          <h1 class="text-xl font-bold tracking-tight">anon.hk</h1>
-          <p class="text-xs text-slate-400">網頁應用程式及互動小工具中心</p>
+          <h1 class="font-bold text-lg tracking-tight leading-none">anon.hk</h1>
+          <p class="text-xs text-slate-400 mt-0.5">Personal Web Tools</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-3 w-full sm:w-auto">
-        <input
-          id="searchInput"
-          type="text"
-          placeholder="🔍 搜尋應用程式..."
-          class="w-full sm:w-64 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-indigo-500"
-        />
-        <a
-          href="./admin.html"
-          class="text-xs px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition whitespace-nowrap"
-          title="開啟管理後台"
-        >
-          ⚙️ 管理後台
-        </a>
+      <div class="flex items-center gap-2">
+        <button id="refreshBtn" title="重新載入清單" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          ↻
+        </button>
+        <button id="openStudioBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition flex items-center gap-1.5">
+          <span>⚙️</span>
+          <span id="studioBtnLabel">Studio</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- 主要內容區 -->
-  <main class="max-w-6xl mx-auto px-4 py-8 flex-1 w-full">
-    <!-- 分類篩選按鈕 -->
-    <div id="categoryBar" class="flex flex-wrap gap-2 mb-6"></div>
+  <!-- Main Hub -->
+  <main class="max-w-5xl w-full mx-auto px-4 py-8 flex-1">
+    <!-- Search & Filter -->
+    <div class="flex flex-col sm:flex-row gap-3 mb-6">
+      <input
+        id="searchInput"
+        type="text"
+        placeholder="搜尋工具名稱或簡介..."
+        class="flex-1 bg-card border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-sky-400 placeholder-slate-500"
+      />
+      <div id="categoryBar" class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0"></div>
+    </div>
 
-    <!-- 應用程式卡片網格 -->
-    <div id="appsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      <div class="col-span-full text-center py-16 text-slate-500">正在載入應用程式...</div>
+    <!-- Status Banner -->
+    <div id="statusBanner" class="hidden mb-6 px-4 py-3 rounded-xl text-sm border"></div>
+
+    <!-- Apps Grid -->
+    <div id="appsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-20 text-slate-500">
+      <p class="text-3xl mb-2">📭</p>
+      <p class="text-sm">暫時搵唔到符合條件嘅工具</p>
     </div>
   </main>
 
-  <footer class="border-t border-slate-900 py-6 text-center text-xs text-slate-500">
-    Powered by anon.hk
+  <footer class="border-t border-slate-800/80 py-5 text-center text-xs text-slate-500">
+    anon.hk · Zero-Build Static Hub
   </footer>
 
-  <script>
-    let allApps = [];
-    let activeCategory = '全部';
+  <!-- ==================== ADMIN STUDIO MODAL ==================== -->
+  <div id="studioModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h2 class="font-bold text-base">🚀 Site Studio（免入 GitHub 更新）</h2>
+          <p class="text-xs text-slate-400" id="repoTargetLabel">awch2000-ai/anon.hk</p>
+        </div>
+        <button id="closeStudioBtn" class="text-slate-400 hover:text-white text-xl leading-none px-2">&times;</button>
+      </div>
 
-    async function loadApps() {
-      const grid = document.getElementById('appsGrid');
+      <!-- Tabs -->
+      <div class="flex border-b border-slate-800 px-6 text-sm">
+        <button data-tab="upload" class="studio-tab py-3 px-4 border-b-2 border-sky-400 text-sky-400 font-medium">新增 / 更新工具</button>
+        <button data-tab="manage" class="studio-tab py-3 px-4 border-b-2 border-transparent text-slate-400 hover:text-slate-200">管理現有工具</button>
+        <button data-tab="settings" class="studio-tab py-3 px-4 border-b-2 border-transparent text-slate-400 hover:text-slate-200">GitHub 連線設定</button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 overflow-y-auto flex-1 space-y-5">
+        <!-- TAB 1: UPLOAD / UPDATE -->
+        <div id="tab-upload" class="tab-panel space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">工具名稱 *</label>
+              <input id="toolName" type="text" placeholder="例如：NutriSnap" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-sky-400" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">網址代號 Slug *（英文/數字）</label>
+              <input id="toolSlug" type="text" placeholder="例如：nutrisnap" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-sky-400" />
+              <p class="text-[11px] text-slate-500 mt-1">部署路徑：<span id="pathPreview" class="text-sky-400">apps/slug/index.html</span></p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">圖示 Emoji</label>
+              <input id="toolIcon" type="text" value="🛠️" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs text-slate-400 mb-1">分類 Category</label>
+              <input id="toolCategory" type="text" placeholder="例如：Fitness / Utility / AI" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">簡介 Description</label>
+            <input id="toolDesc" type="text" placeholder="一句話介紹呢個工具做乜..." class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+          </div>
+
+          <!-- File Dropzone -->
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">上載 HTML 檔案，或直接貼上程式碼 *</label>
+            <div id="dropzone" class="border-2 border-dashed border-slate-700 hover:border-sky-400 rounded-xl p-4 text-center cursor-pointer transition bg-slate-800/40">
+              <input id="fileInput" type="file" accept=".html,.htm" class="hidden" />
+              <p class="text-sm text-slate-300">拖放 `.html` 檔到此處，或 <span class="text-sky-400 underline">揀選檔案</span></p>
+              <p id="fileInfo" class="text-xs text-slate-500 mt-1">未揀選檔案（亦可以直接喺下面貼上 HTML）</p>
+            </div>
+            <textarea id="htmlCode" rows="6" placeholder="<!DOCTYPE html>..." class="mt-2 w-full bg-slate-950 border border-slate-700 rounded-lg p-3 text-xs font-mono text-slate-300 focus:outline-none focus:border-sky-400"></textarea>
+          </div>
+
+          <div class="flex items-center justify-between pt-2">
+            <label class="flex items-center gap-2 text-xs text-slate-400 cursor-pointer">
+              <input id="useFolderRouting" type="checkbox" checked class="rounded bg-slate-800 border-slate-600" />
+              使用資料夾結構（<code>apps/slug/index.html</code>）
+            </label>
+            <button id="publishBtn" class="px-5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition disabled:opacity-50">
+              發佈到網站
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 2: MANAGE EXISTING -->
+        <div id="tab-manage" class="tab-panel hidden space-y-3">
+          <p class="text-xs text-slate-400">喺呢度可以直接修改清單或移除工具（會自動同步更新 <code>apps.json</code>）。</p>
+          <div id="manageList" class="space-y-2"></div>
+        </div>
+
+        <!-- TAB 3: SETTINGS -->
+        <div id="tab-settings" class="tab-panel hidden space-y-4">
+          <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 leading-relaxed">
+            Token 只會儲存喺你而家呢個瀏覽器嘅 <code>localStorage</code>，唔會上載去 GitHub。建議建立 <strong>Fine-grained PAT</strong>，權限只開 <code>anon.hk</code> 嘅 <strong>Contents: Read and write</strong>。
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">GitHub Owner</label>
+              <input id="cfgOwner" type="text" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Repo 名稱</label>
+              <input id="cfgRepo" type="text" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Branch</label>
+              <input id="cfgBranch" type="text" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">GitHub Personal Access Token (PAT)</label>
+            <input id="cfgToken" type="password" placeholder="github_pat_..." class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono" />
+          </div>
+
+          <div class="flex items-center justify-between pt-2">
+            <button id="clearCfgBtn" class="px-3 py-2 rounded-lg text-xs text-rose-400 hover:bg-rose-500/10 transition">清除本地 Token</button>
+            <button id="saveCfgBtn" class="px-5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition">儲存並測試連線</button>
+          </div>
+        </div>
+
+        <!-- Studio Log Output -->
+        <div id="studioLog" class="hidden text-xs px-3.5 py-2.5 rounded-lg border"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== CONFIG & STATE ====================
+    const DEFAULT_CFG = {
+      owner: 'awch2000-ai',
+      repo: 'anon.hk',
+      branch: 'main',
+      token: ''
+    };
+    const STORAGE_KEY = 'anon_hk_studio_cfg_v1';
+    let appsData = [];
+    let selectedCategory = 'All';
+
+    const $ = (id) => document.getElementById(id);
+
+    function getCfg() {
       try {
-        const res = await fetch(`./apps.json?t=${Date.now()}`);
-        if (!res.ok) throw new Error('無法讀取 apps.json');
-        allApps = await res.json();
-        renderCategories();
-        renderApps();
-      } catch (err) {
-        grid.innerHTML = `
-          <div class="col-span-full text-center py-16 text-slate-400">
-            <p class="text-lg font-medium mb-1">暫時未有已發佈的應用程式</p>
-            <p class="text-sm text-slate-500">請前往 <a href="./admin.html" class="text-indigo-400 underline">/admin.html</a> 上傳你的第一個單頁 HTML 應用。</p>
-          </div>`;
+        return { ...DEFAULT_CFG, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') };
+      } catch {
+        return { ...DEFAULT_CFG };
       }
     }
 
-    function renderCategories() {
-      const categories = ['全部', ...new Set(allApps.map(a => a.category || '一般'))];
-      const bar = document.getElementById('categoryBar');
-      bar.innerHTML = categories.map(cat => `
-        <button
-          onclick="setCategory('${cat.replace(/'/g, "\\'")}')"
-          class="px-3.5 py-1.5 rounded-full text-xs font-medium transition ${
-            activeCategory === cat
-              ? 'bg-indigo-600 text-white'
-              : 'bg-slate-900 text-slate-400 hover:bg-slate-800 border border-slate-800'
-          }"
-        >
-          ${cat}
-        </button>
-      `).join('');
+    function saveCfg(cfg) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+      updateStudioStatusUI();
     }
 
-    function setCategory(cat) {
-      activeCategory = cat;
-      renderCategories();
-      renderApps();
+    // ==================== UTF-8 SAFE BASE64 ====================
+    function toBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function fromBase64(b64) {
+      const bin = atob(b64.replace(/\n/g, ''));
+      const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    }
+
+    // ==================== GITHUB REST API ====================
+    async function ghRequest(path, options = {}) {
+      const cfg = getCfg();
+      if (!cfg.token) throw new Error('未設定 GitHub Token，請先去「GitHub 連線設定」填入 PAT。');
+      const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/${path}`;
+      const res = await fetch(url, {
+        ...options,
+        headers: {
+          'Authorization': `Bearer ${cfg.token}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+          ...(options.headers || {})
+        }
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.message || `GitHub API 錯誤 (${res.status})`);
+      }
+      return res.status === 204 ? null : res.json();
+    }
+
+    async function ghGetFile(filePath) {
+      const cfg = getCfg();
+      try {
+        return await ghRequest(`contents/${filePath}?ref=${cfg.branch}`);
+      } catch (e) {
+        if (String(e.message).includes('Not Found') || String(e.message).includes('404')) return null;
+        throw e;
+      }
+    }
+
+    async function ghPutFile(filePath, contentStr, message) {
+      const cfg = getCfg();
+      const existing = await ghGetFile(filePath);
+      const body = {
+        message,
+        content: toBase64(contentStr),
+        branch: cfg.branch
+      };
+      if (existing && existing.sha) body.sha = existing.sha;
+      return ghRequest(`contents/${filePath}`, {
+        method: 'PUT',
+        body: JSON.stringify(body)
+      });
+    }
+
+    async function ghDeleteFile(filePath, message) {
+      const cfg = getCfg();
+      const existing = await ghGetFile(filePath);
+      if (!existing) return;
+      return ghRequest(`contents/${filePath}`, {
+        method: 'DELETE',
+        body: JSON.stringify({
+          message,
+          sha: existing.sha,
+          branch: cfg.branch
+        })
+      });
+    }
+
+    // ==================== NORMALIZE APPS.JSON ====================
+    // 兼容不同欄位寫法（title/name, url/path/link, desc/description）
+    function normalizeApp(item, idx) {
+      const url = item.url || item.path || item.link || '#';
+      const name = item.name || item.title || `App ${idx + 1}`;
+      const id = item.id || item.slug || url.replace(/^(\.\/|\/)?apps\//, '').replace(/(\/index\.html|\.html|\/)$/, '');
+      return {
+        id,
+        name,
+        desc: item.desc || item.description || '',
+        icon: item.icon || item.emoji || '🧩',
+        category: item.category || 'General',
+        url
+      };
+    }
+
+    async function loadApps() {
+      try {
+        // 如果已登入 Studio，優先從 GitHub API 拎最新 apps.json（避開 Pages 1分鐘快取）
+        const cfg = getCfg();
+        let raw;
+        if (cfg.token) {
+          const file = await ghGetFile('apps.json');
+          raw = file ? JSON.parse(fromBase64(file.content)) : [];
+        } else {
+          const res = await fetch(`./apps.json?t=${Date.now()}`);
+          if (!res.ok) throw new Error('未能讀取 apps.json');
+          raw = await res.json();
+        }
+        const list = Array.isArray(raw) ? raw : (raw.apps || []);
+        appsData = list.map(normalizeApp);
+        renderCategories();
+        renderApps();
+        renderManageList();
+      } catch (err) {
+        showBanner(`載入 apps.json 失敗：${err.message}`, 'error');
+      }
+    }
+
+    // ==================== RENDER UI ====================
+    function renderCategories() {
+      const cats = ['All', ...new Set(appsData.map((a) => a.category).filter(Boolean))];
+      $('categoryBar').innerHTML = cats.map((cat) => {
+        const active = cat === selectedCategory;
+        return `<button data-cat="${cat}" class="cat-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium transition ${
+          active ? 'bg-sky-500 text-slate-950' : 'bg-card text-slate-300 hover:bg-slate-700 border border-slate-700/70'
+        }">${cat}</button>`;
+      }).join('');
+
+      document.querySelectorAll('.cat-btn').forEach((btn) => {
+        btn.onclick = () => {
+          selectedCategory = btn.dataset.cat;
+          renderCategories();
+          renderApps();
+        };
+      });
     }
 
     function renderApps() {
-      const query = document.getElementById('searchInput').value.toLowerCase();
-      const grid = document.getElementById('appsGrid');
-
-      const filtered = allApps.filter(app => {
-        const matchesCat = activeCategory === '全部' || (app.category || '一般') === activeCategory;
-        const matchesQuery =
-          app.title.toLowerCase().includes(query) ||
-          (app.description || '').toLowerCase().includes(query) ||
-          (app.category || '').toLowerCase().includes(query);
-        return matchesCat && matchesQuery;
+      const q = $('searchInput').value.trim().toLowerCase();
+      const filtered = appsData.filter((app) => {
+        const matchCat = selectedCategory === 'All' || app.category === selectedCategory;
+        const matchText = !q || app.name.toLowerCase().includes(q) || app.desc.toLowerCase().includes(q) || app.id.toLowerCase().includes(q);
+        return matchCat && matchText;
       });
 
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500">找不到符合條件的應用程式。</div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(app => `
-        <a
-          href="./${app.path}"
-          target="_blank"
-          class="group bg-slate-900/90 hover:bg-slate-900 border border-slate-800 hover:border-indigo-500/60 rounded-2xl p-5 transition-all duration-200 flex flex-col justify-between shadow-sm hover:shadow-indigo-500/10"
-        >
+      $('emptyState').classList.toggle('hidden', filtered.length > 0);
+      $('appsGrid').innerHTML = filtered.map((app) => `
+        <a href="${app.url}" class="group block bg-card hover:bg-slate-800/90 border border-slate-700/70 hover:border-sky-400/60 rounded-2xl p-5 transition duration-200 flex flex-col justify-between">
           <div>
             <div class="flex items-start justify-between gap-3 mb-3">
-              <div class="w-12 h-12 rounded-xl bg-slate-800 flex items-center justify-center text-2xl">
-                ${app.icon || '🚀'}
+              <div class="w-11 h-11 rounded-xl bg-slate-800 group-hover:bg-sky-500/15 border border-slate-700 flex items-center justify-center text-2xl transition">
+                ${app.icon}
               </div>
-              <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
-                ${app.category || '一般'}
-              </span>
+              <span class="text-[11px] px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700/80">${app.category}</span>
             </div>
-            <h2 class="text-base font-semibold text-slate-100 group-hover:text-indigo-400 transition mb-1">
-              ${app.title}
-            </h2>
-            <p class="text-xs text-slate-400 line-clamp-2">
-              ${app.description || '單頁式 HTML 互動應用程式'}
-            </p>
+            <h3 class="font-semibold text-base text-slate-100 group-hover:text-sky-300 transition">${app.name}</h3>
+            <p class="text-xs text-slate-400 mt-1.5 line-clamp-2 leading-relaxed">${app.desc || '點擊開啟工具'}</p>
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500">
-            <span>${app.date || ''}</span>
-            <span class="text-indigo-400 group-hover:translate-x-0.5 transition">開啟應用 →</span>
+          <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-500">
+            <span class="font-mono truncate">${app.url}</span>
+            <span class="group-hover:translate-x-1 transition text-sky-400">開啟 →</span>
           </div>
         </a>
       `).join('');
     }
 
-    document.getElementById('searchInput').addEventListener('input', renderApps);
+    function renderManageList() {
+      if (!appsData.length) {
+        $('manageList').innerHTML = '<p class="text-xs text-slate-500">暫無工具。</p>';
+        return;
+      }
+      $('manageList').innerHTML = appsData.map((app, i) => `
+        <div class="flex items-center justify-between gap-3 bg-slate-800/70 border border-slate-700/80 rounded-xl px-4 py-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="text-xl">${app.icon}</span>
+            <div class="min-w-0">
+              <p class="text-sm font-medium truncate">${app.name}</p>
+              <p class="text-xs text-slate-400 font-mono truncate">${app.url}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button data-edit="${i}" class="px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs">編輯</button>
+            <button data-del="${i}" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs">刪除</button>
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('[data-edit]').forEach((btn) => {
+        btn.onclick = () => {
+          const app = appsData[Number(btn.dataset.edit)];
+          $('toolName').value = app.name;
+          $('toolSlug').value = app.id;
+          $('toolIcon').value = app.icon;
+          $('toolCategory').value = app.category;
+          $('toolDesc').value = app.desc;
+          $('useFolderRouting').checked = !app.url.endsWith('.html');
+          updatePathPreview();
+          switchTab('upload');
+          showStudioLog('已載入工具資料：如果你想改程式碼，可以貼上或拖放新 HTML 檔；如果只改文字資料，可以直接按發佈。', 'info');
+        };
+      });
+
+      document.querySelectorAll('[data-del]').forEach((btn) => {
+        btn.onclick = async () => {
+          const app = appsData[Number(btn.dataset.del)];
+          if (!confirm(`確定要從網站移除「${app.name}」？`)) return;
+          const alsoDeleteFile = confirm('要唔要順便喺 GitHub Repo 刪除埋佢嘅 HTML 檔案？\n（按「確定」連檔刪除，按「取消」只從清單隱藏）');
+          try {
+            showStudioLog('正在同步刪除...', 'info');
+            const updated = appsData.filter((a) => a.id !== app.id);
+            await ghPutFile('apps.json', JSON.stringify(updated, null, 2), `Remove ${app.name} from apps.json`);
+            if (alsoDeleteFile) {
+              let targetPath = app.url.replace(/^(\.\/|\/)/, '');
+              if (targetPath.endsWith('/')) targetPath += 'index.html';
+              await ghDeleteFile(targetPath, `Delete ${targetPath}`);
+            }
+            appsData = updated;
+            renderCategories();
+            renderApps();
+            renderManageList();
+            showStudioLog(`已移除「${app.name}」！（GitHub Pages 約 30–60 秒後全球生效）`, 'success');
+          } catch (e) {
+            showStudioLog(`刪除失敗：${e.message}`, 'error');
+          }
+        };
+      });
+    }
+
+    // ==================== STUDIO ACTIONS ====================
+    function updatePathPreview() {
+      const slug = ($('toolSlug').value.trim() || 'slug').toLowerCase().replace(/[^a-z0-9-_]/g, '-');
+      const isFolder = $('useFolderRouting').checked;
+      $('pathPreview').textContent = isFolder ? `apps/${slug}/index.html` : `apps/${slug}.html`;
+    }
+
+    $('toolSlug').addEventListener('input', updatePathPreview);
+    $('useFolderRouting').addEventListener('change', updatePathPreview);
+
+    // Drag & Drop HTML
+    const dropzone = $('dropzone');
+    dropzone.onclick = () => $('fileInput').click();
+    dropzone.ondragover = (e) => { e.preventDefault(); dropzone.classList.add('border-sky-400'); };
+    dropzone.ondragleave = () => dropzone.classList.remove('border-sky-400');
+    dropzone.ondrop = (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('border-sky-400');
+      if (e.dataTransfer.files[0]) handleFileSelect(e.dataTransfer.files[0]);
+    };
+    $('fileInput').onchange = (e) => {
+      if (e.target.files[0]) handleFileSelect(e.target.files[0]);
+    };
+
+    function handleFileSelect(file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        $('htmlCode').value = reader.result;
+        $('fileInfo').textContent = `已載入：${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+        if (!$('toolSlug').value) {
+          const base = file.name.replace(/\.(html|htm)$/i, '').toLowerCase().replace(/[^a-z0-9-_]/g, '-');
+          $('toolSlug').value = base;
+          if (!$('toolName').value) $('toolName').value = base;
+          updatePathPreview();
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // Publish Tool
+    $('publishBtn').onclick = async () => {
+      const name = $('toolName').value.trim();
+      const slug = $('toolSlug').value.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '-');
+      const icon = $('toolIcon').value.trim() || '🛠️';
+      const category = $('toolCategory').value.trim() || 'General';
+      const desc = $('toolDesc').value.trim();
+      const html = $('htmlCode').value;
+      const isFolder = $('useFolderRouting').checked;
+
+      if (!name || !slug) {
+        return showStudioLog('請填寫「工具名稱」同「網址代號 Slug」。', 'error');
+      }
+
+      const filePath = isFolder ? `apps/${slug}/index.html` : `apps/${slug}.html`;
+      const appUrl = isFolder ? `./apps/${slug}/` : `./apps/${slug}.html`;
+      const existingIdx = appsData.findIndex((a) => a.id === slug);
+
+      if (!html.trim() && existingIdx === -1) {
+        return showStudioLog('新增工具必須上載或貼上 HTML 程式碼。', 'error');
+      }
+
+      $('publishBtn').disabled = true;
+      try {
+        if (html.trim()) {
+          showStudioLog(`1/2 正在上載 ${filePath}...`, 'info');
+          await ghPutFile(filePath, html, `${existingIdx >= 0 ? 'Update' : 'Add'} tool: ${name}`);
+        }
+
+        showStudioLog('2/2 正在更新 apps.json...', 'info');
+        const newEntry = { id: slug, name, desc, icon, category, url: appUrl };
+        const updated = [...appsData];
+        if (existingIdx >= 0) updated[existingIdx] = newEntry;
+        else updated.unshift(newEntry);
+
+        await ghPutFile('apps.json', JSON.stringify(updated, null, 2), `Update apps.json for ${name}`);
+
+        appsData = updated;
+        renderCategories();
+        renderApps();
+        renderManageList();
+        $('htmlCode').value = '';
+        $('fileInfo').textContent = '發佈完成！';
+        showStudioLog(`✅「${name}」已成功推送到 GitHub！GitHub Pages 大約 30–60 秒內完成部署。`, 'success');
+      } catch (e) {
+        showStudioLog(`發佈失敗：${e.message}`, 'error');
+      } finally {
+        $('publishBtn').disabled = false;
+      }
+    };
+
+    // Settings
+    $('saveCfgBtn').onclick = async () => {
+      const cfg = {
+        owner: $('cfgOwner').value.trim() || DEFAULT_CFG.owner,
+        repo: $('cfgRepo').value.trim() || DEFAULT_CFG.repo,
+        branch: $('cfgBranch').value.trim() || DEFAULT_CFG.branch,
+        token: $('cfgToken').value.trim()
+      };
+      saveCfg(cfg);
+      try {
+        showStudioLog('正在測試 GitHub 連線...', 'info');
+        const repoInfo = await ghRequest('');
+        showStudioLog(`✅ 連線成功！已連接到 ${repoInfo.full_name}（權限：${repoInfo.permissions?.push ? '可寫入' : '唯讀'}）`, 'success');
+        loadApps();
+      } catch (e) {
+        showStudioLog(`連線失敗：${e.message}`, 'error');
+      }
+    };
+
+    $('clearCfgBtn').onclick = () => {
+      localStorage.removeItem(STORAGE_KEY);
+      fillCfgInputs();
+      updateStudioStatusUI();
+      showStudioLog('已清除本地 Token。', 'info');
+    };
+
+    // ==================== HELPERS & EVENTS ====================
+    function showBanner(msg, type = 'info') {
+      const el = $('statusBanner');
+      el.className = `mb-6 px-4 py-3 rounded-xl text-sm border ${
+        type === 'error' ? 'bg-rose-500/10 border-rose-500/30 text-rose-300' : 'bg-sky-500/10 border-sky-500/30 text-sky-200'
+      }`;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function showStudioLog(msg, type = 'info') {
+      const el = $('studioLog');
+      const styles = {
+        info: 'bg-sky-500/10 border-sky-500/30 text-sky-200',
+        success: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300',
+        error: 'bg-rose-500/10 border-rose-500/30 text-rose-300'
+      };
+      el.className = `text-xs px-3.5 py-2.5 rounded-lg border ${styles[type]}`;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll('.studio-tab').forEach((t) => {
+        const active = t.dataset.tab === name;
+        t.className = `studio-tab py-3 px-4 border-b-2 font-medium ${active ? 'border-sky-400 text-sky-400' : 'border-transparent text-slate-400 hover:text-slate-200'}`;
+      });
+      document.querySelectorAll('.tab-panel').forEach((p) => {
+        p.classList.toggle('hidden', p.id !== `tab-${name}`);
+      });
+    }
+
+    function fillCfgInputs() {
+      const cfg = getCfg();
+      $('cfgOwner').value = cfg.owner;
+      $('cfgRepo').value = cfg.repo;
+      $('cfgBranch').value = cfg.branch;
+      $('cfgToken').value = cfg.token;
+      $('repoTargetLabel').textContent = `${cfg.owner}/${cfg.repo} (${cfg.branch})`;
+    }
+
+    function updateStudioStatusUI() {
+      const cfg = getCfg();
+      $('studioBtnLabel').textContent = cfg.token ? 'Studio ●' : 'Studio';
+    }
+
+    document.querySelectorAll('.studio-tab').forEach((t) => {
+      t.onclick = () => switchTab(t.dataset.tab);
+    });
+
+    $('openStudioBtn').onclick = () => {
+      fillCfgInputs();
+      $('studioLog').classList.add('hidden');
+      $('studioModal').classList.remove('hidden');
+      if (!getCfg().token) switchTab('settings');
+    };
+    $('closeStudioBtn').onclick = () => $('studioModal').classList.add('hidden');
+    $('searchInput').addEventListener('input', renderApps);
+    $('refreshBtn').onclick = loadApps;
+
+    // Init
+    updateStudioStatusUI();
     loadApps();
   </script>
 </body>

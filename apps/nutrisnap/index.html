@@ -2,7 +2,7 @@
 <html lang="zh-HK" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>營記 NutriSnap — AI 飲食營養追蹤</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -73,9 +73,28 @@
             display: none;
             content: '';
         }
+
+    /* Mobile-Friendly Enhancements */
+    html, body {
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button, a, input, select, textarea {
+      touch-action: manipulation;
+    }
+    @media (max-width: 640px) {
+      input:not([type="checkbox"]):not([type="radio"]),
+      select,
+      textarea {
+        font-size: 16px !important;
+      }
+    }
+    .safe-bottom {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
     </style>
 </head>
-<body class="min-h-screen pb-24 md:pb-10 font-sans">
+<body class="min-h-screen pb-28 md:pb-10 font-sans">
 
     <!-- Top Navigation Bar -->
     <header class="sticky top-0 z-30 bg-canvas/90 backdrop-blur-md border-b border-slate-800">
@@ -199,7 +218,7 @@
                     </div>
 
                     <!-- Date, Time & Meal Category Selector -->
-                    <div class="grid grid-cols-3 gap-2.5">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                         <div>
                             <label class="block text-xs font-medium text-slate-400 mb-1">進食日期</label>
                             <input type="date" id="mealDateInput" class="w-full px-2.5 py-2 bg-slate-900 border border-slate-700/80 rounded-xl text-xs font-medium text-slate-100 focus:outline-none focus:ring-2 focus:ring-anonpink">
@@ -208,7 +227,7 @@
                             <label class="block text-xs font-medium text-slate-400 mb-1">進食時間</label>
                             <input type="time" id="mealTimeInput" class="w-full px-2.5 py-2 bg-slate-900 border border-slate-700/80 rounded-xl text-xs font-medium text-slate-100 focus:outline-none focus:ring-2 focus:ring-anonpink">
                         </div>
-                        <div>
+                        <div class="col-span-2 sm:col-span-1">
                             <label class="block text-xs font-medium text-slate-400 mb-1">餐別</label>
                             <select id="mealTypeInput" class="w-full px-2.5 py-2 bg-slate-900 border border-slate-700/80 rounded-xl text-xs font-medium text-slate-100 focus:outline-none focus:ring-2 focus:ring-anonpink">
                                 <option value="早餐">🌅 早餐</option>
@@ -580,7 +599,7 @@
             <!-- Weekly Day-by-Day Table Breakdown -->
             <div class="bg-surface rounded-2xl p-5 shadow-sm border border-slate-800 overflow-x-auto">
                 <h3 class="font-bold text-slate-100 text-sm mb-3">📋 過去 7 日詳細數值表</h3>
-                <table class="w-full text-left border-collapse text-xs">
+                <table class="w-full text-left border-collapse text-xs whitespace-nowrap">
                     <thead>
                         <tr class="border-b border-slate-700/80 text-slate-400">
                             <th class="py-2.5 px-2">日期</th>
@@ -601,7 +620,7 @@
     </main>
 
     <!-- Mobile Bottom Tab Navigation -->
-    <nav class="md:hidden fixed bottom-0 inset-x-0 bg-surface/95 backdrop-blur-md border-t border-slate-800 z-40 flex justify-around py-2 px-2 shadow-lg">
+    <nav class="md:hidden fixed bottom-0 inset-x-0 bg-surface/95 backdrop-blur-md border-t border-slate-800 z-40 flex justify-around pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] px-2 shadow-lg">
         <button type="button" onclick="switchTab('record')" id="tabBtn-record-mobile" class="flex flex-col items-center py-1 px-4 rounded-xl text-xs font-semibold transition">
             <i data-lucide="camera" class="w-5 h-5 mb-0.5"></i>
             <span>記錄飲食</span>
@@ -743,7 +762,7 @@
                     <label class="block font-semibold text-slate-200 mb-1">🔥 每日目標總熱量 (kcal)</label>
                     <input type="number" id="inputGoalCal" class="w-full px-3 py-2 border border-slate-700/80 rounded-xl text-sm font-bold text-slate-100 focus:outline-none focus:ring-2 focus:ring-anonpink">
                 </div>
-                <div class="grid grid-cols-3 gap-2.5">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                     <div>
                         <label class="block font-semibold text-sky-400 mb-1">蛋白質 (g)</label>
                         <input type="number" id="inputGoalProtein" class="w-full px-3 py-2 border border-slate-700/80 rounded-xl text-sm font-bold text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500">

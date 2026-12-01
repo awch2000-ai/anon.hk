@@ -594,16 +594,16 @@
     async function ghRequest(path, options = {}) {
       const cfg = getCfg();
       if (!cfg.token) throw new Error('未設定 GitHub Token，請先去「GitHub & 密碼設定」填入 PAT。');
-      const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/${path}`;
-      const res = await fetch(url, {
-        ...options,
-        headers: {
-          'Authorization': `Bearer ${cfg.token}`,
-          'Accept': 'application/vnd.github+json',
-          'Content-Type': 'application/json',
-          ...(options.headers || {})
-        }
-      });
+      const cleanPath = path ? `/${path.replace(/^\/+/, '')}` : '';
+      const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}${cleanPath}`;
+      const headers = {
+        'Authorization': `Bearer ${cfg.token}`,
+        'Accept': 'application/vnd.github+json',
+        ...(options.headers || {})
+      };
+      if (options.body) headers['Content-Type'] = 'application/json';
+
+      const res = await fetch(url, { ...options, headers });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
         throw new Error(err.message || `GitHub API 錯誤 (${res.status})`);

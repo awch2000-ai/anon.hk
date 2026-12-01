@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>7天健身訓練追蹤器｜7-Day Workout Tracker</title>
+  <title>RepPulse｜七日健身循環追蹤器</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & Noto Sans TC -->
@@ -86,8 +86,8 @@
             </svg>
           </div>
           <div class="truncate">
-            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white truncate">7DayWorkout</h1>
-            <p class="text-[11px] sm:text-xs text-slate-400 truncate">七天健身訓練追蹤器・第 <span id="weekNumberDisplay" class="text-anonpink font-semibold">1</span> 週</p>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white truncate">RepPulse</h1>
+            <p class="text-[11px] sm:text-xs text-slate-400 truncate">七日健身循環追蹤器・第 <span id="weekNumberDisplay" class="text-anonpink font-semibold">1</span> 週</p>
           </div>
         </div>
 
@@ -211,7 +211,7 @@
 
     <!-- 頁尾 -->
     <footer class="pt-4 pb-2 text-center text-[11px] text-slate-500">
-      anon.hk Vault · 7DayWorkout ・ 所有紀錄均自動儲存於本機瀏覽器
+      anon.hk Vault · RepPulse ・ 所有紀錄均自動儲存於本機瀏覽器
     </footer>
 
   </main>
@@ -1835,7 +1835,7 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = `workout-tracker-backup-${getTodayDateString()}.json`;
+          a.download = `reppulse-backup-${getTodayDateString()}.json`;
           document.body.appendChild(a);
           a.click();
           a.remove();

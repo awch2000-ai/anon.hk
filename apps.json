@@ -1,38 +1,26 @@
 [
   {
-    "slug": "7dayworkout",
-    "title": "7DayWorkout | 七天健身訓練追蹤器",
-    "path": "apps/7dayworkout/",
-    "category": "實用工具",
+    "id": "7dayworkout",
+    "name": "7DayWorkout | 七天健身訓練追蹤器",
+    "desc": "互動式七天健身訓練追蹤器，方便規劃每日訓練與休息節奏並記錄進度。",
     "icon": "🏋️‍♂️",
-    "description": "互動式七天健身訓練追蹤器，方便規劃每日訓練與休息節奏並記錄進度。",
-    "date": "2026-11-20"
+    "category": "實用工具",
+    "url": "apps/7dayworkout/"
   },
   {
-    "slug": "nutrisnap",
-    "title": "NutriSnap | AI 飲食營養追蹤",
-    "path": "apps/nutrisnap/",
-    "category": "實用工具",
+    "id": "nutrisnap",
+    "name": "NutriSnap | AI 飲食營養追蹤",
+    "desc": "整合了Gemini視覺和文字分析功能，可以透過照片或文字描述自動估算卡路里、蛋白質、碳水化合物和脂肪，還會自動按日期時間整理每日記錄和每週趨勢圖表。",
     "icon": "🍕",
-    "description": "整合了Gemini視覺和文字分析功能，可以透過照片或文字描述自動估算卡路里、蛋白質、碳水化合物和脂肪，還會自動按日期時間整理每日記錄和每週趨勢圖表。",
-    "date": "2026-11-17"
+    "category": "實用工具",
+    "url": "apps/nutrisnap/"
   },
   {
-    "slug": "goalflow",
-    "title": "GoalFlow | AI 個人目標管理儀表板",
-    "path": "apps/goalflow/",
-    "category": "實用工具",
+    "id": "goalflow",
+    "name": "GoalFlow | AI 個人目標管理儀表板",
+    "desc": "一個結合 Gemini AI 自動拆解目標功能 的「個人目標管理儀表板」。你可以直接輸入任何宏大的目標（例如：「三個月內減脂 5 公斤」或「學會基礎日文對話」），點擊按鈕後，系統便會透過 Gemini API 自動為你生成 3 到 5 個具體、可執行的關鍵小目標（Key Results），並即時更新視覺化圖表與每日習慣進度。",
     "icon": "🎯",
-    "description": "一個結合 Gemini AI 自動拆解目標功能 的「個人目標管理儀表板」。你可以直接輸入任何宏大的目標（例如：「三個月內減脂 5 公斤」或「學會基礎日文對話」），點擊按鈕後，系統便會透過 Gemini API 自動為你生成 3 到 5 個具體、可執行的關鍵小目標（Key Results），並即時更新視覺化圖表與每日習慣進度。",
-    "date": "2026-11-15"
-  },
-  {
-    "slug": "gymlog",
-    "title": "GymLog | 健身追蹤器",
-    "path": "apps/gymlog/",
     "category": "實用工具",
-    "icon": "🤸‍♂️",
-    "description": "互動式健身追蹤網頁，包含完整的 7 日器械訓練菜單、逐組打勾與重量自動儲存、體態矯正調校教學面板，以及底部懸浮 60 秒組間休息計時器。",
-    "date": "2026-11-14"
+    "url": "apps/goalflow/"
   }
 ]

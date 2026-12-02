@@ -13,7 +13,7 @@
     "desc": "整合了Gemini視覺和文字分析功能，可以透過照片或文字描述自動估算卡路里、蛋白質、碳水化合物和脂肪，還會自動按日期時間整理每日記錄和每週趨勢圖表。",
     "icon": "🍕",
     "category": "實用工具",
-    "url": "apps/nutrisnap/"
+    "url": "./apps/nutrisnap/"
   },
   {
     "id": "goalflow",

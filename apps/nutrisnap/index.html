@@ -340,7 +340,7 @@
                         <!-- Loading State Overlay -->
                         <div id="aiLoadingBox" class="hidden py-12 text-center space-y-3">
                             <div class="w-12 h-12 border-4 border-anonpink border-t-transparent rounded-full animate-spin mx-auto"></div>
-                            <p class="text-sm font-semibold text-slate-200">Gemini 營養師緊密分析緊你嘅餐點...</p>
+                            <p id="aiLoadingStatusText" class="text-sm font-semibold text-slate-200">Gemini 營養師緊密分析緊你嘅餐點...</p>
                             <p class="text-xs text-slate-400">正在拆解食材份量、蛋白質、碳水化合物及脂肪含量</p>
                         </div>
 
@@ -842,10 +842,10 @@
         const envApiKey = '';
 
         const FALLBACK_MODELS = [
-            'gemini-4-hydrogen',
-            'gemini-3.8-flash',
+            'gemini-3.5-flash-lite',
             'gemini-3.6-flash',
-            'gemini-3.5-flash-lite'
+            'gemini-4-hydrogen',
+            'gemini-3.8-flash'
         ];
 
         let apiConfig = {
@@ -1358,23 +1358,33 @@
         // ==========================================
         // Gemini API Call for Food Nutrition Estimation
         // ==========================================
-        async function fetchWithRetry(url, options, maxRetries = 3) {
-            let delay = 1000;
+        async function fetchWithRetry(url, options, maxRetries = 2, timeoutMs = 12000) {
+            let delay = 600;
+            let lastError = null;
             for (let i = 0; i < maxRetries; i++) {
+                const controller = new AbortController();
+                const timerId = setTimeout(() => controller.abort(), timeoutMs);
                 try {
-                    const response = await fetch(url, options);
+                    const response = await fetch(url, { ...options, signal: controller.signal });
+                    clearTimeout(timerId);
                     if (response.ok) return response;
                     // Do not retry client errors (400, 401, 403, 404)
                     if (response.status !== 429 && response.status < 500) {
                         return response;
                     }
+                    lastError = new Error(`HTTP 錯誤 (${response.status})`);
                 } catch (err) {
-                    if (i === maxRetries - 1) throw err;
+                    clearTimeout(timerId);
+                    lastError = (err && err.name === 'AbortError')
+                        ? new Error('模型回應逾時')
+                        : (err || new Error('網絡連線失敗'));
                 }
-                await new Promise(r => setTimeout(r, delay));
-                delay *= 2;
+                if (i < maxRetries - 1) {
+                    await new Promise(r => setTimeout(r, delay));
+                    delay *= 2;
+                }
             }
-            throw new Error('網絡請求超時，請稍後再試');
+            throw lastError || new Error('網絡請求超時，請稍後再試');
         }
 
         async function analyzeFoodWithGemini() {
@@ -1469,15 +1479,26 @@
             try {
                 let result = null;
                 let lastErrMsg = '';
+                const triedModels = [];
 
                 for (const modelCandidate of candidateModels) {
                     usedModel = modelCandidate;
+                    triedModels.push(modelCandidate);
+                    setText('aiLoadingStatusText', `Gemini 正在嘗試 ${modelCandidate} (${triedModels.length}/${candidateModels.length})...`);
+
                     const candidateUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelCandidate)}:generateContent?key=${encodeURIComponent(effectiveApiKey)}`;
-                    const response = await fetchWithRetry(candidateUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    }, 2);
+                    let response = null;
+
+                    try {
+                        response = await fetchWithRetry(candidateUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        }, 1, 12000);
+                    } catch (netErr) {
+                        lastErrMsg = netErr?.message || '網絡請求超時';
+                        continue;
+                    }
 
                     const resJson = await response.json().catch(() => ({}));
 
@@ -1495,7 +1516,7 @@
                 }
 
                 if (!result) {
-                    throw new Error(`所有備用模型暫時忙碌：${lastErrMsg}`);
+                    throw new Error(`${lastErrMsg}（已輪試：${triedModels.join(' → ')}）`);
                 }
 
                 let jsonText = result?.candidates?.[0]?.content?.parts?.[0]?.text;

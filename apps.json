@@ -1,5 +1,13 @@
 [
   {
+    "id": "colorwardrobe",
+    "name": "ColorWardrobe | AI 穿搭配色衣櫃",
+    "desc": "基於日本「和田三造」348 組經典配色圖鑑，結合 AI 圖片吸管取色與膚色基調分析，自動匹配衣櫃單品並生成晨間穿搭靈感。",
+    "icon": "👔",
+    "category": "實用工具",
+    "url": "./apps/colorwardrobe/"
+  },
+  {
     "id": "reppulse",
     "name": "RepPulse | 七日健身循環追蹤器",
     "desc": "一鍵記錄重訓組數、組間倒數與有氧時間，維持每週穩定節奏。",

@@ -115,6 +115,9 @@
         <button data-tab="quickpick" class="nav-btn px-3.5 py-1.5 rounded-md font-medium transition flex items-center gap-1.5">
           <i data-lucide="sparkles" class="w-4 h-4"></i>晨間配搭
         </button>
+        <button data-tab="tryon" class="nav-btn px-3.5 py-1.5 rounded-md font-medium transition flex items-center gap-1.5">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>網購試襯
+        </button>
         <button data-tab="radar" class="nav-btn px-3.5 py-1.5 rounded-md font-medium transition flex items-center gap-1.5">
           <i data-lucide="radar" class="w-4 h-4"></i>缺件採購雷達
         </button>
@@ -449,6 +452,151 @@
       </div>
     </section>
 
+    <!-- ==================== 模組 3.5：網購試襯雷達（買前試襯） ==================== -->
+    <section id="tab-tryon" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- 左欄：貼上／上傳淘寶或 UNIQLO 截圖 -->
+        <div class="lg:col-span-5 editorial-card rounded-xl p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2 border-b border-warm-border pb-3">
+            <div>
+              <h2 class="font-serif font-bold text-base flex items-center gap-1.5">
+                <i data-lucide="shopping-bag" class="w-4 h-4 text-accent-vermilion"></i>
+                網購試襯雷達（買前試襯）
+              </h2>
+              <p class="text-xs text-ink-muted">在淘寶／UNIQLO 截圖後直接 Ctrl+V 貼上，即睇同衣櫃夾唔夾</p>
+            </div>
+            <button type="button" id="btn-tryon-ai" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-accent-indigo hover:bg-slate-800 text-white text-xs font-medium transition shadow-sm shrink-0" title="使用 Gemini AI 分析呢件網購單品同你衣櫃嘅配搭效果">
+              <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+              AI 試襯點評
+            </button>
+          </div>
+
+          <!-- 貼上／拖放／選圖區 -->
+          <div id="tryon-dropzone" class="relative rounded-lg border-2 border-dashed border-warm-border bg-washi hover:border-ink/40 transition overflow-hidden min-h-[220px] flex flex-col items-center justify-center">
+            <div id="tryon-placeholder" class="text-center p-5 space-y-3 w-full">
+              <div class="w-12 h-12 rounded-full bg-white border border-warm-border mx-auto flex items-center justify-center text-ink-muted shadow-xs">
+                <i data-lucide="clipboard-paste" class="w-5 h-5"></i>
+              </div>
+              <div class="space-y-1">
+                <p class="text-sm font-medium text-ink">直接 <kbd class="px-1.5 py-0.5 text-[11px] font-mono bg-white border border-warm-border rounded">Ctrl+V</kbd> 貼上商品截圖</p>
+                <p class="text-xs text-ink-muted">支援淘寶、UNIQLO、GU、ZARA 商品圖，或拖放／從相簿選取</p>
+              </div>
+              <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                <button type="button" id="btn-tryon-paste" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-ink hover:bg-neutral-800 text-white text-xs font-medium transition shadow-xs">
+                  <i data-lucide="clipboard-paste" class="w-3.5 h-3.5"></i>
+                  貼上剪貼簿圖片
+                </button>
+                <button type="button" id="btn-tryon-pick" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-warm-border hover:bg-warm-surface text-ink text-xs font-medium transition">
+                  <i data-lucide="image" class="w-3.5 h-3.5"></i>
+                  選取商品截圖
+                </button>
+              </div>
+            </div>
+
+            <div id="tryon-canvas-wrap" class="hidden relative w-full flex flex-col items-center justify-center bg-warm-surface/50 p-2">
+              <canvas id="tryon-canvas" class="max-h-[260px] max-w-full rounded cursor-crosshair block shadow-sm"></canvas>
+              <div class="mt-2 flex items-center justify-between w-full px-1 text-[11px] text-ink-muted">
+                <span class="flex items-center gap-1"><i data-lucide="pipette" class="w-3 h-3"></i> 點擊衣物位置可微調取色</span>
+                <button type="button" id="btn-tryon-clear" class="text-red-700 hover:underline">清除重選</button>
+              </div>
+            </div>
+            <input type="file" id="tryon-file-input" accept="image/*" class="hidden" />
+          </div>
+
+          <!-- 提取色彩與種類設定 -->
+          <div class="bg-washi rounded-lg border border-warm-border p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-ink-muted">待購單品主色與匹配色票</span>
+              <label class="text-[11px] text-ink-muted cursor-pointer flex items-center gap-1">
+                手動調色
+                <input type="color" id="tryon-color-picker" value="#96BFE6" class="w-5 h-5 rounded cursor-pointer border-0 bg-transparent" />
+              </label>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="bg-white rounded-md border border-warm-border p-2 flex items-center gap-2">
+                <div id="tryon-extracted-swatch" class="w-9 h-9 rounded border border-black/10 shrink-0" style="background:#96BFE6"></div>
+                <div class="min-w-0">
+                  <div class="text-[10px] text-ink-muted">提取主色</div>
+                  <div id="tryon-extracted-hex" class="font-mono text-xs font-semibold">#96BFE6</div>
+                </div>
+              </div>
+              <div class="bg-white rounded-md border border-warm-border p-2 flex items-center gap-2">
+                <div id="tryon-matched-swatch" class="w-9 h-9 rounded border border-black/10 shrink-0" style="background:#96BFE6"></div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-1">
+                    <span id="tryon-matched-name" class="font-serif font-bold text-xs truncate">空色</span>
+                    <span id="tryon-matched-de" class="font-mono text-[9px] text-ink-muted shrink-0">ΔE 0.0</span>
+                  </div>
+                  <div id="tryon-matched-src" class="text-[10px] text-ink-muted truncate">和田三造</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <div>
+                <label class="block text-[11px] text-ink-muted mb-1">待購單品種類</label>
+                <select id="tryon-category" class="w-full px-2.5 py-1.5 text-xs bg-white border border-warm-border rounded-lg focus:outline-none">
+                  <option value="上衣" selected>上衣 (Top)</option>
+                  <option value="外套">外套 (Outerwear)</option>
+                  <option value="下身">下身 (Bottom)</option>
+                  <option value="連身/套裝">連身/套裝 (One-piece)</option>
+                  <option value="鞋履">鞋履 (Shoes)</option>
+                  <option value="配飾">配飾 (Accessory)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] text-ink-muted mb-1">備註名稱（選填）</label>
+                <input type="text" id="tryon-name" placeholder="例如：UNIQLO 針織開衫" class="w-full px-2.5 py-1.5 text-xs bg-white border border-warm-border rounded-lg focus:outline-none" />
+              </div>
+            </div>
+
+            <button type="button" id="btn-tryon-save" class="w-full py-2 rounded-lg bg-white border border-ink hover:bg-ink hover:text-white text-ink text-xs font-medium transition flex items-center justify-center gap-1.5">
+              <i data-lucide="heart" class="w-3.5 h-3.5"></i>
+              決定入手！一鍵存入我的衣櫃
+            </button>
+          </div>
+        </div>
+
+        <!-- 右欄：入手指數與衣櫃實物試襯結果 -->
+        <div class="lg:col-span-7 space-y-4">
+          <!-- 入手指數總覽卡 -->
+          <div id="tryon-score-card" class="editorial-card rounded-xl p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-xs text-ink-muted">買前試襯評估</div>
+                <div class="flex items-baseline gap-2.5 mt-0.5">
+                  <span id="tryon-score-num" class="font-mono font-bold text-3xl text-ink">--</span>
+                  <span id="tryon-score-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-warm-surface text-ink-muted font-medium">等待貼上商品圖或選色</span>
+                </div>
+              </div>
+              <div class="flex gap-3 text-center">
+                <div class="px-3 py-1.5 rounded-lg bg-washi border border-warm-border">
+                  <div id="tryon-stat-items" class="font-mono font-bold text-base text-ink">0</div>
+                  <div class="text-[10px] text-ink-muted">可襯衣櫃單品</div>
+                </div>
+                <div class="px-3 py-1.5 rounded-lg bg-washi border border-warm-border">
+                  <div id="tryon-stat-combos" class="font-mono font-bold text-base text-ink">0</div>
+                  <div class="text-[10px] text-ink-muted">解鎖經典造型</div>
+                </div>
+              </div>
+            </div>
+            <!-- AI 試襯點評區 -->
+            <div id="tryon-ai-verdict" class="hidden rounded-lg bg-indigo-50/80 border border-indigo-200 p-3 text-xs text-slate-800 space-y-1">
+              <div class="font-bold text-accent-indigo flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AI 造型師買前點評
+              </div>
+              <p id="tryon-ai-verdict-text" class="leading-relaxed text-slate-700"></p>
+            </div>
+          </div>
+
+          <!-- 試襯結果卡片網格 -->
+          <div id="tryon-matches-grid" class="grid grid-cols-1 gap-4"></div>
+        </div>
+
+      </div>
+    </section>
+
     <!-- ==================== 模組 4：缺件採購雷達 ==================== -->
     <section id="tab-radar" class="tab-panel hidden space-y-5">
       <div class="editorial-card rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
@@ -506,18 +654,21 @@
   </main>
 
   <!-- 手機端底部導航列 -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-warm-border grid grid-cols-4 text-[11px]">
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-warm-border grid grid-cols-5 text-[10px]">
     <button data-tab="wardrobe" class="mobile-nav-btn py-2.5 flex flex-col items-center gap-1 text-ink-muted">
-      <i data-lucide="shirt" class="w-4 h-4"></i><span>我的衣櫃</span>
+      <i data-lucide="shirt" class="w-4 h-4"></i><span>衣櫃</span>
     </button>
     <button data-tab="quickpick" class="mobile-nav-btn py-2.5 flex flex-col items-center gap-1 text-ink-muted">
-      <i data-lucide="sparkles" class="w-4 h-4"></i><span>晨間配搭</span>
+      <i data-lucide="sparkles" class="w-4 h-4"></i><span>配搭</span>
+    </button>
+    <button data-tab="tryon" class="mobile-nav-btn py-2.5 flex flex-col items-center gap-1 text-ink-muted">
+      <i data-lucide="shopping-bag" class="w-4 h-4"></i><span>網購試襯</span>
     </button>
     <button data-tab="radar" class="mobile-nav-btn py-2.5 flex flex-col items-center gap-1 text-ink-muted">
-      <i data-lucide="radar" class="w-4 h-4"></i><span>採購雷達</span>
+      <i data-lucide="radar" class="w-4 h-4"></i><span>雷達</span>
     </button>
     <button data-tab="dictionary" class="mobile-nav-btn py-2.5 flex flex-col items-center gap-1 text-ink-muted">
-      <i data-lucide="book-open" class="w-4 h-4"></i><span>配色圖鑑</span>
+      <i data-lucide="book-open" class="w-4 h-4"></i><span>圖鑑</span>
     </button>
   </nav>
 
@@ -645,10 +796,42 @@
         </div>
       </div>
 
-      <div class="p-5 space-y-4">
+      <div class="p-5 space-y-4 max-h-[60vh] overflow-y-auto">
         <p id="sc-advice" class="text-sm leading-relaxed text-ink"></p>
         <div id="sc-owned-preview" class="flex flex-wrap gap-2"></div>
-        <div class="flex gap-2 pt-2">
+
+        <!-- 網購一鍵導購區（UNIQLO / 淘寶 / Google） -->
+        <div class="rounded-xl bg-white border border-warm-border p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-ink flex items-center gap-1.5">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-accent-vermilion"></i>
+              一鍵去網購搵相似款
+            </span>
+            <button type="button" id="btn-sc-ai-keywords" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-accent-indigo hover:bg-slate-800 text-white text-[11px] font-medium transition">
+              <i data-lucide="wand-2" class="w-3 h-3"></i>
+              AI 生成精準關鍵字
+            </button>
+          </div>
+          <input type="text" id="sc-search-input" class="w-full px-3 py-1.5 text-xs bg-washi border border-warm-border rounded-lg focus:outline-none focus:border-ink" placeholder="輸入或點選下方搜尋關鍵字..." />
+          <div id="sc-keyword-chips" class="flex flex-wrap gap-1.5"></div>
+          <p id="sc-ai-reason" class="hidden text-[11px] text-accent-indigo bg-indigo-50/70 rounded-md px-2.5 py-1.5 leading-relaxed"></p>
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <button type="button" onclick="launchShopFromModal('uniqlo')" class="py-2 px-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-[11px] font-medium transition flex items-center justify-center gap-1">
+              <span>UNIQLO</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </button>
+            <button type="button" onclick="launchShopFromModal('taobao')" class="py-2 px-2 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-[11px] font-medium transition flex items-center justify-center gap-1">
+              <span>淘寶</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </button>
+            <button type="button" onclick="launchShopFromModal('google')" class="py-2 px-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-[11px] font-medium transition flex items-center justify-center gap-1">
+              <span>Google 搵款</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-1">
           <button id="btn-download-sc" class="flex-1 py-2.5 rounded-lg bg-ink hover:bg-neutral-800 text-white text-xs font-medium transition flex items-center justify-center gap-1.5">
             <i data-lucide="image-down" class="w-4 h-4"></i>
             儲存購物色卡 PNG
@@ -749,7 +932,13 @@
       activeStyleTab: 'harmonious',
       rotationOffsets: {},
       dictLimit: 36,
-      activeShoppingCard: null
+      activeShoppingCard: null,
+      // 網購試襯暫存狀態
+      tryonImageBase64: null,
+      tryonRgb: { r: 150, g: 191, b: 230 },
+      tryonMatchedSwatch: null,
+      tryonDeltaE: 0,
+      tryonTopMatches: []
     };
 
     // =========================================================================
@@ -1859,9 +2048,12 @@
                 ${s.ratio}%
               </div>
               <div class="min-w-0 flex-1">
-                <div class="text-[10px] text-accent-vermilion font-medium">衣櫃缺件・可補購點綴</div>
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[10px] text-accent-vermilion font-medium">衣櫃缺件</span>
+                  <button type="button" onclick="openDirectShopCard('${combo.id}', '${sw.swatch_id}', '${anchor.id}')" class="text-[10px] px-1.5 py-0.5 rounded bg-white border border-warm-border hover:bg-ink hover:text-white text-ink transition">去搵款</button>
+                </div>
                 <div class="text-xs font-medium text-ink truncate"><span class="font-serif font-bold">${primary}</span> <span class="text-[11px] text-ink-muted">${sw.name_en !== primary ? sw.name_en : ''}</span></div>
-                <div class="font-mono text-[10px] text-ink-muted">${sw.hex} · ${formatCmyk(sw.cmyk)}</div>
+                <div class="font-mono text-[10px] text-ink-muted">${sw.hex}</div>
               </div>
             </div>`;
         }
@@ -1992,14 +2184,20 @@
                 </p>
               </div>
             </div>
-            <div class="flex items-center justify-between pt-2.5 border-t border-warm-border/70">
-              <div class="flex -space-x-2">
-                ${sample.ownedPairs.map(p => `<img src="${p.item.image}" title="${p.item.name}" class="w-8 h-8 rounded-full border-2 border-white object-cover shadow-xs" />`).join('')}
+            <div class="pt-2.5 border-t border-warm-border/70 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex -space-x-2">
+                  ${sample.ownedPairs.map(p => `<img src="${p.item.image}" title="${p.item.name}" class="w-8 h-8 rounded-full border-2 border-white object-cover shadow-xs" />`).join('')}
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="quickShopRadar(${idx}, 'uniqlo')" class="px-2 py-1 rounded bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 text-[10px] font-medium transition" title="直接於 UNIQLO HK 搜尋">UNIQLO</button>
+                  <button onclick="quickShopRadar(${idx}, 'taobao')" class="px-2 py-1 rounded bg-orange-50 hover:bg-orange-500 text-orange-700 hover:text-white border border-orange-200 text-[10px] font-medium transition" title="直接於淘寶搜尋">淘寶</button>
+                  <button onclick="openShoppingCard(${idx})" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-ink hover:bg-neutral-800 text-white text-[11px] font-medium transition">
+                    <i data-lucide="credit-card" class="w-3 h-3"></i>
+                    色卡／AI 搵款
+                  </button>
+                </div>
               </div>
-              <button onclick="openShoppingCard(${idx})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-ink hover:bg-neutral-800 text-white text-xs font-medium transition">
-                <i data-lucide="credit-card" class="w-3.5 h-3.5"></i>
-                開啟逛街購物色卡
-              </button>
             </div>
           </div>`;
       }).join('');
@@ -2009,29 +2207,7 @@
     window.openShoppingCard = function(radarIdx) {
       const entry = window.__radarData?.[radarIdx];
       if (!entry) return;
-      state.activeShoppingCard = entry;
-      const sw = entry.swatch;
-      const primary = getSwatchPrimaryName(sw);
-      const sample = entry.unlocks[0];
-      const comboIds = entry.unlocks.slice(0, 4).map(u => `${u.comboId} ${u.comboName}`).join(' ／ ');
-      const ownedText = sample.ownedPairs.map(p => `【${getSwatchPrimaryName(p.color)}】${p.item.name}`).join(' 與 ');
-
-      document.getElementById('sc-hero').style.backgroundColor = sw.hex;
-      document.getElementById('sc-source-pill').textContent = `購物色卡 · ${sw.source_label || sw.source}`;
-      document.getElementById('sc-primary').textContent = primary;
-      document.getElementById('sc-en').textContent = sw.name_en;
-      document.getElementById('sc-hex').textContent = sw.hex;
-      document.getElementById('sc-cmyk').textContent = formatCmyk(sw.cmyk);
-      document.getElementById('sc-advice').textContent = `你已有 ${ownedText}，只需添購一件「${primary} ${sw.name_en !== primary ? sw.name_en : ''}」的配飾或單品，即可解鎖 ${comboIds}。`;
-
-      document.getElementById('sc-owned-preview').innerHTML = sample.ownedPairs.map(p => `
-        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-warm-border text-[11px]">
-          <span class="w-3 h-3 rounded-full border border-black/10" style="background:${p.color.hex}"></span>
-          <span>${p.item.name}</span>
-        </div>`).join('');
-
-      document.getElementById('shopping-card-modal').classList.remove('hidden');
-      lucide.createIcons();
+      populateShoppingCardModal(entry);
     };
 
     function downloadShoppingCardPng() {
@@ -2074,6 +2250,512 @@
       link.href = c.toDataURL('image/png');
       link.click();
       showToast('已下載購物色卡 PNG！');
+    }
+
+    // =========================================================================
+    // 10.5 導購關鍵字引擎（UNIQLO / 淘寶 / Google）+ 網購試襯雷達（買前試襯）
+    // =========================================================================
+    /** 將傳統色名與 CIELAB 座標轉譯為網購平台最容易搜到實物的日常色名 */
+    function getShoppingColorTerm(sw) {
+      const lab = sw.lab || rgbToLab(sw.rgb.r, sw.rgb.g, sw.rgb.b);
+      const lch = labToLch(lab);
+      if (lch.c < 10) {
+        if (lab.l > 85) return '米白色';
+        if (lab.l > 55) return '淺灰色';
+        if (lab.l > 28) return '深灰色';
+        return '黑色';
+      }
+      const lightPrefix = lab.l > 75 ? '淺' : (lab.l < 38 ? '深' : '');
+      const h = lch.h;
+      if (h < 25 || h >= 335) return lab.l > 72 ? '粉紅色' : (lab.l < 38 ? '酒紅色' : '紅色');
+      if (h < 55) return lab.l < 48 ? '焦糖棕色' : '橘棕色';
+      if (h < 85) return lab.l > 78 ? '卡其米色' : (lab.l < 48 ? '卡其棕色' : '薑黃色');
+      if (h < 155) return lab.l < 42 ? '軍綠色' : (lab.l > 75 ? '薄荷綠' : '橄欖綠');
+      if (h < 210) return lab.l > 72 ? '天藍色' : '湖水藍';
+      if (h < 265) return lab.l < 35 ? '藏青色' : (lab.l > 72 ? '霧霾藍' : '藍色');
+      return `${lightPrefix}紫色`;
+    }
+
+    /** 根據已擁有的衣物種類，自動推算建議補購的單品類型並組成多組搜尋關鍵字 */
+    function buildDefaultSearchKeywords(swatch, ownedPairs = []) {
+      const shopColor = getShoppingColorTerm(swatch);
+      const ownedCats = new Set(ownedPairs.map(p => p.item?.category).filter(Boolean));
+      const seasonHint = state.prefs.season !== 'all' ? state.prefs.season + '季 ' : '';
+      const suggestions = [];
+
+      if (!ownedCats.has('上衣')) suggestions.push(`${shopColor} ${seasonHint}針織上衣`.trim(), `${shopColor} 寬鬆恤衫`);
+      if (!ownedCats.has('外套')) suggestions.push(`${shopColor} ${seasonHint}開衫外套`.trim());
+      if (!ownedCats.has('下身')) suggestions.push(`${shopColor} 直筒長褲`, `${shopColor} 半身裙`);
+      if (!ownedCats.has('配飾')) suggestions.push(`${shopColor} 皮革斜揹袋`, `${shopColor} 針織冷帽`);
+      if (!ownedCats.has('鞋履')) suggestions.push(`${shopColor} 帆布鞋`);
+
+      // 確保至少 4 組不重複關鍵字
+      const unique = Array.from(new Set(suggestions));
+      if (unique.length < 4) unique.push(`${shopColor} 百搭單品`, `${shopColor} 穿搭`);
+      return unique.slice(0, 5);
+    }
+
+    function openExternalShop(platform, keyword) {
+      const q = (keyword || '').trim();
+      if (!q) { showToast('請先輸入搜尋關鍵字'); return; }
+      const enc = encodeURIComponent(q);
+      const urls = {
+        uniqlo: `https://www.uniqlo.com.hk/zh_HK/search.html?description=${enc}`,
+        taobao: `https://s.taobao.com/search?q=${enc}`,
+        google: `https://www.google.com/search?tbm=shop&q=${enc}`
+      };
+      window.open(urls[platform] || urls.google, '_blank', 'noopener,noreferrer');
+    }
+
+    window.quickShopRadar = function(radarIdx, platform) {
+      const entry = window.__radarData?.[radarIdx];
+      if (!entry) return;
+      const keywords = buildDefaultSearchKeywords(entry.swatch, entry.unlocks[0]?.ownedPairs || []);
+      openExternalShop(platform, keywords[0]);
+    };
+
+    window.launchShopFromModal = function(platform) {
+      const kw = document.getElementById('sc-search-input')?.value?.trim();
+      openExternalShop(platform, kw);
+    };
+
+    function renderModalKeywordChips(keywords) {
+      const chipsEl = document.getElementById('sc-keyword-chips');
+      const inputEl = document.getElementById('sc-search-input');
+      if (!chipsEl || !inputEl) return;
+      if (keywords.length) inputEl.value = keywords[0];
+      chipsEl.innerHTML = keywords.map((kw, idx) => `
+        <button type="button" onclick="selectModalKeyword('${kw.replace(/'/g, "\'")}')" class="text-[11px] px-2.5 py-1 rounded-full border transition ${idx === 0 ? 'bg-ink text-white border-ink' : 'bg-washi text-ink border-warm-border hover:bg-warm-surface'}">
+          ${kw}
+        </button>`).join('');
+    }
+
+    window.selectModalKeyword = function(kw) {
+      document.getElementById('sc-search-input').value = kw;
+      document.querySelectorAll('#sc-keyword-chips button').forEach(b => {
+        const active = b.textContent.trim() === kw;
+        b.classList.toggle('bg-ink', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('border-ink', active);
+        b.classList.toggle('bg-washi', !active);
+        b.classList.toggle('text-ink', !active);
+      });
+    };
+
+    /** 從晨間配搭的缺件槽直接開啟導購色卡 */
+    window.openDirectShopCard = function(comboId, swatchId, anchorId) {
+      const combo = state.combinations.find(c => c.id === comboId);
+      const anchor = state.wardrobe.find(w => w.id === anchorId);
+      if (!combo) return;
+      const sw = combo.colors.find(c => c.swatch_id === swatchId) || combo.colors[0];
+      const fakeEntry = {
+        swatch: sw,
+        unlocks: [{
+          comboId: combo.id,
+          comboName: combo.name,
+          colorCount: combo.color_count,
+          ownedPairs: anchor ? [{ color: anchor.swatch, item: anchor }] : []
+        }]
+      };
+      populateShoppingCardModal(fakeEntry);
+    };
+
+    function populateShoppingCardModal(entry) {
+      state.activeShoppingCard = entry;
+      const sw = entry.swatch;
+      const primary = getSwatchPrimaryName(sw);
+      const sample = entry.unlocks[0];
+      const comboIds = entry.unlocks.slice(0, 4).map(u => `${u.comboId} ${u.comboName}`).join(' ／ ');
+      const ownedText = sample.ownedPairs.length
+        ? sample.ownedPairs.map(p => `【${getSwatchPrimaryName(p.color)}】${p.item.name}`).join(' 與 ')
+        : '現有單品';
+
+      document.getElementById('sc-hero').style.backgroundColor = sw.hex;
+      document.getElementById('sc-source-pill').textContent = `購物色卡 · ${sw.source_label || sw.source}`;
+      document.getElementById('sc-primary').textContent = primary;
+      document.getElementById('sc-en').textContent = sw.name_en;
+      document.getElementById('sc-hex').textContent = sw.hex;
+      document.getElementById('sc-cmyk').textContent = formatCmyk(sw.cmyk);
+      document.getElementById('sc-advice').textContent = `你已有 ${ownedText}，只需添購一件「${primary} ${sw.name_en !== primary ? sw.name_en : ''}」的配飾或單品，即可解鎖 ${comboIds}。`;
+
+      document.getElementById('sc-owned-preview').innerHTML = sample.ownedPairs.map(p => `
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-warm-border text-[11px]">
+          <span class="w-3 h-3 rounded-full border border-black/10" style="background:${p.color.hex}"></span>
+          <span>${p.item.name}</span>
+        </div>`).join('');
+
+      document.getElementById('sc-ai-reason').classList.add('hidden');
+      renderModalKeywordChips(buildDefaultSearchKeywords(sw, sample.ownedPairs));
+
+      document.getElementById('shopping-card-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    async function generateAiKeywordsForModal() {
+      const entry = state.activeShoppingCard;
+      if (!entry) return;
+      const apiKey = localStorage.getItem(STORAGE_KEYS.API_KEY);
+      if (!apiKey) {
+        showToast('請先於右上角「設定」填入 Gemini API Key，即可啟用 AI 精準關鍵字');
+        document.getElementById('settings-modal').classList.remove('hidden');
+        return;
+      }
+
+      const btn = document.getElementById('btn-sc-ai-keywords');
+      const orig = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-3 h-3 animate-spin"></i> 生成中...`;
+      lucide.createIcons();
+
+      const sw = entry.swatch;
+      const ownedDesc = (entry.unlocks[0]?.ownedPairs || []).map(p => `${p.item.name}（${p.item.category}、${p.item.material}、${p.item.seasons.join('/')}）`).join('、');
+      const prompt = `你是一位香港專業穿搭買手。用戶已擁有：${ownedDesc || '日常百搭基本款'}。
+現在想添購一件色碼為 ${sw.hex}（色名：${getSwatchPrimaryName(sw)} / ${sw.name_en}）的單品來配襯成套。
+請提供 4 組最適合在 UNIQLO HK 或淘寶搜尋的繁體中文商品關鍵字（要包含日常色詞＋具體款式材質，例如「霧霾藍 寬鬆針織開衫」、「焦糖棕 皮革斜揹袋」），並附一句 30 字以內的配搭理由。
+嚴格以純 JSON 回覆：
+{"keywords": ["關鍵字1", "關鍵字2", "關鍵字3", "關鍵字4"], "reason": "配搭理由"}`;
+
+      const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+      let parsed = null;
+      for (const model of models) {
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { responseMimeType: 'application/json', temperature: 0.4 }
+            })
+          });
+          if (!res.ok) continue;
+          const data = await res.json();
+          const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (txt) { parsed = JSON.parse(txt.replace(/```json|```/g, '').trim()); break; }
+        } catch (e) {}
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = orig;
+      lucide.createIcons();
+
+      if (parsed && Array.isArray(parsed.keywords) && parsed.keywords.length) {
+        renderModalKeywordChips(parsed.keywords);
+        if (parsed.reason) {
+          const rEl = document.getElementById('sc-ai-reason');
+          rEl.textContent = `AI 買手建議：${parsed.reason}`;
+          rEl.classList.remove('hidden');
+        }
+        showToast('已生成 AI 精準網購搜尋詞！');
+      } else {
+        showToast('AI 生成失敗，已保留預設搜尋詞');
+      }
+    }
+
+    // ---- 網購試襯雷達（Try-Before-Buy）核心邏輯 ----
+    const tryonCanvas = document.getElementById('tryon-canvas');
+    const tryonCtx = tryonCanvas ? tryonCanvas.getContext('2d', { willReadFrequently: true }) : null;
+
+    function loadTryonImageFile(file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 360;
+          let w = img.width, h = img.height;
+          if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
+          else if (h >= w && h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
+          tryonCanvas.width = w;
+          tryonCanvas.height = h;
+          tryonCtx.clearRect(0, 0, w, h);
+          tryonCtx.drawImage(img, 0, 0, w, h);
+
+          state.tryonImageBase64 = tryonCanvas.toDataURL('image/jpeg', 0.8);
+          document.getElementById('tryon-placeholder').classList.add('hidden');
+          document.getElementById('tryon-canvas-wrap').classList.remove('hidden');
+          document.getElementById('tryon-ai-verdict').classList.add('hidden');
+
+          // 提取中央主色
+          const imgData = tryonCtx.getImageData(0, 0, w, h).data;
+          const corners = [[2, 2], [w - 3, 2], [2, h - 3], [w - 3, h - 3]];
+          let bgR = 0, bgG = 0, bgB = 0;
+          for (const [cx, cy] of corners) {
+            const idx = (Math.max(0, cy) * w + Math.max(0, cx)) * 4;
+            bgR += imgData[idx]; bgG += imgData[idx + 1]; bgB += imgData[idx + 2];
+          }
+          bgR /= 4; bgG /= 4; bgB /= 4;
+          const buckets = new Map();
+          const step = Math.max(1, Math.floor((w * h) / 12000));
+          for (let y = Math.floor(h * 0.2); y < Math.floor(h * 0.8); y += step) {
+            for (let x = Math.floor(w * 0.2); x < Math.floor(w * 0.8); x += step) {
+              const idx = (y * w + x) * 4;
+              if (imgData[idx + 3] < 128) continue;
+              const r = imgData[idx], g = imgData[idx + 1], b = imgData[idx + 2];
+              if (Math.hypot(r - bgR, g - bgG, b - bgB) < 28) continue;
+              const key = `${r >> 4},${g >> 4},${b >> 4}`;
+              const prev = buckets.get(key) || { count: 0, r: 0, g: 0, b: 0 };
+              prev.count++; prev.r += r; prev.g += g; prev.b += b;
+              buckets.set(key, prev);
+            }
+          }
+          let rgb;
+          if (buckets.size === 0) {
+            const mid = (Math.floor(h / 2) * w + Math.floor(w / 2)) * 4;
+            rgb = { r: imgData[mid], g: imgData[mid + 1], b: imgData[mid + 2] };
+          } else {
+            let top = null;
+            for (const b of buckets.values()) if (!top || b.count > top.count) top = b;
+            rgb = { r: Math.round(top.r / top.count), g: Math.round(top.g / top.count), b: Math.round(top.b / top.count) };
+          }
+          updateTryonColorAndMatch(rgb);
+          showToast('已讀取商品截圖，自動配對衣櫃完成！');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateTryonColorAndMatch(rgb) {
+      state.tryonRgb = rgb;
+      const hex = rgbToHex(rgb.r, rgb.g, rgb.b);
+      const lab = rgbToLab(rgb.r, rgb.g, rgb.b);
+      const { swatch, distance } = findNearestSwatch(lab);
+      state.tryonMatchedSwatch = swatch;
+      state.tryonDeltaE = distance;
+
+      document.getElementById('tryon-extracted-swatch').style.backgroundColor = hex;
+      document.getElementById('tryon-extracted-hex').textContent = hex;
+      document.getElementById('tryon-color-picker').value = hex;
+      if (swatch) {
+        document.getElementById('tryon-matched-swatch').style.backgroundColor = swatch.hex;
+        document.getElementById('tryon-matched-name').textContent = getSwatchPrimaryName(swatch);
+        document.getElementById('tryon-matched-de').textContent = `ΔE ${distance.toFixed(1)}`;
+        const m = state.sourcesMap.get(swatch.source);
+        document.getElementById('tryon-matched-src').textContent = m ? m.shortLabel : shortenSourceLabel(swatch.source_label, swatch.source);
+      }
+      renderTryonResults();
+    }
+
+    function renderTryonResults() {
+      const items = getSeasonFilteredWardrobe();
+      const grid = document.getElementById('tryon-matches-grid');
+      const scoreNumEl = document.getElementById('tryon-score-num');
+      const scoreBadgeEl = document.getElementById('tryon-score-badge');
+      const statItemsEl = document.getElementById('tryon-stat-items');
+      const statCombosEl = document.getElementById('tryon-stat-combos');
+
+      if (!items.length) {
+        scoreNumEl.textContent = '--';
+        scoreBadgeEl.textContent = '衣櫃未有單品';
+        statItemsEl.textContent = '0';
+        statCombosEl.textContent = '0';
+        grid.innerHTML = `<div class="editorial-card rounded-xl p-8 text-center text-xs text-ink-muted">請先去「我的衣櫃」新增衣物或載入 8 件示範衣物，系統即可幫你模擬買前試襯。</div>`;
+        return;
+      }
+
+      const tryonLab = rgbToLab(state.tryonRgb.r, state.tryonRgb.g, state.tryonRgb.b);
+      const tryonHex = rgbToHex(state.tryonRgb.r, state.tryonRgb.g, state.tryonRgb.b);
+      const tryonCat = document.getElementById('tryon-category').value;
+      const tryonName = document.getElementById('tryon-name').value.trim() || `待購${tryonCat}`;
+      const tryonImg = state.tryonImageBase64 || generateGarmentSvgDataUrl(tryonCat, tryonHex);
+
+      // 掃描所有配色方案，找出包含待購單品色票 AND 同時能配對到用戶現有衣櫃單品的組合
+      const matchedSets = [];
+      const uniquePairedItemIds = new Set();
+
+      for (const combo of getActiveCombinations()) {
+        // 1. 檢查待購單品是否吻合 combo 其中一個色位
+        let tryonSlotIdx = -1;
+        let minTryonD = Infinity;
+        combo.colors.forEach((c, idx) => {
+          const d = deltaE(tryonLab, c.lab);
+          if (d < minTryonD) { minTryonD = d; tryonSlotIdx = idx; }
+        });
+        if (minTryonD >= 20) continue;
+
+        // 2. 檢查其餘色位能配對到幾件衣櫃實物（優先配不同種類，例如待購上衣配現有下身／外套）
+        const pairedWardrobe = [];
+        const usedIds = new Set();
+        combo.colors.forEach((c, idx) => {
+          if (idx === tryonSlotIdx) return;
+          let bestW = null;
+          let bestScore = Infinity;
+          for (const wItem of items) {
+            if (usedIds.has(wItem.id)) continue;
+            const d = deltaE(wItem.lab, c.lab);
+            if (d > 22) continue;
+            const sameCatPenalty = wItem.category === tryonCat ? 14 : 0;
+            if (d + sameCatPenalty < bestScore) { bestScore = d + sameCatPenalty; bestW = wItem; }
+          }
+          if (bestW) {
+            usedIds.add(bestW.id);
+            pairedWardrobe.push({ color: c, item: bestW });
+          }
+        });
+
+        if (pairedWardrobe.length > 0) {
+          const isComplete = (pairedWardrobe.length + 1) === combo.color_count;
+          pairedWardrobe.forEach(p => uniquePairedItemIds.add(p.item.id));
+          matchedSets.push({
+            combo,
+            tryonSlotIdx,
+            tryonDist: minTryonD,
+            pairedWardrobe,
+            isComplete,
+            coverage: (pairedWardrobe.length + 1) / combo.color_count
+          });
+        }
+      }
+
+      // 排序：完整成套優先 -> 配對單品數多優先 -> 色差細優先
+      matchedSets.sort((a, b) => (b.isComplete - a.isComplete) || (b.pairedWardrobe.length - a.pairedWardrobe.length) || (a.tryonDist - b.tryonDist));
+      state.tryonTopMatches = matchedSets.slice(0, 10);
+
+      // 計算「入手指數」（0–100）
+      const completeCount = matchedSets.filter(m => m.isComplete).length;
+      const rawScore = Math.min(99, Math.round(
+        Math.min(45, uniquePairedItemIds.size * 11) +
+        Math.min(35, completeCount * 7) +
+        Math.min(20, matchedSets.length * 1.5)
+      ));
+
+      scoreNumEl.textContent = matchedSets.length ? `${rawScore}分` : '25分';
+      statItemsEl.textContent = uniquePairedItemIds.size;
+      statCombosEl.textContent = matchedSets.length;
+
+      if (rawScore >= 80) {
+        scoreBadgeEl.textContent = '🔥 強烈推薦入手・極百搭';
+        scoreBadgeEl.className = 'text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-semibold';
+      } else if (rawScore >= 55) {
+        scoreBadgeEl.textContent = '✨ 值得考慮・多套可襯';
+        scoreBadgeEl.className = 'text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-semibold';
+      } else if (matchedSets.length > 0) {
+        scoreBadgeEl.textContent = '🎨 特色點綴款・可襯少數單品';
+        scoreBadgeEl.className = 'text-xs px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 font-semibold';
+      } else {
+        scoreBadgeEl.textContent = '⚠️ 與現有衣櫃較難配對';
+        scoreBadgeEl.className = 'text-xs px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-900 font-semibold';
+      }
+
+      if (!matchedSets.length) {
+        grid.innerHTML = `<div class="editorial-card rounded-xl p-8 text-center text-xs text-ink-muted">呢個顏色同你目前衣櫃入面嘅單品暫時未搵到高吻合度配色方案，建議試下「全部圖鑑來源」或考慮更百搭嘅色調。</div>`;
+        return;
+      }
+
+      grid.innerHTML = state.tryonTopMatches.map(m => {
+        const ratios = AREA_RATIOS[m.combo.color_count] || [50, 50];
+        return `
+          <div class="editorial-card rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-ink text-white">${m.combo.id}</span>
+                ${getSourceBadgeHTML(m.combo.source)}
+                <span class="font-serif font-bold text-xs text-ink truncate">${m.combo.name}</span>
+              </div>
+              <span class="shrink-0 text-[10px] px-2 py-0.5 rounded-full font-medium ${m.isComplete ? 'bg-emerald-100 text-emerald-900' : 'bg-warm-surface text-ink-muted'}">
+                ${m.isComplete ? '買咗即成套！' : `已吻合 ${m.pairedWardrobe.length + 1}/${m.combo.color_count} 色`}
+              </span>
+            </div>
+
+            <div class="h-7 rounded-md overflow-hidden flex border border-black/10">
+              ${m.combo.colors.map((c, i) => `<div style="width:${ratios[i]}%; background:${c.hex}" title="${getSwatchPrimaryName(c)}"></div>`).join('')}
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <!-- 待購網購單品 -->
+              <div class="rounded-lg border-2 border-accent-vermilion/60 bg-orange-50/40 p-2 flex items-center gap-2">
+                <img src="${tryonImg}" class="w-10 h-10 rounded object-cover border border-warm-border shrink-0" />
+                <div class="min-w-0">
+                  <span class="text-[9px] px-1 rounded bg-accent-vermilion text-white font-medium">待購網購</span>
+                  <div class="text-xs font-medium text-ink truncate mt-0.5">${tryonName}</div>
+                </div>
+              </div>
+              <!-- 衣櫃現有配搭單品 -->
+              ${m.pairedWardrobe.map(p => `
+                <div class="rounded-lg border border-warm-border bg-white p-2 flex items-center gap-2">
+                  <img src="${p.item.image}" class="w-10 h-10 rounded object-cover border border-warm-border shrink-0" />
+                  <div class="min-w-0">
+                    <span class="text-[9px] px-1 rounded bg-warm-surface text-ink-muted">${p.item.category}</span>
+                    <div class="text-xs font-medium text-ink truncate mt-0.5">${p.item.name}</div>
+                  </div>
+                </div>`).join('')}
+            </div>
+          </div>`;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    async function analyzeTryonWithGemini() {
+      if (!state.tryonImageBase64) {
+        showToast('請先貼上或選取商品截圖，再點擊 AI 試襯點評');
+        return;
+      }
+      const apiKey = localStorage.getItem(STORAGE_KEYS.API_KEY);
+      if (!apiKey) {
+        showToast('請先於設定面板填入 Gemini API Key');
+        document.getElementById('settings-modal').classList.remove('hidden');
+        return;
+      }
+
+      const btn = document.getElementById('btn-tryon-ai');
+      const orig = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i> 點評中...`;
+      lucide.createIcons();
+
+      const base64Data = state.tryonImageBase64.split(',')[1];
+      const matchedItemsText = Array.from(new Set(
+        state.tryonTopMatches.flatMap(m => m.pairedWardrobe.map(p => `${p.item.name}（${p.item.category}・${p.item.material}）`))
+      )).slice(0, 6).join('、');
+
+      const prompt = `你是一位幽默又專業的香港造型師。請分析圖中呢件用戶考慮喺淘寶／UNIQLO 入手嘅商品，並參考用戶衣櫃入面可以配搭嘅現有衣物（${matchedItemsText || '基本日常衣櫃'}），提供買前建議。
+嚴格以純 JSON 回覆：
+{
+  "name": "簡潔繁體中文商品名稱（如：淺藍色寬鬆牛仔恤衫）",
+  "category": "外套、上衣、下身、連身/套裝、鞋履、配飾 其中一項",
+  "dominant_hex": "#RRGGBB 衣物主色",
+  "verdict": "用自然港式繁體中文寫 50–80 字點評：分析版型材質同現有衣物襯唔襯、值唔值得買，以及實戰穿搭貼士。"
+}`;
+
+      const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+      let parsed = null;
+      for (const model of models) {
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: 'image/jpeg', data: base64Data } }] }],
+              generationConfig: { responseMimeType: 'application/json', temperature: 0.3 }
+            })
+          });
+          if (!res.ok) continue;
+          const data = await res.json();
+          const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (txt) { parsed = JSON.parse(txt.replace(/```json|```/g, '').trim()); break; }
+        } catch (e) {}
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = orig;
+      lucide.createIcons();
+
+      if (!parsed) {
+        showToast('AI 點評失敗，請檢查 API Key 或網路');
+        return;
+      }
+      if (parsed.name) document.getElementById('tryon-name').value = parsed.name;
+      if (parsed.category) document.getElementById('tryon-category').value = normalizeAiCategory(parsed.category);
+      if (parsed.dominant_hex && /^#[0-9A-Fa-f]{6}$/.test(parsed.dominant_hex)) {
+        updateTryonColorAndMatch(hexToRgb(parsed.dominant_hex));
+      } else {
+        renderTryonResults();
+      }
+      if (parsed.verdict) {
+        document.getElementById('tryon-ai-verdict-text').textContent = parsed.verdict;
+        document.getElementById('tryon-ai-verdict').classList.remove('hidden');
+      }
+      showToast('AI 買前試襯點評完成！');
     }
 
     // =========================================================================
@@ -2181,6 +2863,7 @@
       });
 
       if (tabName === 'quickpick') renderQuickPick();
+      if (tabName === 'tryon') updateTryonColorAndMatch(state.tryonRgb);
       if (tabName === 'radar') renderRadar();
       if (tabName === 'dictionary') renderDictionary();
       lucide.createIcons();
@@ -2189,6 +2872,7 @@
     function renderAllViews() {
       renderWardrobe();
       if (state.activeTab === 'quickpick') renderQuickPick();
+      if (state.activeTab === 'tryon') updateTryonColorAndMatch(state.tryonRgb);
       if (state.activeTab === 'radar') renderRadar();
       if (state.activeTab === 'dictionary') renderDictionary();
     }
@@ -2400,6 +3084,92 @@
         if (!state.activeShoppingCard) return;
         navigator.clipboard?.writeText(state.activeShoppingCard.swatch.hex);
         showToast(`已複製色碼 ${state.activeShoppingCard.swatch.hex}`);
+      });
+      document.getElementById('btn-sc-ai-keywords').addEventListener('click', generateAiKeywordsForModal);
+
+      // ---- 網購試襯雷達事件綁定 ----
+      const tryonFileInput = document.getElementById('tryon-file-input');
+      const tryonDropzone = document.getElementById('tryon-dropzone');
+
+      document.getElementById('btn-tryon-pick').addEventListener('click', () => tryonFileInput.click());
+      tryonFileInput.addEventListener('change', (e) => loadTryonImageFile(e.target.files[0]));
+
+      document.getElementById('btn-tryon-paste').addEventListener('click', async () => {
+        try {
+          const clipItems = await navigator.clipboard.read();
+          for (const item of clipItems) {
+            const imgType = item.types.find(t => t.startsWith('image/'));
+            if (imgType) {
+              const blob = await item.getType(imgType);
+              loadTryonImageFile(blob);
+              return;
+            }
+          }
+          showToast('剪貼簿內未偵測到圖片，請先截圖或複製圖片再試');
+        } catch (err) {
+          showToast('請直接按 Ctrl+V / Cmd+V 貼上圖片，或點擊「選取商品截圖」');
+        }
+      });
+
+      // 全域 Ctrl+V 貼上支援（於網購試襯分頁自動生效）
+      window.addEventListener('paste', (e) => {
+        if (state.activeTab !== 'tryon') return;
+        const items = e.clipboardData?.items;
+        if (!items) return;
+        for (const item of items) {
+          if (item.type.startsWith('image/')) {
+            const file = item.getAsFile();
+            if (file) { loadTryonImageFile(file); e.preventDefault(); return; }
+          }
+        }
+      });
+
+      tryonDropzone.addEventListener('dragover', (e) => { e.preventDefault(); tryonDropzone.classList.add('border-ink'); });
+      tryonDropzone.addEventListener('dragleave', () => tryonDropzone.classList.remove('border-ink'));
+      tryonDropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        tryonDropzone.classList.remove('border-ink');
+        loadTryonImageFile(e.dataTransfer.files[0]);
+      });
+
+      document.getElementById('btn-tryon-clear').addEventListener('click', () => {
+        state.tryonImageBase64 = null;
+        tryonFileInput.value = '';
+        document.getElementById('tryon-canvas-wrap').classList.add('hidden');
+        document.getElementById('tryon-placeholder').classList.remove('hidden');
+        document.getElementById('tryon-ai-verdict').classList.add('hidden');
+      });
+
+      tryonCanvas.addEventListener('click', (e) => {
+        const rect = tryonCanvas.getBoundingClientRect();
+        const x = Math.min(tryonCanvas.width - 1, Math.max(0, Math.floor(((e.clientX - rect.left) / rect.width) * tryonCanvas.width)));
+        const y = Math.min(tryonCanvas.height - 1, Math.max(0, Math.floor(((e.clientY - rect.top) / rect.height) * tryonCanvas.height)));
+        const px = tryonCtx.getImageData(x, y, 1, 1).data;
+        updateTryonColorAndMatch({ r: px[0], g: px[1], b: px[2] });
+        showToast(`已微調取色 ${rgbToHex(px[0], px[1], px[2])}`);
+      });
+
+      document.getElementById('tryon-color-picker').addEventListener('input', (e) => updateTryonColorAndMatch(hexToRgb(e.target.value)));
+      document.getElementById('tryon-category').addEventListener('change', renderTryonResults);
+      document.getElementById('tryon-name').addEventListener('input', renderTryonResults);
+      document.getElementById('btn-tryon-ai').addEventListener('click', analyzeTryonWithGemini);
+
+      document.getElementById('btn-tryon-save').addEventListener('click', () => {
+        const cat = document.getElementById('tryon-category').value;
+        const hex = rgbToHex(state.tryonRgb.r, state.tryonRgb.g, state.tryonRgb.b);
+        const lab = rgbToLab(state.tryonRgb.r, state.tryonRgb.g, state.tryonRgb.b);
+        const sw = state.tryonMatchedSwatch || findNearestSwatch(lab).swatch;
+        const name = document.getElementById('tryon-name').value.trim() || `${getSwatchPrimaryName(sw)}${cat}`;
+        state.wardrobe.unshift({
+          id: 'item_' + Date.now(),
+          name, category: cat, material: '棉', seasons: ['春', '秋'],
+          image: state.tryonImageBase64 || generateGarmentSvgDataUrl(cat, hex),
+          rgb: { ...state.tryonRgb }, hex, lab, swatch: sw,
+          deltaE: Number(state.tryonDeltaE.toFixed(1))
+        });
+        saveWardrobe();
+        renderAllViews();
+        showToast(`已將「${name}」正式存入我的衣櫃！`);
       });
     }
 

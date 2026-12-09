@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>配色衣櫃 | 東方色彩圖鑑智能衣櫃（和田三造 × 國之色）</title>
+  <title>配色衣櫃 | 東方色彩圖鑑智能衣櫃</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,13 +47,11 @@
     .editorial-card:hover {
       box-shadow: 0 6px 20px rgba(30, 30, 30, 0.06);
     }
-    /* 自訂捲軸 */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #FAF8F5; }
     ::-webkit-scrollbar-thumb { background: #D6D0C4; border-radius: 3px; }
     ::-webkit-scrollbar-thumb:hover { background: #B8B0A0; }
 
-    /* 吸管放大鏡色環 */
     #eyedropper-loupe {
       pointer-events: none;
       position: absolute;
@@ -78,11 +76,19 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes aiFlash {
+      0% { box-shadow: 0 0 0 3px rgba(13, 43, 82, 0.35); border-color: #0D2B52; }
+      100% { box-shadow: 0 0 0 0 rgba(13, 43, 82, 0); }
+    }
+    .ai-updated {
+      animation: aiFlash 1.4s ease-out;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col pb-20 md:pb-0">
 
-  <!-- 頂部導航與全域個人色彩／季節控制列 -->
+  <!-- 頂部導航與全域控制列 -->
   <header class="sticky top-0 z-30 bg-washi/95 backdrop-blur-md border-b border-warm-border">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <!-- 品牌標題 -->
@@ -92,11 +98,11 @@
         </div>
         <div>
           <h1 class="font-serif font-bold text-lg leading-tight tracking-wide text-ink">
-            配色衣櫃 <span class="text-xs font-sans font-normal text-ink-muted ml-1 hidden sm:inline">和田三造 × 國之色</span>
+            配色衣櫃 <span class="text-xs font-sans font-normal text-ink-muted ml-1 hidden sm:inline">多來源色彩圖鑑智能衣櫃</span>
           </h1>
           <p id="dataset-status" class="text-[11px] text-ink-muted flex items-center gap-1.5">
             <span class="inline-block w-2 h-2 rounded-full bg-amber-500"></span>
-            正在載入東方配色資料庫...
+            正在載入配色資料庫...
           </p>
         </div>
       </div>
@@ -117,20 +123,17 @@
         </button>
       </nav>
 
-      <!-- 全域個人色彩與設定 -->
+      <!-- 全域來源、個人色彩與設定 -->
       <div class="flex items-center gap-2">
-        <!-- 圖鑑來源篩選 -->
+        <!-- 動態圖鑑來源篩選 -->
         <div class="flex items-center bg-white border border-warm-border rounded-lg px-2 py-1 text-xs" title="切換配色圖鑑來源">
-          <select id="global-source" class="bg-transparent font-medium text-ink focus:outline-none cursor-pointer">
-            <option value="all">全部圖鑑</option>
-            <option value="wada">和田三造 (348)</option>
-            <option value="guozhise">國之色 (中國色)</option>
+          <select id="global-source" class="bg-transparent font-medium text-ink focus:outline-none cursor-pointer max-w-[130px] sm:max-w-[180px]">
+            <option value="all">全部圖鑑來源</option>
           </select>
         </div>
 
         <!-- 個人膚色基調 -->
         <div class="flex items-center bg-white border border-warm-border rounded-lg px-2 py-1 text-xs" title="個人色彩基調：影響上衣／外套與下身的色票分配權重">
-          <span class="text-ink-muted mr-1.5 hidden lg:inline">膚色</span>
           <select id="global-undertone" class="bg-transparent font-medium text-ink focus:outline-none cursor-pointer">
             <option value="all">膚色：不限</option>
             <option value="warm">暖調 Warm</option>
@@ -150,7 +153,7 @@
         </div>
 
         <!-- 設定與備份按鈕 -->
-        <button id="btn-open-settings" class="p-2 rounded-lg bg-white border border-warm-border hover:bg-warm-surface transition text-ink" title="API 設定與資料管理">
+        <button id="btn-open-settings" class="p-2 rounded-lg bg-white border border-warm-border hover:bg-warm-surface transition text-ink" title="API 設定與資料庫管理">
           <i data-lucide="settings" class="w-4 h-4"></i>
         </button>
       </div>
@@ -161,11 +164,11 @@
       <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-amber-900">
         <div class="flex items-center gap-2">
           <i data-lucide="alert-circle" class="w-4 h-4 text-amber-600 shrink-0"></i>
-          <span>偵測到本地直接開啟（CORS 限制），目前已載入精選預覽色票。請手動匯入 <code class="font-mono bg-amber-100 px-1 rounded">color_combinations_unified.json</code> 以解鎖完整 545 組「和田三造 × 國之色」配色（將自動快取至本機）。</span>
+          <span>偵測到本地直接開啟（CORS 限制），目前已載入精選預覽色票。請手動匯入 <code class="font-mono bg-amber-100 px-1 rounded">color_combinations_unified-v2.json</code> 以解鎖完整資料庫（將自動快取至本機）。</span>
         </div>
         <label class="cursor-pointer inline-flex items-center gap-1.5 bg-amber-700 hover:bg-amber-800 text-white px-3 py-1.5 rounded-md font-medium transition shrink-0">
           <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-          匯入 color_combinations_unified.json
+          匯入配色資料庫 JSON
           <input type="file" id="banner-json-input" accept=".json" class="hidden" />
         </label>
       </div>
@@ -179,27 +182,40 @@
     <section id="tab-wardrobe" class="tab-panel space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-        <!-- 左欄：新增衣物與雙軌取色工作台 -->
+        <!-- 左欄：新增衣物、拍照／上傳與 AI 辨識工作台 -->
         <div class="lg:col-span-5 editorial-card rounded-xl p-5 space-y-4">
-          <div class="flex items-center justify-between border-b border-warm-border pb-3">
+          <div class="flex items-center justify-between gap-2 border-b border-warm-border pb-3">
             <div>
               <h2 class="font-serif font-bold text-base">新增衣櫃單品</h2>
-              <p class="text-xs text-ink-muted">支援離線 Canvas 吸管取色或 Gemini Vision AI 辨識</p>
+              <p class="text-xs text-ink-muted">支援即時拍照、吸管取色與 AI 全屬性辨識</p>
             </div>
-            <button id="btn-ai-analyze" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg bg-accent-indigo hover:bg-slate-800 text-white text-xs font-medium transition shadow-sm">
+            <button type="button" id="btn-ai-analyze" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-accent-indigo hover:bg-slate-800 text-white text-xs font-medium transition shadow-sm shrink-0" title="使用 Gemini Vision 自動識別衣物名稱、種類、肌理、適用季節與主色">
               <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
               AI 自動辨識
             </button>
           </div>
 
-          <!-- 上傳與畫布預覽區 -->
-          <div id="upload-dropzone" class="relative rounded-lg border-2 border-dashed border-warm-border bg-washi hover:border-ink/40 transition overflow-hidden min-h-[220px] flex flex-col items-center justify-center cursor-pointer">
-            <div id="upload-placeholder" class="text-center p-6 space-y-2">
-              <div class="w-12 h-12 rounded-full bg-white border border-warm-border mx-auto flex items-center justify-center text-ink-muted">
+          <!-- 上傳與拍照預覽區 -->
+          <div id="upload-dropzone" class="relative rounded-lg border-2 border-dashed border-warm-border bg-washi hover:border-ink/40 transition overflow-hidden min-h-[230px] flex flex-col items-center justify-center">
+            <div id="upload-placeholder" class="text-center p-5 space-y-3 w-full">
+              <div class="w-12 h-12 rounded-full bg-white border border-warm-border mx-auto flex items-center justify-center text-ink-muted shadow-xs">
                 <i data-lucide="camera" class="w-5 h-5"></i>
               </div>
-              <p class="text-sm font-medium text-ink">拖放衣物照片至此，或點擊拍照／上傳</p>
-              <p class="text-xs text-ink-muted">系統將自動排除背景提取主色，並支援點擊衣物微調吸管取色</p>
+              <div class="space-y-1">
+                <p class="text-sm font-medium text-ink">拍攝或上傳衣物照片</p>
+                <p class="text-xs text-ink-muted">支援拖放圖片，系統會自動去背取色，亦可使用 AI 辨識名稱、種類、肌理與季節</p>
+              </div>
+              <!-- 明確的拍照與上傳雙按鈕 -->
+              <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                <button type="button" id="btn-open-camera" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-ink hover:bg-neutral-800 text-white text-xs font-medium transition shadow-xs">
+                  <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                  開啟相機拍照
+                </button>
+                <button type="button" id="btn-pick-file" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-warm-border hover:bg-warm-surface text-ink text-xs font-medium transition">
+                  <i data-lucide="image" class="w-3.5 h-3.5"></i>
+                  從相簿／檔案選擇
+                </button>
+              </div>
             </div>
 
             <div id="canvas-container" class="hidden relative w-full flex flex-col items-center justify-center bg-warm-surface/50 p-2">
@@ -207,24 +223,40 @@
                 <canvas id="garment-canvas" class="max-h-[260px] max-w-full rounded cursor-crosshair block shadow-sm"></canvas>
                 <div id="eyedropper-loupe"></div>
               </div>
-              <div class="mt-2 flex items-center justify-between w-full px-1 text-[11px] text-ink-muted">
-                <span class="flex items-center gap-1"><i data-lucide="pipette" class="w-3 h-3"></i> 點擊圖片任意位置可微調取色</span>
-                <button type="button" id="btn-clear-image" class="text-red-700 hover:underline">更換圖片</button>
+              <div class="mt-2 flex flex-wrap items-center justify-between gap-2 w-full px-1 text-[11px] text-ink-muted">
+                <span class="flex items-center gap-1"><i data-lucide="pipette" class="w-3 h-3"></i> 點擊圖片微調取色</span>
+                <div class="flex items-center gap-3">
+                  <button type="button" id="btn-retake-camera" class="text-accent-indigo hover:underline flex items-center gap-0.5"><i data-lucide="camera" class="w-3 h-3"></i>重新拍照</button>
+                  <button type="button" id="btn-clear-image" class="text-red-700 hover:underline">更換圖片</button>
+                </div>
               </div>
             </div>
+
+            <!-- 隱藏的檔案與手機原生相機輸入框 -->
             <input type="file" id="garment-file-input" accept="image/*" class="hidden" />
+            <input type="file" id="garment-camera-input" accept="image/*" capture="environment" class="hidden" />
           </div>
 
-          <!-- 提取色彩與和田標準色票匹配結果 -->
+          <!-- AI 辨識摘要橫幅（辨識成功後顯示） -->
+          <div id="ai-result-banner" class="hidden rounded-lg bg-indigo-50/80 border border-indigo-200 px-3.5 py-2.5 text-xs text-slate-800 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-accent-indigo flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                AI 已自動填入全屬性（名稱・種類・肌理・季節・主色）
+              </span>
+              <button type="button" id="btn-dismiss-ai-banner" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+            </div>
+            <p id="ai-result-summary" class="text-[11px] text-slate-600 leading-relaxed"></p>
+          </div>
+
+          <!-- 提取色彩與多來源標準色票匹配結果 -->
           <div class="bg-washi rounded-lg border border-warm-border p-3.5 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-medium text-ink-muted">提取主色與最接近之和田色票</span>
-              <div class="flex items-center gap-2">
-                <label class="text-[11px] text-ink-muted cursor-pointer flex items-center gap-1">
-                  手動選色
-                  <input type="color" id="manual-color-picker" value="#0D2B52" class="w-5 h-5 rounded cursor-pointer border-0 bg-transparent" />
-                </label>
-              </div>
+              <span class="text-xs font-medium text-ink-muted">提取主色與最接近之標準色票</span>
+              <label class="text-[11px] text-ink-muted cursor-pointer flex items-center gap-1">
+                手動選色
+                <input type="color" id="manual-color-picker" value="#0D2B52" class="w-5 h-5 rounded cursor-pointer border-0 bg-transparent" />
+              </label>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
@@ -238,16 +270,19 @@
                 </div>
               </div>
 
-              <!-- 匹配和田色票 -->
+              <!-- 匹配標準色票（顯示其來源圖鑑） -->
               <div class="bg-white rounded-md border border-warm-border p-2.5 flex items-center gap-2.5">
                 <div id="matched-swatch" class="w-10 h-10 rounded border border-black/10 shrink-0" style="background-color:#0D2B52"></div>
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center justify-between gap-1">
-                    <span id="matched-jp" class="font-serif font-bold text-xs truncate">深縹</span>
+                    <span id="matched-primary" class="font-serif font-bold text-xs truncate">深縹</span>
                     <span id="matched-de" class="text-[10px] px-1.5 py-0.5 rounded bg-warm-surface font-mono text-ink-muted shrink-0">ΔE 0.0</span>
                   </div>
                   <div id="matched-en" class="text-[11px] text-ink truncate">Dark Tyrian Blue</div>
-                  <div id="matched-cmyk" class="font-mono text-[10px] text-ink-muted truncate">C90 M66 Y36 K50</div>
+                  <div class="flex items-center justify-between gap-1 mt-0.5">
+                    <span id="matched-cmyk" class="font-mono text-[9px] text-ink-muted truncate">C90 M66 Y36 K50</span>
+                    <span id="matched-source-tag" class="text-[9px] px-1 py-0.2 rounded bg-slate-100 text-slate-600 shrink-0 truncate max-w-[70px]">和田三造</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -257,13 +292,13 @@
           <form id="garment-form" class="space-y-3">
             <div>
               <label class="block text-xs font-medium text-ink-muted mb-1">衣物名稱</label>
-              <input type="text" id="garment-name" required placeholder="例如：深藍羊毛大衣、米白針織冷衫" class="w-full px-3 py-2 text-sm bg-white border border-warm-border rounded-lg focus:outline-none focus:border-ink" />
+              <input type="text" id="garment-name" required placeholder="例如：深藍羊毛大衣、米白針織冷衫" class="w-full px-3 py-2 text-sm bg-white border border-warm-border rounded-lg focus:outline-none focus:border-ink transition" />
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-medium text-ink-muted mb-1">衣物種類</label>
-                <select id="garment-category" class="w-full px-3 py-2 text-sm bg-white border border-warm-border rounded-lg focus:outline-none focus:border-ink">
+                <select id="garment-category" class="w-full px-3 py-2 text-sm bg-white border border-warm-border rounded-lg focus:outline-none focus:border-ink transition">
                   <option value="外套">外套 (Outerwear)</option>
                   <option value="上衣" selected>上衣 (Top)</option>
                   <option value="下身">下身 (Bottom)</option>
@@ -274,7 +309,7 @@
               </div>
               <div>
                 <label class="block text-xs font-medium text-ink-muted mb-1">材質肌理</label>
-                <select id="garment-material" class="w-full px-3 py-2 text-sm bg-white border border-warm-border rounded-lg focus:outline-none focus:border-ink">
+                <select id="garment-material" class="w-full px-3 py-2 text-sm bg-white border border-warm-border rounded-lg focus:outline-none focus:border-ink transition">
                   <option value="棉">棉 (Cotton)</option>
                   <option value="麻">麻 (Linen)</option>
                   <option value="針織">針織 (Knit)</option>
@@ -289,7 +324,7 @@
 
             <div>
               <label class="block text-xs font-medium text-ink-muted mb-1.5">適用季節（可多選）</label>
-              <div class="flex gap-2" id="season-checkboxes">
+              <div class="flex gap-2 rounded-lg transition" id="season-checkboxes">
                 <label class="flex-1 text-center cursor-pointer">
                   <input type="checkbox" value="春" checked class="peer hidden" />
                   <span class="block py-1.5 text-xs rounded-md border border-warm-border bg-white peer-checked:bg-ink peer-checked:text-white peer-checked:border-ink transition">春</span>
@@ -318,7 +353,6 @@
 
         <!-- 右欄：衣櫃總覽、色系統計與單品網格 -->
         <div class="lg:col-span-7 space-y-4">
-          <!-- 色系分佈統計條 -->
           <div class="editorial-card rounded-xl p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
@@ -333,13 +367,11 @@
               </div>
             </div>
 
-            <!-- 色系比例長條 -->
             <div class="space-y-1.5">
               <div id="color-dist-bar" class="h-3 w-full rounded-full overflow-hidden flex bg-warm-surface border border-warm-border/60"></div>
               <div id="color-dist-legend" class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-ink-muted"></div>
             </div>
 
-            <!-- 篩選列 -->
             <div class="flex flex-wrap gap-2 pt-1 border-t border-warm-border/70">
               <select id="filter-wardrobe-cat" class="text-xs bg-washi border border-warm-border rounded-md px-2.5 py-1.5 focus:outline-none">
                 <option value="all">所有種類</option>
@@ -362,7 +394,6 @@
             </div>
           </div>
 
-          <!-- 衣物網格 -->
           <div id="wardrobe-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-4"></div>
         </div>
       </div>
@@ -374,16 +405,14 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="font-serif font-bold text-lg">晨間 10 秒快速配搭</h2>
-            <p class="text-xs text-ink-muted mt-0.5">點選今日想穿的核心單品（Anchor Item），系統將依據和田三造配色比例理論自動拼貼穿搭</p>
+            <p class="text-xs text-ink-muted mt-0.5">點選今日想穿的核心單品（Anchor Item），系統將依據經典色彩比例理論自動拼貼多來源穿搭方案</p>
           </div>
           <div id="undertone-hint" class="text-xs px-3 py-1.5 rounded-lg bg-washi border border-warm-border text-ink-muted"></div>
         </div>
 
-        <!-- 水平捲動的核心單品選擇器 -->
         <div id="anchor-selector" class="flex gap-3 overflow-x-auto pb-2 no-scrollbar"></div>
       </div>
 
-      <!-- 三種美學風格分頁 -->
       <div id="quickpick-results-wrapper" class="hidden space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="inline-flex bg-white p-1 rounded-xl border border-warm-border shadow-sm text-xs sm:text-sm">
@@ -409,7 +438,7 @@
       <div id="quickpick-empty" class="editorial-card rounded-xl p-10 text-center space-y-3">
         <i data-lucide="sparkles" class="w-8 h-8 mx-auto text-ink-muted"></i>
         <p class="font-serif font-bold text-base">請先選擇一件衣櫃單品</p>
-        <p class="text-xs text-ink-muted">若衣櫃尚未建立，可前往「我的衣櫃」上傳衣物或載入 8 件示範衣物。</p>
+        <p class="text-xs text-ink-muted">若衣櫃尚未建立，可前往「我的衣櫃」拍照上傳衣物或載入 8 件示範衣物。</p>
       </div>
     </section>
 
@@ -429,18 +458,16 @@
       <div id="radar-list" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
     </section>
 
-    <!-- ==================== 模組 5：348 配色圖鑑 ==================== -->
+    <!-- ==================== 模組 5：多來源配色圖鑑 ==================== -->
     <section id="tab-dictionary" class="tab-panel hidden space-y-5">
       <div class="editorial-card rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2">
           <div class="relative">
             <i data-lucide="search" class="w-4 h-4 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input type="text" id="dict-search" placeholder="搜尋編號、中／日／英文色名或故事..." class="pl-9 pr-3 py-1.5 text-xs bg-washi border border-warm-border rounded-lg focus:outline-none focus:border-ink w-56" />
+            <input type="text" id="dict-search" placeholder="搜尋名稱、簡介、色名或編號..." class="pl-9 pr-3 py-1.5 text-xs bg-washi border border-warm-border rounded-lg focus:outline-none focus:border-ink w-56" />
           </div>
           <select id="dict-filter-source" class="text-xs bg-washi border border-warm-border rounded-lg px-2.5 py-1.5 focus:outline-none">
             <option value="all">全部圖鑑來源</option>
-            <option value="wada">和田三造《配色事典》</option>
-            <option value="guozhise">紅糖美學《國之色》</option>
           </select>
           <select id="dict-filter-type" class="text-xs bg-washi border border-warm-border rounded-lg px-2.5 py-1.5 focus:outline-none">
             <option value="all">全部配色數</option>
@@ -487,11 +514,46 @@
     </button>
   </nav>
 
-  <!-- ==================== 彈窗：設定、Gemini API Key 與備份管理 ==================== -->
+  <!-- ==================== 彈窗：即時鏡頭拍照（WebRTC + 原生相機後備） ==================== -->
+  <div id="camera-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-warm-border max-w-md w-full overflow-hidden shadow-2xl">
+      <div class="px-4 py-3 border-b border-warm-border flex items-center justify-between">
+        <h3 class="font-serif font-bold text-sm flex items-center gap-2">
+          <i data-lucide="camera" class="w-4 h-4"></i>
+          即時拍攝衣物照片
+        </h3>
+        <button id="btn-close-camera" class="p-1 rounded hover:bg-warm-surface text-ink-muted">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="relative bg-black aspect-[4/3] flex items-center justify-center overflow-hidden">
+        <video id="camera-video" autoplay playsinline muted class="w-full h-full object-cover"></video>
+        <div id="camera-error-msg" class="hidden text-center text-white/90 text-xs px-6 space-y-2">
+          <p>無法直接啟用瀏覽器鏡頭（可能為權限未開啟或非 HTTPS 環境）。</p>
+          <p class="text-white/70">請點擊下方「改用裝置原生相機」按鈕進行拍攝。</p>
+        </div>
+      </div>
+      <div class="p-4 flex flex-wrap items-center justify-between gap-2 bg-washi">
+        <button type="button" id="btn-switch-facing" class="px-3 py-2 rounded-lg bg-white border border-warm-border hover:bg-warm-surface text-xs font-medium transition inline-flex items-center gap-1.5">
+          <i data-lucide="switch-camera" class="w-3.5 h-3.5"></i>
+          切換鏡頭
+        </button>
+        <button type="button" id="btn-capture-photo" class="flex-1 py-2.5 px-4 rounded-lg bg-ink hover:bg-neutral-800 text-white text-xs font-medium transition inline-flex items-center justify-center gap-1.5 shadow-sm">
+          <i data-lucide="aperture" class="w-4 h-4"></i>
+          拍攝照片
+        </button>
+        <button type="button" id="btn-native-camera" class="w-full py-1.5 text-[11px] text-ink-muted hover:text-ink underline">
+          或改用手機／裝置原生相機拍攝
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗：設定、Gemini API Key 與多來源資料庫管理 ==================== -->
   <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl border border-warm-border max-w-lg w-full p-6 space-y-5 shadow-xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-warm-border pb-3">
-        <h3 class="font-serif font-bold text-base">系統設定與資料管理</h3>
+        <h3 class="font-serif font-bold text-base">系統設定與多來源資料庫管理</h3>
         <button id="btn-close-settings" class="p-1 rounded hover:bg-warm-surface text-ink-muted">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
@@ -499,25 +561,31 @@
 
       <!-- Gemini API Key -->
       <div class="space-y-2">
-        <label class="block text-xs font-bold text-ink">Gemini Vision API Key（選填・軌道 B 增強模式）</label>
-        <p class="text-[11px] text-ink-muted">設定後上傳衣物可一鍵使用 <code class="font-mono">gemini-2.5-flash</code>（內建自動降級容錯）識別衣物種類、材質、季節與去背主色。金鑰僅儲存於您的瀏覽器 <code class="font-mono">localStorage</code>。</p>
+        <label class="block text-xs font-bold text-ink">Gemini Vision API Key（AI 全屬性辨識）</label>
+        <p class="text-[11px] text-ink-muted">設定後上傳或拍攝衣物可一鍵使用 <code class="font-mono">gemini-2.5-flash</code>（內建自動降級容錯）同時識別：<strong>衣物名稱、種類、材質肌理、適用季節與主色</strong>。金鑰僅儲存於您的瀏覽器 <code class="font-mono">localStorage</code>。</p>
         <div class="flex gap-2">
           <input type="password" id="gemini-api-key" placeholder="貼上 AIzaSy... 金鑰" class="flex-1 px-3 py-2 text-xs font-mono bg-washi border border-warm-border rounded-lg focus:outline-none focus:border-ink" />
           <button id="btn-save-apikey" class="px-4 py-2 rounded-lg bg-ink text-white text-xs font-medium hover:bg-neutral-800 transition">儲存</button>
         </div>
       </div>
 
-      <!-- 348 配色資料庫管理 -->
-      <div class="space-y-2 pt-3 border-t border-warm-border">
-        <div class="text-xs font-bold text-ink">東方配色統一資料庫（color_combinations_unified.json）</div>
+      <!-- 多來源配色資料庫管理 -->
+      <div class="space-y-2.5 pt-3 border-t border-warm-border">
+        <div class="text-xs font-bold text-ink">多來源配色資料庫（支援日後擴充新圖鑑 JSON）</div>
+        <div id="settings-sources-summary" class="text-[11px] text-ink-muted bg-washi rounded-lg p-2.5 border border-warm-border space-y-1"></div>
         <div class="flex flex-wrap gap-2">
+          <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-ink hover:bg-neutral-800 text-white text-xs font-medium transition">
+            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+            附加匯入新配色來源（合併）
+            <input type="file" id="modal-json-append-input" accept=".json" class="hidden" />
+          </label>
           <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-washi border border-warm-border hover:bg-warm-surface text-xs font-medium transition">
             <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-            手動匯入 JSON 資料庫
+            替換整個 JSON 資料庫
             <input type="file" id="modal-json-input" accept=".json" class="hidden" />
           </label>
           <button id="btn-clear-json-cache" class="px-3 py-2 rounded-lg border border-warm-border text-xs text-ink-muted hover:text-red-700 hover:border-red-200 transition">
-            清除資料庫快取
+            清除快取並重載
           </button>
         </div>
       </div>
@@ -546,17 +614,16 @@
   <!-- ==================== 彈窗：逛街購物色卡（Shopping Swatch Card） ==================== -->
   <div id="shopping-card-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-washi rounded-2xl border border-warm-border max-w-md w-full overflow-hidden shadow-2xl">
-      <!-- 色塊主視覺 -->
       <div id="sc-hero" class="h-56 w-full relative flex flex-col justify-between p-5">
         <div class="flex justify-between items-start">
-          <span class="px-2.5 py-1 rounded-full bg-white/85 backdrop-blur text-[11px] font-mono font-semibold text-ink shadow-xs">SHOPPING SWATCH CARD</span>
+          <span id="sc-source-pill" class="px-2.5 py-1 rounded-full bg-white/85 backdrop-blur text-[11px] font-medium text-ink shadow-xs">SHOPPING SWATCH CARD</span>
           <button id="btn-close-sc" class="p-1.5 rounded-full bg-white/85 hover:bg-white text-ink shadow-xs">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
         <div class="bg-white/90 backdrop-blur rounded-xl p-3.5 shadow-sm border border-black/5">
           <div class="flex items-baseline justify-between gap-2">
-            <h3 id="sc-jp" class="font-serif font-bold text-xl text-ink"></h3>
+            <h3 id="sc-primary" class="font-serif font-bold text-xl text-ink"></h3>
             <span id="sc-hex" class="font-mono text-xs font-semibold text-ink"></span>
           </div>
           <div class="flex items-center justify-between text-xs text-ink-muted mt-0.5">
@@ -566,7 +633,6 @@
         </div>
       </div>
 
-      <!-- 採購建議與已擁有搭配 -->
       <div class="p-5 space-y-4">
         <p id="sc-advice" class="text-sm leading-relaxed text-ink"></p>
         <div id="sc-owned-preview" class="flex flex-wrap gap-2"></div>
@@ -588,80 +654,39 @@
 
   <script>
     // =========================================================================
-    // 1. 內建精選預覽資料（僅於尚未載入完整 color_combinations_348.json 時啟用）
+    // 1. 內建精選預覽資料（多來源標準 Schema：每組必備 name、description、source）
     // =========================================================================
     const FALLBACK_COMBOS = [
-      { id:"001", type:"2-color", color_count:2, colors:[
-        { swatch_id:"066", name_en:"English Red", name_jp:"蒲色", category:"Yellow", hex:"#DE4500", rgb:{r:222,g:69,b:0}, cmyk:{c:13,m:73,y:100,k:0}, lab:{l:51.6,a:57.38,b:62.73} },
-        { swatch_id:"118", name_en:"Cerulian Blue", name_jp:"花浅葱", category:"Blue", hex:"#29BDAD", rgb:{r:41,g:189,b:173}, cmyk:{c:84,m:26,y:32,k:0}, lab:{l:69.38,a:-40.77,b:-2.66} }
+      { id:"001", source:"wada", source_label:"和田三造《配色事典》", name:"蒲色 × 花浅葱", description:"收錄自和田三造《配色總鑑》之雙色經典方案，以暖橙紅配襯青藍色，展現大正・昭和復古對比美學。", type:"2-color", color_count:2, colors:[
+        { swatch_id:"066", source:"wada", source_label:"和田三造《配色事典》", name_en:"English Red", name_jp:"蒲色", name_zh:null, category:"Yellow", hex:"#DE4500", rgb:{r:222,g:69,b:0}, cmyk:{c:13,m:73,y:100,k:0}, lab:{l:51.6,a:57.38,b:62.73} },
+        { swatch_id:"118", source:"wada", source_label:"和田三造《配色事典》", name_en:"Cerulian Blue", name_jp:"花浅葱", name_zh:null, category:"Blue", hex:"#29BDAD", rgb:{r:41,g:189,b:173}, cmyk:{c:84,m:26,y:32,k:0}, lab:{l:69.38,a:-40.77,b:-2.66} }
       ]},
-      { id:"002", type:"2-color", color_count:2, colors:[
-        { swatch_id:"130", name_en:"Dark Tyrian Blue", name_jp:"深縹", category:"Blue", hex:"#0D2B52", rgb:{r:13,g:43,b:82}, cmyk:{c:90,m:66,y:36,k:50}, lab:{l:17.56,a:5.06,b:-26.98} },
-        { swatch_id:"062", name_en:"Yellow Orange", name_jp:"柑子色", category:"Yellow", hex:"#FF8C00", rgb:{r:255,g:140,b:0}, cmyk:{c:0,m:45,y:100,k:0}, lab:{l:69.49,a:36.83,b:75.49} }
+      { id:"002", source:"wada", source_label:"和田三造《配色事典》", name:"深縹 × 柑子色", description:"沉穩深藍配襯明快柑子橙，適合以 75/25 面積比例演繹秋冬大衣與點綴配飾。", type:"2-color", color_count:2, colors:[
+        { swatch_id:"130", source:"wada", source_label:"和田三造《配色事典》", name_en:"Dark Tyrian Blue", name_jp:"深縹", name_zh:null, category:"Blue", hex:"#0D2B52", rgb:{r:13,g:43,b:82}, cmyk:{c:90,m:66,y:36,k:50}, lab:{l:17.56,a:5.06,b:-26.98} },
+        { swatch_id:"062", source:"wada", source_label:"和田三造《配色事典》", name_en:"Yellow Orange", name_jp:"柑子色", name_zh:null, category:"Yellow", hex:"#FF8C00", rgb:{r:255,g:140,b:0}, cmyk:{c:0,m:45,y:100,k:0}, lab:{l:69.49,a:36.83,b:75.49} }
       ]},
-      { id:"003", type:"2-color", color_count:2, colors:[
-        { swatch_id:"040", name_en:"Pale Lemon Yellow", name_jp:"淡卵色", category:"Yellow", hex:"#FFF59E", rgb:{r:255,g:245,b:158}, cmyk:{c:0,m:4,y:38,k:0}, lab:{l:95.6,a:-8.8,b:43.09} },
-        { swatch_id:"014", name_en:"Raw Sienna", name_jp:"檜皮色", category:"Red", hex:"#B85E00", rgb:{r:184,g:94,b:0}, cmyk:{c:18,m:58,y:100,k:12}, lab:{l:49.74,a:31.68,b:58.37} }
+      { id:"139", source:"wada", source_label:"和田三造《配色事典》", name:"銀鼠・紺色 × 空色", description:"清爽藍灰漸層同色調組合，日常安全百搭，營造知性俐落的都市風格。", type:"3-color", color_count:3, colors:[
+        { swatch_id:"155", source:"wada", source_label:"和田三造《配色事典》", name_en:"Neutral Gray", name_jp:"銀鼠", name_zh:null, category:"Achromatic", hex:"#B5D1CC", rgb:{r:181,g:209,b:204}, cmyk:{c:29,m:18,y:20,k:0}, lab:{l:81.72,a:-10.3,b:-0.67} },
+        { swatch_id:"132", source:"wada", source_label:"和田三造《配色事典》", name_en:"Deep Indigo", name_jp:"紺色", name_zh:null, category:"Blue", hex:"#000831", rgb:{r:0,g:8,b:49}, cmyk:{c:100,m:92,y:52,k:60}, lab:{l:3.57,a:10.87,b:-26.31} },
+        { swatch_id:"114", source:"wada", source_label:"和田三造《配色事典》", name_en:"Salvia Blue", name_jp:"空色", name_zh:null, category:"Blue", hex:"#96BFE6", rgb:{r:150,g:191,b:230}, cmyk:{c:41,m:25,y:10,k:0}, lab:{l:75.73,a:-4.31,b:-23.8} }
       ]},
-      { id:"011", type:"2-color", color_count:2, colors:[
-        { swatch_id:"156", name_en:"Mineral Gray", name_jp:"鼠色", category:"Achromatic", hex:"#9FC2B2", rgb:{r:159,g:194,b:178}, cmyk:{c:33,m:18,y:25,k:7}, lab:{l:75.56,a:-14.94,b:4.17} },
-        { swatch_id:"042", name_en:"Ivory Buff", name_jp:"白茶", category:"Yellow", hex:"#EBD999", rgb:{r:235,g:217,b:153}, cmyk:{c:8,m:15,y:40,k:0}, lab:{l:86.8,a:-2.96,b:33.82} }
+      { id:"CN-001", source:"guozhise", source_label:"紅糖美學《國之色》", name:"茜色（2色配搭）", description:"茜草根莖含紅色素，以明礬作媒可染出深紅色，東漢時期已流行，常用於佛門「赤袈裟」。", theme_zh:"茜色", type:"2-color", color_count:2, colors:[
+        { swatch_id:"CN-001", source:"guozhise", source_label:"紅糖美學《國之色》", name_en:"Madder Red", name_jp:null, name_zh:"茜色", category:"Red", hex:"#BF3B53", rgb:{r:191,g:59,b:83}, cmyk:{c:26,m:89,y:56,k:0}, lab:{l:43.4,a:54.52,b:14.74} },
+        { swatch_id:"CN-003", source:"guozhise", source_label:"紅糖美學《國之色》", name_en:"Madder Red Accent 3", name_jp:null, name_zh:"茜色・配3", category:"Achromatic", hex:"#FEF9ED", rgb:{r:254,g:249,b:237}, cmyk:{c:1,m:3,y:9,k:0}, lab:{l:98.09,a:-0.49,b:6.17} }
       ]},
-      { id:"050", type:"2-color", color_count:2, colors:[
-        { swatch_id:"153", name_en:"Dusky Madder Violet", name_jp:"黒紫", category:"Violet", hex:"#2D0060", rgb:{r:45,g:0,b:96}, cmyk:{c:75,m:100,y:46,k:30}, lab:{l:11.97,a:40.76,b:-45.39} },
-        { swatch_id:"042", name_en:"Ivory Buff", name_jp:"白茶", category:"Yellow", hex:"#EBD999", rgb:{r:235,g:217,b:153}, cmyk:{c:8,m:15,y:40,k:0}, lab:{l:86.8,a:-2.96,b:33.82} }
-      ]},
-      { id:"070", type:"2-color", color_count:2, colors:[
-        { swatch_id:"108", name_en:"Lincoln Green", name_jp:"海松色", category:"Green", hex:"#405416", rgb:{r:64,g:84,b:22}, cmyk:{c:60,m:48,y:86,k:37}, lab:{l:32.89,a:-18.19,b:32.26} },
-        { swatch_id:"014", name_en:"Raw Sienna", name_jp:"檜皮色", category:"Red", hex:"#B85E00", rgb:{r:184,g:94,b:0}, cmyk:{c:18,m:58,y:100,k:12}, lab:{l:49.74,a:31.68,b:58.37} }
-      ]},
-      { id:"092", type:"2-color", color_count:2, colors:[
-        { swatch_id:"006", name_en:"Coral Red", name_jp:"珊瑚珠色", category:"Red", hex:"#FF7399", rgb:{r:255,g:115,b:153}, cmyk:{c:0,m:55,y:40,k:0}, lab:{l:66.39,a:56.74,b:6.03} },
-        { swatch_id:"101", name_en:"Benzol Green", name_jp:"青竹色", category:"Green", hex:"#00D973", rgb:{r:0,g:217,b:115}, cmyk:{c:100,m:15,y:55,k:0}, lab:{l:76.59,a:-66.8,b:37.9} }
-      ]},
-      { id:"126", type:"3-color", color_count:3, colors:[
-        { swatch_id:"060", name_en:"Yellow Ocher", name_jp:"山吹茶", category:"Yellow", hex:"#E0B81F", rgb:{r:224,g:184,b:31}, cmyk:{c:12,m:28,y:88,k:0}, lab:{l:76.21,a:1.08,b:73.65} },
-        { swatch_id:"127", name_en:"Deep Lyons Blue", name_jp:"群青色", category:"Blue", hex:"#0024CC", rgb:{r:0,g:36,b:204}, cmyk:{c:100,m:85,y:15,k:6}, lab:{l:28.43,a:55.97,b:-85.14} },
-        { swatch_id:"042", name_en:"Ivory Buff", name_jp:"白茶", category:"Yellow", hex:"#EBD999", rgb:{r:235,g:217,b:153}, cmyk:{c:8,m:15,y:40,k:0}, lab:{l:86.8,a:-2.96,b:33.82} }
-      ]},
-      { id:"139", type:"3-color", color_count:3, colors:[
-        { swatch_id:"155", name_en:"Neutral Gray", name_jp:"銀鼠", category:"Achromatic", hex:"#B5D1CC", rgb:{r:181,g:209,b:204}, cmyk:{c:29,m:18,y:20,k:0}, lab:{l:81.72,a:-10.3,b:-0.67} },
-        { swatch_id:"132", name_en:"Deep Indigo", name_jp:"紺色", category:"Blue", hex:"#000831", rgb:{r:0,g:8,b:49}, cmyk:{c:100,m:92,y:52,k:60}, lab:{l:3.57,a:10.87,b:-26.31} },
-        { swatch_id:"114", name_en:"Salvia Blue", name_jp:"空色", category:"Blue", hex:"#96BFE6", rgb:{r:150,g:191,b:230}, cmyk:{c:41,m:25,y:10,k:0}, lab:{l:75.73,a:-4.31,b:-23.8} }
-      ]},
-      { id:"182", type:"3-color", color_count:3, colors:[
-        { swatch_id:"087", name_en:"Vandyke Brown", name_jp:"焦茶色", category:"Yellow", hex:"#362304", rgb:{r:54,g:35,b:4}, cmyk:{c:56,m:71,y:97,k:52}, lab:{l:15.46,a:5.67,b:21.12} },
-        { swatch_id:"014", name_en:"Raw Sienna", name_jp:"檜皮色", category:"Red", hex:"#B85E00", rgb:{r:184,g:94,b:0}, cmyk:{c:18,m:58,y:100,k:12}, lab:{l:49.74,a:31.68,b:58.37} },
-        { swatch_id:"132", name_en:"Deep Indigo", name_jp:"紺色", category:"Blue", hex:"#000831", rgb:{r:0,g:8,b:49}, cmyk:{c:100,m:92,y:52,k:60}, lab:{l:3.57,a:10.87,b:-26.31} }
-      ]},
-      { id:"209", type:"3-color", color_count:3, colors:[
-        { swatch_id:"062", name_en:"Yellow Orange", name_jp:"柑子色", category:"Yellow", hex:"#FF8C00", rgb:{r:255,g:140,b:0}, cmyk:{c:0,m:45,y:100,k:0}, lab:{l:69.49,a:36.83,b:75.49} },
-        { swatch_id:"114", name_en:"Salvia Blue", name_jp:"空色", category:"Blue", hex:"#96BFE6", rgb:{r:150,g:191,b:230}, cmyk:{c:41,m:25,y:10,k:0}, lab:{l:75.73,a:-4.31,b:-23.8} },
-        { swatch_id:"042", name_en:"Ivory Buff", name_jp:"白茶", category:"Yellow", hex:"#EBD999", rgb:{r:235,g:217,b:153}, cmyk:{c:8,m:15,y:40,k:0}, lab:{l:86.8,a:-2.96,b:33.82} }
-      ]},
-      { id:"243", type:"4-color", color_count:4, colors:[
-        { swatch_id:"014", name_en:"Raw Sienna", name_jp:"檜皮色", category:"Red", hex:"#B85E00", rgb:{r:184,g:94,b:0}, cmyk:{c:18,m:58,y:100,k:12}, lab:{l:49.74,a:31.68,b:58.37} },
-        { swatch_id:"042", name_en:"Ivory Buff", name_jp:"白茶", category:"Yellow", hex:"#EBD999", rgb:{r:235,g:217,b:153}, cmyk:{c:8,m:15,y:40,k:0}, lab:{l:86.8,a:-2.96,b:33.82} },
-        { swatch_id:"080", name_en:"Olive Green", name_jp:"海松茶", category:"Yellow", hex:"#58771E", rgb:{r:88,g:119,b:30}, cmyk:{c:56,m:40,y:85,k:22}, lab:{l:46.13,a:-25.19,b:42.8} },
-        { swatch_id:"158", name_en:"Slate Color", name_jp:"石板色", category:"Achromatic", hex:"#1B3644", rgb:{r:27,g:54,b:68}, cmyk:{c:85,m:70,y:62,k:30}, lab:{l:21.16,a:-5.51,b:-11.84} }
-      ]},
-      { id:"CN-001", source:"guozhise", source_label:"紅糖美學《國之色》", theme_zh:"茜色", story_zh:"茜草根莖含紅色素，以明礬作媒可染出深紅色，東漢時期已流行，常用於佛門「赤袈裟」。", type:"2-color", color_count:2, colors:[
-        { swatch_id:"CN-001", name_en:"Madder Red", name_jp:null, name_zh:"茜色", category:"Red", hex:"#BF3B53", rgb:{r:191,g:59,b:83}, cmyk:{c:26,m:89,y:56,k:0}, lab:{l:43.4,a:54.52,b:14.74} },
-        { swatch_id:"CN-003", name_en:"Madder Red Accent 3", name_jp:null, name_zh:"茜色・配3", category:"Achromatic", hex:"#FEF9ED", rgb:{r:254,g:249,b:237}, cmyk:{c:1,m:3,y:9,k:0}, lab:{l:98.09,a:-0.49,b:6.17} }
-      ]},
-      { id:"CN-190", source:"guozhise", source_label:"紅糖美學《國之色》", theme_zh:"天青", story_zh:"雨後天晴之自然天色，後周世宗柴榮諭旨「雨過天青雲破處，這般顏色作將來」之官窯名釉。", type:"3-color", color_count:3, colors:[
-        { swatch_id:"CN-232", name_en:"Sky-After-Rain Blue", name_jp:null, name_zh:"天青", category:"Blue", hex:"#C3E0E7", rgb:{r:195,g:224,b:231}, cmyk:{c:27,m:4,y:9,k:0}, lab:{l:87.17,a:-7.72,b:-6.22} },
-        { swatch_id:"CN-233", name_en:"Sky-After-Rain Blue Accent 2", name_jp:null, name_zh:"天青・配2", category:"Blue", hex:"#44818B", rgb:{r:68,g:129,b:139}, cmyk:{c:75,m:40,y:42,k:1}, lab:{l:50.85,a:-17.99,b:-11.61} },
-        { swatch_id:"CN-236", name_en:"Sky-After-Rain Blue Accent 5", name_jp:null, name_zh:"天青・配5", category:"Achromatic", hex:"#FCFDFE", rgb:{r:252,g:253,b:254}, cmyk:{c:2,m:0,y:1,k:0}, lab:{l:99.21,a:-0.18,b:-0.6} }
+      { id:"CN-190", source:"guozhise", source_label:"紅糖美學《國之色》", name:"天青（3色配搭）", description:"雨後天晴之自然天色，後周世宗柴榮諭旨「雨過天青雲破處，這般顏色作將來」之官窯名釉。", theme_zh:"天青", type:"3-color", color_count:3, colors:[
+        { swatch_id:"CN-232", source:"guozhise", source_label:"紅糖美學《國之色》", name_en:"Sky-After-Rain Blue", name_jp:null, name_zh:"天青", category:"Blue", hex:"#C3E0E7", rgb:{r:195,g:224,b:231}, cmyk:{c:27,m:4,y:9,k:0}, lab:{l:87.17,a:-7.72,b:-6.22} },
+        { swatch_id:"CN-233", source:"guozhise", source_label:"紅糖美學《國之色》", name_en:"Sky-After-Rain Blue Accent 2", name_jp:null, name_zh:"天青・配2", category:"Blue", hex:"#44818B", rgb:{r:68,g:129,b:139}, cmyk:{c:75,m:40,y:42,k:1}, lab:{l:50.85,a:-17.99,b:-11.61} },
+        { swatch_id:"CN-236", source:"guozhise", source_label:"紅糖美學《國之色》", name_en:"Sky-After-Rain Blue Accent 5", name_jp:null, name_zh:"天青・配5", category:"Achromatic", hex:"#FCFDFE", rgb:{r:252,g:253,b:254}, cmyk:{c:2,m:0,y:1,k:0}, lab:{l:99.21,a:-0.18,b:-0.6} }
       ]}
     ];
 
     // =========================================================================
-    // 2. 全域狀態管理
+    // 2. 全域狀態與動態來源樣式管理
     // =========================================================================
     const STORAGE_KEYS = {
       WARDROBE: 'wada_wardrobe_items_v1',
-      COMBOS_CACHE: 'wada_combos_unified_cache_v2',
+      COMBOS_CACHE: 'wada_combos_unified_cache_v3',
       API_KEY: 'wada_gemini_api_key_v1',
       PREFS: 'wada_user_prefs_v1'
     };
@@ -675,12 +700,16 @@
       Achromatic: { label: '無彩色', color: '#7A7872' }
     };
 
-    const AREA_RATIOS = {
-      2: [75, 25],
-      3: [70, 20, 10],
-      4: [60, 20, 12, 8]
-    };
+    const SOURCE_BADGE_PALETTES = [
+      'bg-slate-100 border-slate-200 text-slate-700',
+      'bg-red-50 border-red-200 text-red-900',
+      'bg-emerald-50 border-emerald-200 text-emerald-900',
+      'bg-amber-50 border-amber-200 text-amber-900',
+      'bg-violet-50 border-violet-200 text-violet-900',
+      'bg-sky-50 border-sky-200 text-sky-900'
+    ];
 
+    const AREA_RATIOS = { 2: [75, 25], 3: [70, 20, 10], 4: [60, 20, 12, 8] };
     const ROLE_LABELS = {
       2: ['主色（大面積）', '輔色'],
       3: ['主色（外套/長褲）', '輔色（上衣）', '點綴色（配飾/鞋襪）'],
@@ -689,28 +718,30 @@
 
     const state = {
       combinations: [],
-      swatches: [], // 去重後的標準色票表（最多 159 色）
+      swatches: [],
+      sourcesMap: new Map(), // sourceKey -> { key, label, shortLabel, count, badgeClass }
       isFullDataset: false,
       wardrobe: [],
       activeTab: 'wardrobe',
       prefs: { undertone: 'all', season: 'all', source: 'all' },
-      // 新增衣物暫存狀態
+      // 新增衣物暫存
       draftImageBase64: null,
       draftRgb: { r: 13, g: 43, b: 82 },
       draftMatchedSwatch: null,
       draftDeltaE: 0,
+      // 鏡頭串流控制
+      cameraStream: null,
+      cameraFacing: 'environment',
       // 晨間配搭狀態
       selectedAnchorId: null,
       activeStyleTab: 'harmonious',
-      rotationOffsets: {}, // comboId -> shift integer
-      // 圖鑑分頁
+      rotationOffsets: {},
       dictLimit: 36,
-      // 購物色卡暫存
       activeShoppingCard: null
     };
 
     // =========================================================================
-    // 3. 色彩科學演算法（RGB <-> CIELAB D65、Delta E 76、色相與冷暖度判斷）
+    // 3. 色彩科學演算法（RGB <-> CIELAB D65、Delta E 76、風格分類）
     // =========================================================================
     function rgbToHex(r, g, b) {
       return '#' + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('').toUpperCase();
@@ -722,7 +753,6 @@
       return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
     }
 
-    /** 標準 sRGB 轉換至 CIELAB (D65 標準光源) */
     function rgbToLab(r, g, b) {
       const lin = (v) => {
         v /= 255;
@@ -741,12 +771,10 @@
       };
     }
 
-    /** CIELAB 歐氏色差 ΔE76 */
     function deltaE(lab1, lab2) {
       return Math.hypot(lab1.l - lab2.l, lab1.a - lab2.a, lab1.b - lab2.b);
     }
 
-    /** 計算 CIELAB 色相角 (0-360) 與彩度 Chroma */
     function labToLch(lab) {
       const c = Math.hypot(lab.a, lab.b);
       let h = Math.atan2(lab.b, lab.a) * (180 / Math.PI);
@@ -754,13 +782,10 @@
       return { l: lab.l, c, h };
     }
 
-    /** 判斷色票暖冷傾向分數（正值偏暖、負值偏冷） */
     function getWarmthScore(lab) {
-      // 在 CIELAB 空間中，+b (偏黃) 與 +a (偏紅) 屬暖調，-b (偏藍) 與 -a (偏青綠) 屬冷調
       return lab.b * 0.75 + lab.a * 0.45;
     }
 
-    /** 根據色彩對比度將配色方案歸類為：harmonious / soft / bold */
     function classifyComboStyle(colors) {
       let maxHueDiff = 0;
       let maxDeltaE = 0;
@@ -782,43 +807,78 @@
       return 'soft';
     }
 
-    /** 尋找最接近的和田標準色票 */
     function findNearestSwatch(lab) {
-      if (!state.swatches.length) return { swatch: null, distance: 999 };
-      let best = state.swatches[0];
+      const pool = state.prefs.source === 'all'
+        ? state.swatches
+        : state.swatches.filter(sw => sw.source === state.prefs.source);
+      const searchPool = pool.length ? pool : state.swatches;
+      if (!searchPool.length) return { swatch: null, distance: 999 };
+      let best = searchPool[0];
       let minDist = Infinity;
-      for (const sw of state.swatches) {
+      for (const sw of searchPool) {
         const d = deltaE(lab, sw.lab);
-        if (d < minDist) {
-          minDist = d;
-          best = sw;
-        }
+        if (d < minDist) { minDist = d; best = sw; }
       }
       return { swatch: best, distance: minDist };
     }
 
     function formatCmyk(cmyk) {
+      if (!cmyk) return 'C0 M0 Y0 K0';
       return `C${cmyk.c} M${cmyk.m} Y${cmyk.y} K${cmyk.k}`;
     }
 
     function getContrastTextColor(hex) {
       const { r, g, b } = hexToRgb(hex);
-      const yiq = (r * 299 + g * 587 + b * 114) / 1000;
-      return yiq >= 145 ? '#1E1E1E' : '#FFFFFF';
+      return ((r * 299 + g * 587 + b * 114) / 1000) >= 145 ? '#1E1E1E' : '#FFFFFF';
     }
 
     function getSwatchPrimaryName(sw) {
-      return sw?.name_zh || sw?.name_jp || sw?.name_en || '';
+      return sw?.name_zh || sw?.name_jp || sw?.name_en || '未命名色';
     }
 
-    function normalizeCombo(c) {
-      const src = c.source || (String(c.id).startsWith('CN-') ? 'guozhise' : 'wada');
+    function shortenSourceLabel(label, fallbackKey) {
+      if (!label) return fallbackKey || '自訂圖鑑';
+      const bookMatch = label.match(/《([^》]+)》/);
+      if (bookMatch) return bookMatch[1];
+      return label.length > 10 ? label.slice(0, 10) + '…' : label;
+    }
+
+    /** 標準化任何來源的配色方案，確保每一組必有名稱 (name) 與簡介 (description)，且每顆色票保留來源資訊 */
+    function normalizeCombo(c, idx = 0) {
+      const src = c.source || (String(c.id || '').startsWith('CN-') ? 'guozhise' : 'wada');
+      const srcLabel = c.source_label || (src === 'guozhise' ? '紅糖美學《國之色》' : src === 'wada' ? '和田三造《配色事典》' : src);
+      const colors = (c.colors || []).map((col, ci) => {
+        const rgb = col.rgb || (col.hex ? hexToRgb(col.hex) : { r: 128, g: 128, b: 128 });
+        const hex = col.hex || rgbToHex(rgb.r, rgb.g, rgb.b);
+        const lab = col.lab || rgbToLab(rgb.r, rgb.g, rgb.b);
+        return {
+          ...col,
+          swatch_id: col.swatch_id || `${src}-${c.id || idx}-${ci}`,
+          source: col.source || src,
+          source_label: col.source_label || srcLabel,
+          hex,
+          rgb,
+          lab
+        };
+      });
+
+      const primaryNames = colors.map(getSwatchPrimaryName);
+      const autoName = c.name || (c.theme_zh ? `${c.theme_zh}（${colors.length}色配搭）` : primaryNames.slice(0, 3).join(' × '));
+      const autoDesc = c.description || c.story_zh || `源自「${srcLabel}」的 ${colors.length} 色經典配搭方案，由「${primaryNames.join('、')}」組成。`;
+
       return {
         ...c,
+        id: String(c.id || `${src}-${idx + 1}`),
         source: src,
-        source_label: c.source_label || (src === 'guozhise' ? '紅糖美學《國之色》' : '和田三造《配色事典》'),
+        source_label: srcLabel,
+        name: autoName,
+        description: autoDesc,
         theme_zh: c.theme_zh || null,
-        story_zh: c.story_zh || null
+        story_zh: c.story_zh || null,
+        season_zh: c.season_zh || null,
+        type: c.type || `${colors.length}-color`,
+        color_count: c.color_count || colors.length,
+        colors
       };
     }
 
@@ -827,102 +887,164 @@
       return state.combinations.filter(c => c.source === state.prefs.source);
     }
 
-    function getSourceBadgeHTML(combo) {
-      if (combo.source === 'guozhise') {
-        return `<span class="text-[10px] px-1.5 py-0.5 rounded bg-red-50 border border-red-200 text-red-900 font-serif font-medium">國之色${combo.theme_zh ? ' · ' + combo.theme_zh : ''}</span>`;
-      }
-      return `<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-700 font-medium">和田三造</span>`;
+    function getSourceBadgeHTML(sourceKey, customLabel) {
+      const meta = state.sourcesMap.get(sourceKey);
+      const cls = meta ? meta.badgeClass : SOURCE_BADGE_PALETTES[0];
+      const text = customLabel || (meta ? meta.shortLabel : sourceKey);
+      return `<span class="text-[10px] px-1.5 py-0.5 rounded border font-medium ${cls}">${text}</span>`;
     }
 
     // =========================================================================
-    // 4. 資料庫初始化與快取管理
+    // 4. 多來源資料庫初始化、動態選單建構與合併匯入
     // =========================================================================
+    function rebuildSourcesMetadata() {
+      const map = new Map();
+      let colorIdx = 0;
+      for (const combo of state.combinations) {
+        if (!map.has(combo.source)) {
+          const badgeClass = combo.source === 'wada'
+            ? SOURCE_BADGE_PALETTES[0]
+            : combo.source === 'guozhise'
+              ? SOURCE_BADGE_PALETTES[1]
+              : SOURCE_BADGE_PALETTES[(colorIdx + 2) % SOURCE_BADGE_PALETTES.length];
+          map.set(combo.source, {
+            key: combo.source,
+            label: combo.source_label,
+            shortLabel: shortenSourceLabel(combo.source_label, combo.source),
+            count: 0,
+            badgeClass
+          });
+          colorIdx++;
+        }
+        map.get(combo.source).count++;
+      }
+      state.sourcesMap = map;
+
+      // 動態更新頂部與圖鑑兩個來源下拉選單
+      const optionsHTML = `<option value="all">全部圖鑑來源 (${state.combinations.length})</option>` +
+        Array.from(map.values()).map(m => `<option value="${m.key}">${m.shortLabel} (${m.count})</option>`).join('');
+
+      const globalSel = document.getElementById('global-source');
+      const dictSel = document.getElementById('dict-filter-source');
+      globalSel.innerHTML = optionsHTML;
+      dictSel.innerHTML = optionsHTML;
+
+      if (state.prefs.source !== 'all' && !map.has(state.prefs.source)) {
+        state.prefs.source = 'all';
+      }
+      globalSel.value = state.prefs.source;
+      dictSel.value = state.prefs.source;
+
+      // 更新設定彈窗中的來源清單
+      const summaryEl = document.getElementById('settings-sources-summary');
+      if (summaryEl) {
+        summaryEl.innerHTML = `<div class="font-medium text-ink mb-1">目前已載入 ${map.size} 個配色來源（共 ${state.combinations.length} 組・${state.swatches.length} 獨立色票）：</div>` +
+          Array.from(map.values()).map(m => `<div class="flex justify-between"><span>• ${m.label} (<code class="font-mono">${m.key}</code>)</span><span class="font-mono">${m.count} 組</span></div>`).join('');
+      }
+    }
+
     function extractUniqueSwatches(combos) {
       const map = new Map();
       for (const combo of combos) {
         for (const c of combo.colors) {
-          if (!map.has(c.swatch_id)) {
-            map.set(c.swatch_id, c);
+          const uniqKey = `${c.source}::${c.swatch_id}`;
+          if (!map.has(uniqKey)) {
+            map.set(uniqKey, c);
           }
         }
       }
-      return Array.from(map.values()).sort((a, b) => a.swatch_id.localeCompare(b.swatch_id));
+      return Array.from(map.values());
     }
 
-    function setCombinationsData(combos, isFull, sourceLabel) {
-      state.combinations = combos.map(normalizeCombo);
+    function setCombinationsData(rawCombos, isFull, loadNote) {
+      state.combinations = rawCombos.map((c, i) => normalizeCombo(c, i));
       state.swatches = extractUniqueSwatches(state.combinations);
       state.isFullDataset = isFull;
-
-      const wadaCount = state.combinations.filter(c => c.source === 'wada').length;
-      const cnCount = state.combinations.filter(c => c.source === 'guozhise').length;
+      rebuildSourcesMetadata();
 
       const statusEl = document.getElementById('dataset-status');
       const bannerEl = document.getElementById('json-import-banner');
+      const sourceBreakdown = Array.from(state.sourcesMap.values()).map(m => `${m.shortLabel} ${m.count}`).join(' + ');
+
       if (isFull) {
-        statusEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-emerald-600"></span>已載入 ${state.combinations.length} 組配色（和田 ${wadaCount} + 國之色 ${cnCount}）・${state.swatches.length} 色票 (${sourceLabel})`;
+        statusEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-emerald-600"></span>已載入 ${state.combinations.length} 組（${sourceBreakdown}）・${state.swatches.length} 色票 (${loadNote})`;
         bannerEl.classList.add('hidden');
       } else {
-        statusEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-amber-500"></span>預覽模式（${state.combinations.length} 組）— 請匯入 color_combinations_unified.json`;
+        statusEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-amber-500"></span>預覽模式（${state.combinations.length} 組）— 請匯入完整 JSON 資料庫`;
         bannerEl.classList.remove('hidden');
       }
 
-      // 更新當前草稿色票匹配
       updateDraftColorUI(state.draftRgb);
       renderAllViews();
     }
 
     async function loadDataset() {
-      // 1. 優先嘗試自動 fetch 同目錄的 color_combinations_unified.json，若無則嘗試舊版 color_combinations_348.json
-      for (const filename of ['./color_combinations_unified.json', './color_combinations_348.json']) {
+      const candidates = [
+        './color_combinations_unified-v2.json',
+        './color_combinations_unified_complete.json',
+        './color_combinations_unified.json',
+        './color_combinations_348.json'
+      ];
+      for (const filename of candidates) {
         try {
           const res = await fetch(filename);
           if (res.ok) {
             const data = await res.json();
-            if (Array.isArray(data) && data.length >= 100) {
+            if (Array.isArray(data) && data.length >= 20) {
               try { localStorage.setItem(STORAGE_KEYS.COMBOS_CACHE, JSON.stringify(data)); } catch (e) {}
-              setCombinationsData(data, true, filename.includes('unified') ? '統一資料庫' : '和田348版');
+              setCombinationsData(data, true, '自動載入');
               return;
             }
           }
-        } catch (err) {
-          // file:// 協定下 fetch 會被 CORS 阻擋，改查 localStorage
-        }
+        } catch (err) {}
       }
 
-      // 2. 嘗試從 localStorage 讀取先前匯入的完整資料
       try {
         const cached = localStorage.getItem(STORAGE_KEYS.COMBOS_CACHE);
         if (cached) {
           const parsed = JSON.parse(cached);
-          if (Array.isArray(parsed) && parsed.length >= 100) {
+          if (Array.isArray(parsed) && parsed.length >= 20) {
             setCombinationsData(parsed, true, '本機快取');
             return;
           }
         }
       } catch (e) {}
 
-      // 3. 退回精選預覽集並顯示手動匯入橫幅
       setCombinationsData(FALLBACK_COMBOS, false, '預覽模式');
     }
 
-    function handleJsonFileUpload(file) {
+    function handleJsonFileUpload(file, mode = 'replace') {
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (e) => {
         try {
-          const data = JSON.parse(e.target.result);
-          if (!Array.isArray(data) || !data[0]?.colors?.[0]?.lab) {
-            showToast('JSON 格式不符，請確認為 color_combinations_348.json');
+          const incoming = JSON.parse(e.target.result);
+          if (!Array.isArray(incoming) || !incoming[0]?.colors?.length) {
+            showToast('JSON 格式不符，需為包含 colors 陣列的配色方案清單');
             return;
           }
+          let merged = incoming;
+          if (mode === 'append' && state.combinations.length) {
+            const existingMap = new Map(state.combinations.map(c => [`${c.source}::${c.id}`, c]));
+            let added = 0;
+            for (const item of incoming) {
+              const norm = normalizeCombo(item);
+              const k = `${norm.source}::${norm.id}`;
+              if (!existingMap.has(k)) added++;
+              existingMap.set(k, norm);
+            }
+            merged = Array.from(existingMap.values());
+            showToast(`已成功合併新來源！新增 ${added} 組，總計 ${merged.length} 組配色。`);
+          } else {
+            showToast(`已匯入 ${incoming.length} 組配色方案！`);
+          }
+
           try {
-            localStorage.setItem(STORAGE_KEYS.COMBOS_CACHE, JSON.stringify(data));
+            localStorage.setItem(STORAGE_KEYS.COMBOS_CACHE, JSON.stringify(merged));
           } catch (storageErr) {
             console.warn('localStorage 空間不足，僅載入至記憶體', storageErr);
           }
-          setCombinationsData(data, data.length >= 100, '手動匯入');
-          showToast(`成功匯入 ${data.length} 組配色方案！`);
+          setCombinationsData(merged, merged.length >= 20, mode === 'append' ? '多來源合併' : '手動匯入');
         } catch (err) {
           showToast('解析 JSON 失敗，請檢查檔案內容');
         }
@@ -931,22 +1053,18 @@
     }
 
     // =========================================================================
-    // 5. 軌道 A：Canvas 去背主色提取與互動吸管工具
+    // 5. 軌道 A：Canvas 取色 + 即時相機拍照（WebRTC + 原生相機）
     // =========================================================================
     const canvas = document.getElementById('garment-canvas');
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
     const loupe = document.getElementById('eyedropper-loupe');
 
-    /** 排除邊緣背景色，從影像中央主體計算 Dominant RGB */
     function extractDominantColorFromCanvas(canvasEl) {
       const w = canvasEl.width;
       const h = canvasEl.height;
       const imgData = ctx.getImageData(0, 0, w, h).data;
 
-      // 1. 採樣四個角落估算背景色
-      const corners = [
-        [2, 2], [w - 3, 2], [2, h - 3], [w - 3, h - 3]
-      ];
+      const corners = [[2, 2], [w - 3, 2], [2, h - 3], [w - 3, h - 3]];
       let bgR = 0, bgG = 0, bgB = 0;
       for (const [cx, cy] of corners) {
         const idx = (Math.max(0, cy) * w + Math.max(0, cx)) * 4;
@@ -954,7 +1072,6 @@
       }
       bgR /= 4; bgG /= 4; bgB /= 4;
 
-      // 2. 在畫面中央 60% 區域內量化計數，排除與背景色過近的像素
       const buckets = new Map();
       const startX = Math.floor(w * 0.2), endX = Math.floor(w * 0.8);
       const startY = Math.floor(h * 0.2), endY = Math.floor(h * 0.8);
@@ -963,24 +1080,16 @@
       for (let y = startY; y < endY; y += step) {
         for (let x = startX; x < endX; x += step) {
           const idx = (y * w + x) * 4;
-          const a = imgData[idx + 3];
-          if (a < 128) continue;
+          if (imgData[idx + 3] < 128) continue;
           const r = imgData[idx], g = imgData[idx + 1], b = imgData[idx + 2];
-          // 排除與邊緣背景極接近的像素
-          const distBg = Math.hypot(r - bgR, g - bgG, b - bgB);
-          if (distBg < 28) continue;
-
-          // 色彩量化 (每 16 階一桶)
-          const qr = r >> 4, qg = g >> 4, qb = b >> 4;
-          const key = `${qr},${qg},${qb}`;
+          if (Math.hypot(r - bgR, g - bgG, b - bgB) < 28) continue;
+          const key = `${r >> 4},${g >> 4},${b >> 4}`;
           const prev = buckets.get(key) || { count: 0, r: 0, g: 0, b: 0 };
-          prev.count++;
-          prev.r += r; prev.g += g; prev.b += b;
+          prev.count++; prev.r += r; prev.g += g; prev.b += b;
           buckets.set(key, prev);
         }
       }
 
-      // 若幾乎全被排除（例如純色全滿圖），退回中央點
       if (buckets.size === 0) {
         const midIdx = (Math.floor(h / 2) * w + Math.floor(w / 2)) * 4;
         return { r: imgData[midIdx], g: imgData[midIdx + 1], b: imgData[midIdx + 2] };
@@ -997,39 +1106,90 @@
       };
     }
 
+    function drawSourceToGarmentCanvas(sourceEl, srcW, srcH) {
+      const maxDim = 360;
+      let w = srcW, h = srcH;
+      if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
+      else if (h >= w && h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
+
+      canvas.width = w;
+      canvas.height = h;
+      ctx.clearRect(0, 0, w, h);
+      ctx.drawImage(sourceEl, 0, 0, w, h);
+
+      state.draftImageBase64 = canvas.toDataURL('image/jpeg', 0.8);
+      document.getElementById('upload-placeholder').classList.add('hidden');
+      document.getElementById('canvas-container').classList.remove('hidden');
+
+      const domRgb = extractDominantColorFromCanvas(canvas);
+      updateDraftColorUI(domRgb);
+    }
+
     function loadGarmentImageFile(file) {
       if (!file || !file.type.startsWith('image/')) return;
       const reader = new FileReader();
       reader.onload = (e) => {
         const img = new Image();
-        img.onload = () => {
-          // 壓縮至最大 360px 以便於 Canvas 運算與 localStorage 儲存
-          const maxDim = 360;
-          let w = img.width, h = img.height;
-          if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
-          else if (h >= w && h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
-
-          canvas.width = w;
-          canvas.height = h;
-          ctx.clearRect(0, 0, w, h);
-          ctx.drawImage(img, 0, 0, w, h);
-
-          state.draftImageBase64 = canvas.toDataURL('image/jpeg', 0.78);
-          document.getElementById('upload-placeholder').classList.add('hidden');
-          document.getElementById('canvas-container').classList.remove('hidden');
-
-          // 顯示 AI 辨識按鈕
-          const aiBtn = document.getElementById('btn-ai-analyze');
-          aiBtn.classList.remove('hidden');
-          aiBtn.classList.add('inline-flex');
-
-          // 離線提取主色
-          const domRgb = extractDominantColorFromCanvas(canvas);
-          updateDraftColorUI(domRgb);
-        };
+        img.onload = () => drawSourceToGarmentCanvas(img, img.width, img.height);
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
+    }
+
+    // ---- WebRTC 即時鏡頭拍照控制 ----
+    function stopCameraStream() {
+      if (state.cameraStream) {
+        state.cameraStream.getTracks().forEach(t => t.stop());
+        state.cameraStream = null;
+      }
+      const video = document.getElementById('camera-video');
+      if (video) video.srcObject = null;
+    }
+
+    async function startCameraModal() {
+      // 若瀏覽器完全不支援 mediaDevices，直接呼叫手機原生相機 input
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        document.getElementById('garment-camera-input').click();
+        return;
+      }
+
+      const modal = document.getElementById('camera-modal');
+      const video = document.getElementById('camera-video');
+      const errMsg = document.getElementById('camera-error-msg');
+      const captureBtn = document.getElementById('btn-capture-photo');
+
+      modal.classList.remove('hidden');
+      errMsg.classList.add('hidden');
+      video.classList.remove('hidden');
+      captureBtn.disabled = false;
+      stopCameraStream();
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: state.cameraFacing }, width: { ideal: 1280 }, height: { ideal: 960 } },
+          audio: false
+        });
+        state.cameraStream = stream;
+        video.srcObject = stream;
+      } catch (err) {
+        // 鏡頭權限被拒或非安全上下文，顯示提示並允許一鍵切至原生相機
+        video.classList.add('hidden');
+        errMsg.classList.remove('hidden');
+        captureBtn.disabled = true;
+      }
+      lucide.createIcons();
+    }
+
+    function captureFromCamera() {
+      const video = document.getElementById('camera-video');
+      if (!video || !video.videoWidth) {
+        showToast('鏡頭尚未就緒，請稍候再試');
+        return;
+      }
+      drawSourceToGarmentCanvas(video, video.videoWidth, video.videoHeight);
+      stopCameraStream();
+      document.getElementById('camera-modal').classList.add('hidden');
+      showToast('已拍攝衣物照片並自動提取主色！');
     }
 
     function pickColorAtPointer(evt, commit) {
@@ -1077,27 +1237,71 @@
 
       if (swatch) {
         document.getElementById('matched-swatch').style.backgroundColor = swatch.hex;
-        const jpEl = document.getElementById('matched-jp');
-        jpEl.textContent = getSwatchPrimaryName(swatch);
-        jpEl.classList.remove('hidden');
+        document.getElementById('matched-primary').textContent = getSwatchPrimaryName(swatch);
         document.getElementById('matched-en').textContent = swatch.name_en;
         document.getElementById('matched-cmyk').textContent = formatCmyk(swatch.cmyk);
         document.getElementById('matched-de').textContent = `ΔE ${distance.toFixed(1)}`;
+        const srcMeta = state.sourcesMap.get(swatch.source);
+        document.getElementById('matched-source-tag').textContent = srcMeta ? srcMeta.shortLabel : shortenSourceLabel(swatch.source_label, swatch.source);
       }
     }
 
     // =========================================================================
-    // 6. 軌道 B：Gemini Vision API 增強識別（含模型自動降級容錯）
+    // 6. 軌道 B：Gemini Vision API 全屬性辨識（名稱、種類、肌理、適用季節、主色）
     // =========================================================================
+    function normalizeAiCategory(raw) {
+      if (!raw) return '上衣';
+      const s = String(raw);
+      if (/外套|大衣|夾克|西裝|風衣|羽絨|開襟|衛衣外套|coat|jacket|blazer/i.test(s)) return '外套';
+      if (/下身|褲|裙|牛仔褲|西褲|短褲|半身裙|pants|trousers|skirt|jeans/i.test(s)) return '下身';
+      if (/連身|套裝|洋裝|連衣裙|吊帶裙|dress|jumpsuit|suit/i.test(s)) return '連身/套裝';
+      if (/鞋|靴|涼鞋|波鞋|皮鞋|運動鞋|shoe|boot|sneaker/i.test(s)) return '鞋履';
+      if (/配飾|袋|包|帽|圍巾|領帶|皮帶|眼鏡|飾品|襪|bag|hat|scarf|accessory/i.test(s)) return '配飾';
+      if (/上衣|恤衫|襯衫|T恤|毛衣|衛衣|針織衫|背心|top|shirt|tee|sweater/i.test(s)) return '上衣';
+      return '上衣';
+    }
+
+    function normalizeAiMaterial(raw) {
+      if (!raw) return '其他';
+      const s = String(raw);
+      if (/丹寧|牛仔|denim/i.test(s)) return '丹寧';
+      if (/針織|毛線|粗針|細針|羅紋|knit/i.test(s)) return '針織';
+      if (/羊毛|羊絨|呢絨|毛呢|格紋毛|wool|cashmere/i.test(s)) return '羊毛';
+      if (/皮革|真皮|仿皮|麂皮|皮質|leather|suede/i.test(s)) return '皮革';
+      if (/絲綢|真絲|緞面|雪紡|絲質|silk|satin/i.test(s)) return '絲綢';
+      if (/亞麻|苧麻|麻質|棉麻|麻|linen/i.test(s)) return '麻';
+      if (/棉|帆布|燈芯絨|法蘭絨|牛津布|cotton|canvas/i.test(s)) return '棉';
+      return '其他';
+    }
+
+    function normalizeAiSeasons(raw) {
+      const valid = ['春', '夏', '秋', '冬'];
+      const text = Array.isArray(raw) ? raw.join(',') : String(raw || '');
+      const result = [];
+      if (/春|spring/i.test(text)) result.push('春');
+      if (/夏|summer/i.test(text)) result.push('夏');
+      if (/秋|autumn|fall/i.test(text)) result.push('秋');
+      if (/冬|winter/i.test(text)) result.push('冬');
+      if (/四季|全年|all/i.test(text)) return [...valid];
+      return result.length ? result : ['春', '秋'];
+    }
+
+    function flashUpdatedField(el) {
+      if (!el) return;
+      el.classList.remove('ai-updated');
+      void el.offsetWidth;
+      el.classList.add('ai-updated');
+    }
+
     async function analyzeGarmentWithGemini() {
-      const apiKey = localStorage.getItem(STORAGE_KEYS.API_KEY);
-      if (!apiKey) {
-        showToast('請先點擊右上角「設定」填入 Gemini API Key');
-        document.getElementById('settings-modal').classList.remove('hidden');
+      if (!state.draftImageBase64) {
+        showToast('請先「開啟相機拍照」或「上傳衣物照片」，再點擊 AI 自動辨識');
         return;
       }
-      if (!state.draftImageBase64) {
-        showToast('請先上傳衣物圖片');
+      const apiKey = localStorage.getItem(STORAGE_KEYS.API_KEY);
+      if (!apiKey) {
+        showToast('請先於設定面板填入 Gemini API Key');
+        document.getElementById('settings-modal').classList.remove('hidden');
         return;
       }
 
@@ -1108,13 +1312,14 @@
       lucide.createIcons();
 
       const base64Data = state.draftImageBase64.split(',')[1];
-      const prompt = `你是一位專業時尚造型師與色彩專家。請分析這張衣物圖片，忽略背景並提取衣物本身的主色，嚴格以純 JSON 格式回覆（不要使用 Markdown 標記）：
+      const prompt = `你是一位專業時尚造型師與紡織色彩專家。請仔細觀察這張衣物圖片，排除背景干擾，全面辨識衣物的名稱、種類、布料肌理、適用季節與主色，並嚴格以純 JSON 格式回覆（不可包含任何 Markdown 標記）：
 {
-  "name": "簡潔繁體中文衣物名稱（例如：深藍羊毛大衣、米白針織上衣）",
-  "category": "從以下六項選一：外套、上衣、下身、連身/套裝、鞋履、配飾",
-  "material": "從以下八項選一：棉、麻、針織、丹寧、皮革、絲綢、羊毛、其他",
-  "seasons": ["從春、夏、秋、冬中選擇適用的季節陣列"],
-  "dominant_hex": "#RRGGBB 格式的衣物真實主色"
+  "name": "具體且簡潔的繁體中文衣物名稱（例如：深藍雙排扣羊毛大衣、米白粗針織圓領冷衫）",
+  "category": "必須嚴格從以下六項選一：外套、上衣、下身、連身/套裝、鞋履、配飾",
+  "material": "必須嚴格從以下八項選一：棉、麻、針織、丹寧、皮革、絲綢、羊毛、其他",
+  "seasons": ["根據衣物厚度與款式，從 春、夏、秋、冬 中選出 1 至 4 個適用季節"],
+  "dominant_hex": "#RRGGBB 格式的衣物真實主色",
+  "style_note": "20字以內的繁體中文材質肌理與版型觀察筆記"
 }`;
 
       const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
@@ -1163,23 +1368,41 @@
         return;
       }
 
-      // 自動填入表單
-      if (resultJson.name) document.getElementById('garment-name').value = resultJson.name;
-      if (resultJson.category) document.getElementById('garment-category').value = resultJson.category;
-      if (resultJson.material) document.getElementById('garment-material').value = resultJson.material;
-      if (Array.isArray(resultJson.seasons)) {
-        document.querySelectorAll('#season-checkboxes input[type="checkbox"]').forEach(cb => {
-          cb.checked = resultJson.seasons.includes(cb.value);
-        });
-      }
+      // 全面套用 5 大辨識屬性並高亮回饋
+      const nameInput = document.getElementById('garment-name');
+      const catSelect = document.getElementById('garment-category');
+      const matSelect = document.getElementById('garment-material');
+      const seasonBox = document.getElementById('season-checkboxes');
+
+      const finalName = resultJson.name || '未命名單品';
+      const finalCat = normalizeAiCategory(resultJson.category);
+      const finalMat = normalizeAiMaterial(resultJson.material);
+      const finalSeasons = normalizeAiSeasons(resultJson.seasons);
+
+      nameInput.value = finalName;
+      catSelect.value = finalCat;
+      matSelect.value = finalMat;
+      seasonBox.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.checked = finalSeasons.includes(cb.value);
+      });
+
       if (resultJson.dominant_hex && /^#[0-9A-Fa-f]{6}$/.test(resultJson.dominant_hex)) {
         updateDraftColorUI(hexToRgb(resultJson.dominant_hex));
       }
-      showToast('AI 辨識完成，已自動填入衣物屬性與主色！');
+
+      [nameInput, catSelect, matSelect, seasonBox].forEach(flashUpdatedField);
+
+      const banner = document.getElementById('ai-result-banner');
+      document.getElementById('ai-result-summary').textContent =
+        `名稱：${finalName} ｜ 種類：${finalCat} ｜ 肌理：${finalMat} ｜ 適用季節：${finalSeasons.join('、')}` +
+        (resultJson.style_note ? `（${resultJson.style_note}）` : '');
+      banner.classList.remove('hidden');
+      lucide.createIcons();
+      showToast('AI 已完整辨識名稱、種類、肌理、季節與主色！');
     }
 
     // =========================================================================
-    // 7. 示範衣櫃生成（8 件精緻 SVG 向量縮圖示範衣物）
+    // 7. 示範衣櫃生成與衣櫃 CRUD
     // =========================================================================
     function generateGarmentSvgDataUrl(category, hex) {
       const stroke = getContrastTextColor(hex) === '#FFFFFF' ? 'rgba(255,255,255,0.35)' : 'rgba(30,30,30,0.2)';
@@ -1200,9 +1423,9 @@
         { name: '深縹羊毛大衣', category: '外套', material: '羊毛', seasons: ['秋', '冬'], hex: '#0D2B52' },
         { name: '白茶粗針織冷衫', category: '上衣', material: '針織', seasons: ['春', '秋', '冬'], hex: '#EBD999' },
         { name: '焦茶燈芯絨長褲', category: '下身', material: '棉', seasons: ['秋', '冬'], hex: '#362304' },
-        { name: '空色牛津恤衫', category: '上衣', material: '棉', seasons: ['春', '夏', '秋'], hex: '#96BFE6' },
+        { name: '天青牛津恤衫', category: '上衣', material: '棉', seasons: ['春', '夏', '秋'], hex: '#C3E0E7' },
         { name: '海松色工裝外套', category: '外套', material: '棉', seasons: ['春', '秋'], hex: '#405416' },
-        { name: '檜皮色皮革斜揹袋', category: '配飾', material: '皮革', seasons: ['春', '夏', '秋', '冬'], hex: '#B85E00' },
+        { name: '茜色皮革斜揹袋', category: '配飾', material: '皮革', seasons: ['春', '夏', '秋', '冬'], hex: '#BF3B53' },
         { name: '石板色直筒西褲', category: '下身', material: '羊毛', seasons: ['春', '秋', '冬'], hex: '#1B3644' },
         { name: '銀鼠極簡帆布鞋', category: '鞋履', material: '棉', seasons: ['春', '夏', '秋'], hex: '#B5D1CC' }
       ];
@@ -1218,10 +1441,8 @@
           material: d.material,
           seasons: d.seasons,
           image: generateGarmentSvgDataUrl(d.category, d.hex),
-          rgb,
-          hex: d.hex,
-          lab,
-          swatch: swatch || { swatch_id: '000', name_en: 'Custom', name_jp: null, category: 'Achromatic', hex: d.hex, rgb, cmyk: { c:0,m:0,y:0,k:0 }, lab },
+          rgb, hex: d.hex, lab,
+          swatch: swatch || { swatch_id: '000', source: 'custom', source_label: '自訂色票', name_en: 'Custom', name_jp: null, name_zh: null, category: 'Achromatic', hex: d.hex, rgb, cmyk: { c:0,m:0,y:0,k:0 }, lab },
           deltaE: Number(distance.toFixed(1))
         };
       });
@@ -1232,15 +1453,9 @@
       showToast('已成功載入 8 件示範衣物！');
     }
 
-    // =========================================================================
-    // 8. 衣櫃 CRUD 與儲存
-    // =========================================================================
     function saveWardrobe() {
-      try {
-        localStorage.setItem(STORAGE_KEYS.WARDROBE, JSON.stringify(state.wardrobe));
-      } catch (e) {
-        showToast('本機儲存空間已滿，建議先匯出備份並刪除部分舊衣物');
-      }
+      try { localStorage.setItem(STORAGE_KEYS.WARDROBE, JSON.stringify(state.wardrobe)); }
+      catch (e) { showToast('本機儲存空間已滿，建議先匯出備份並刪除部分舊衣物'); }
     }
 
     function loadWardrobe() {
@@ -1256,7 +1471,7 @@
     }
 
     // =========================================================================
-    // 9. 畫面渲染：模組 1（我的衣櫃）
+    // 8. 畫面渲染：模組 1（我的衣櫃）
     // =========================================================================
     function renderWardrobe() {
       const grid = document.getElementById('wardrobe-grid');
@@ -1266,7 +1481,6 @@
 
       document.getElementById('wardrobe-count-badge').textContent = `${seasonList.length} 件`;
 
-      // 渲染色系分佈統計條
       const distBar = document.getElementById('color-dist-bar');
       const distLegend = document.getElementById('color-dist-legend');
       const counts = { Red: 0, Yellow: 0, Green: 0, Blue: 0, Violet: 0, Achromatic: 0 };
@@ -1288,7 +1502,6 @@
         distLegend.innerHTML = `<span>尚未有衣物資料</span>`;
       }
 
-      // 過濾清單
       const filtered = seasonList.filter(item => {
         if (catFilter !== 'all' && item.category !== catFilter) return false;
         if (colorFilter !== 'all' && item.swatch?.category !== colorFilter) return false;
@@ -1299,13 +1512,15 @@
         grid.innerHTML = `
           <div class="col-span-full editorial-card rounded-xl p-8 text-center space-y-2">
             <p class="font-serif font-bold text-sm text-ink">目前沒有符合條件的衣物</p>
-            <p class="text-xs text-ink-muted">請在左側上傳您的衣服，或點擊右上方「載入 8 件示範衣物」快速體驗。</p>
+            <p class="text-xs text-ink-muted">請在左側拍攝或上傳您的衣服，或點擊右上方「載入 8 件示範衣物」快速體驗。</p>
           </div>`;
         return;
       }
 
       grid.innerHTML = filtered.map(item => {
         const sw = item.swatch;
+        const primary = getSwatchPrimaryName(sw);
+        const srcShort = shortenSourceLabel(sw.source_label, sw.source);
         return `
           <div class="editorial-card rounded-xl overflow-hidden flex flex-col group">
             <div class="relative aspect-square bg-washi overflow-hidden">
@@ -1328,11 +1543,11 @@
               <div class="flex items-center gap-2 pt-2 border-t border-warm-border/70">
                 <span class="w-5 h-5 rounded border border-black/10 shrink-0" style="background:${sw.hex}"></span>
                 <div class="min-w-0 flex-1">
-                  <div class="flex items-baseline gap-1 truncate">
-                    ${(sw.name_zh || sw.name_jp) ? `<span class="font-serif font-bold text-[11px] text-ink">${sw.name_zh || sw.name_jp}</span>` : ''}
-                    <span class="text-[10px] text-ink-muted truncate">${sw.name_en}</span>
+                  <div class="flex items-baseline justify-between gap-1 truncate">
+                    <span class="font-serif font-bold text-[11px] text-ink truncate">${primary}</span>
+                    <span class="text-[9px] text-ink-muted shrink-0">${srcShort}</span>
                   </div>
-                  <div class="font-mono text-[9px] text-ink-muted">${sw.hex} · ${formatCmyk(sw.cmyk)}</div>
+                  <div class="font-mono text-[9px] text-ink-muted truncate">${sw.hex} · ${formatCmyk(sw.cmyk)}</div>
                 </div>
               </div>
             </div>
@@ -1355,7 +1570,7 @@
     };
 
     // =========================================================================
-    // 10. 畫面渲染：模組 2 & 3（晨間配搭 + 色彩面積比例模擬器 + 個人色彩加權）
+    // 9. 畫面渲染：模組 2 & 3（晨間配搭 + 面積比例模擬器）
     // =========================================================================
     function renderQuickPick() {
       const items = getSeasonFilteredWardrobe();
@@ -1363,7 +1578,6 @@
       const resultsWrap = document.getElementById('quickpick-results-wrapper');
       const emptyWrap = document.getElementById('quickpick-empty');
 
-      // 個人膚色提示
       const undertoneHint = document.getElementById('undertone-hint');
       if (state.prefs.undertone === 'warm') {
         undertoneHint.innerHTML = `<span class="text-amber-700 font-medium">暖調優先：</span>自動將暖色票配置於上衣／外套（靠近臉部）`;
@@ -1380,7 +1594,6 @@
         return;
       }
 
-      // 若未選或已不在列表中，預設選第一件
       if (!state.selectedAnchorId || !items.some(i => i.id === state.selectedAnchorId)) {
         state.selectedAnchorId = items[0].id;
       }
@@ -1404,13 +1617,12 @@
       resultsWrap.classList.remove('hidden');
       emptyWrap.classList.add('hidden');
 
-      // 在 348 組方案中檢索包含主單品色票或 ΔE < 18 的組合
       const matchedCombos = [];
       for (const combo of getActiveCombinations()) {
         let bestIdx = -1;
         let minDist = Infinity;
         combo.colors.forEach((c, idx) => {
-          const d = c.swatch_id === anchor.swatch.swatch_id ? 0 : deltaE(anchor.lab, c.lab);
+          const d = (c.swatch_id === anchor.swatch.swatch_id && c.source === anchor.swatch.source) ? 0 : deltaE(anchor.lab, c.lab);
           if (d < minDist) { minDist = d; bestIdx = idx; }
         });
         if (minDist < 18) {
@@ -1423,14 +1635,12 @@
         }
       }
 
-      // 依三種美學風格分流
       const grouped = {
         harmonious: matchedCombos.filter(m => m.style === 'harmonious'),
         soft: matchedCombos.filter(m => m.style === 'soft'),
         bold: matchedCombos.filter(m => m.style === 'bold')
       };
 
-      // 更新風格分頁計數
       document.querySelectorAll('.style-tab-btn').forEach(btn => {
         const st = btn.dataset.style;
         btn.querySelector('.style-count').textContent = `(${grouped[st].length})`;
@@ -1449,7 +1659,7 @@
       if (list.length === 0) {
         cardsEl.innerHTML = `
           <div class="col-span-full editorial-card rounded-xl p-8 text-center text-xs text-ink-muted">
-            此單品在「${state.activeStyleTab === 'harmonious' ? '穩重同色調' : state.activeStyleTab === 'soft' ? '溫柔鄰近色' : '大膽異色調'}」分類下暫無匹配方案，請切換其他風格分頁或匯入完整 348 組 JSON。
+            此單品在目前篩選條件下暫無匹配方案，請切換其他風格分頁或「全部圖鑑來源」。
           </div>`;
         return;
       }
@@ -1458,18 +1668,15 @@
       lucide.createIcons();
     }
 
-    /** 根據個人色彩基調 + 面積比例輪換，將配色方案與用戶現有衣櫃實物拼貼 */
     function buildOutfitCardHTML(entry, anchor, wardrobeItems) {
       const { combo } = entry;
       const n = combo.colors.length;
       const offset = state.rotationOffsets[combo.id] || 0;
 
-      // 輪換色彩順序以改變 70% / 20% / 10% 面積重心
       const rotatedColors = combo.colors.map((_, i) => combo.colors[(i + offset) % n]);
       const ratios = AREA_RATIOS[n] || [50, 50];
       const roleNames = ROLE_LABELS[n] || [];
 
-      // 個人色彩加權：決定哪幾個色票最適合靠近臉部（上衣／外套）
       let faceFriendlyIdx = 0;
       if (state.prefs.undertone !== 'all') {
         let bestScore = -Infinity;
@@ -1480,11 +1687,9 @@
         });
       }
 
-      // 為每個色票從用戶衣櫃尋找最匹配的實物單品（避免重複使用同一件衣服）
       const usedItemIds = new Set([anchor.id]);
       const usedCategories = new Set([anchor.category]);
 
-      // 先標記哪個色位屬於 anchor
       let anchorSlotIdx = 0;
       let bestAnchorD = Infinity;
       rotatedColors.forEach((c, idx) => {
@@ -1496,7 +1701,6 @@
         if (idx === anchorSlotIdx) {
           return { color: c, ratio: ratios[idx], role: roleNames[idx], item: anchor, isAnchor: true, dist: bestAnchorD };
         }
-        // 根據面積比例與個人色彩決定偏好衣物種類
         const isNearFacePreferred = (state.prefs.undertone !== 'all' && idx === faceFriendlyIdx);
         const preferredCats = idx === 0
           ? (isNearFacePreferred ? ['外套', '上衣', '連身/套裝'] : ['下身', '外套', '連身/套裝'])
@@ -1507,11 +1711,8 @@
         for (const wItem of wardrobeItems) {
           if (usedItemIds.has(wItem.id)) continue;
           const d = deltaE(wItem.lab, c.lab);
-          if (d > 24) continue; // 色差過大則視為缺件
-          // 不同分類加分、符合建議位置加分
-          const catPenalty = usedCategories.has(wItem.category) ? 10 : 0;
-          const prefBonus = preferredCats.includes(wItem.category) ? -4 : 0;
-          const total = d + catPenalty + prefBonus;
+          if (d > 24) continue;
+          const total = d + (usedCategories.has(wItem.category) ? 10 : 0) + (preferredCats.includes(wItem.category) ? -4 : 0);
           if (total < bestScore) { bestScore = total; bestItem = wItem; }
         }
         if (bestItem) {
@@ -1519,25 +1720,19 @@
           usedCategories.add(bestItem.category);
         }
         return {
-          color: c,
-          ratio: ratios[idx],
-          role: roleNames[idx],
-          item: bestItem,
-          isAnchor: false,
-          dist: bestItem ? deltaE(bestItem.lab, c.lab) : null,
+          color: c, ratio: ratios[idx], role: roleNames[idx], item: bestItem, isAnchor: false,
           faceTag: isNearFacePreferred ? (state.prefs.undertone === 'warm' ? '適合暖膚上身' : '適合冷膚上身') : null
         };
       });
 
-      // 面積比例預覽條 HTML
       const areaBarHTML = slotMatches.map(s => `
-        <div style="width:${s.ratio}%; background-color:${s.color.hex}; color:${getContrastTextColor(s.color.hex)}" class="h-9 flex flex-col items-center justify-center text-[10px] font-mono font-semibold transition-all duration-300 px-1 truncate" title="${s.color.name_jp || ''} ${s.color.name_en} (${s.ratio}%)">
+        <div style="width:${s.ratio}%; background-color:${s.color.hex}; color:${getContrastTextColor(s.color.hex)}" class="h-9 flex flex-col items-center justify-center text-[10px] font-mono font-semibold transition-all duration-300 px-1 truncate" title="${getSwatchPrimaryName(s.color)} ${s.color.name_en} (${s.ratio}%)">
           <span>${s.ratio}%</span>
         </div>`).join('');
 
-      // 單品拼貼槽 HTML
       const slotsHTML = slotMatches.map(s => {
         const sw = s.color;
+        const primary = getSwatchPrimaryName(sw);
         if (s.item) {
           return `
             <div class="rounded-lg border ${s.isAnchor ? 'border-ink bg-washi/60' : 'border-warm-border bg-white'} p-2 flex items-center gap-2.5">
@@ -1551,7 +1746,8 @@
                 <div class="text-xs font-medium text-ink truncate mt-0.5">${s.item.name}</div>
                 <div class="text-[10px] text-ink-muted truncate flex items-center gap-1">
                   <span class="inline-block w-2.5 h-2.5 rounded-xs border border-black/10" style="background:${sw.hex}"></span>
-                  ${(sw.name_zh || sw.name_jp) ? `<span class="font-serif font-bold text-ink">${sw.name_zh || sw.name_jp}</span>` : ''} ${sw.name_en}
+                  <span class="font-serif font-bold text-ink">${primary}</span>
+                  <span class="truncate">${sw.name_en !== primary ? sw.name_en : ''}</span>
                 </div>
               </div>
             </div>`;
@@ -1563,7 +1759,7 @@
               </div>
               <div class="min-w-0 flex-1">
                 <div class="text-[10px] text-accent-vermilion font-medium">衣櫃缺件・可補購點綴</div>
-                <div class="text-xs font-medium text-ink truncate">${(sw.name_zh || sw.name_jp) ? `<span class="font-serif">${sw.name_zh || sw.name_jp}</span> ` : ''}${sw.name_en}</div>
+                <div class="text-xs font-medium text-ink truncate"><span class="font-serif font-bold">${primary}</span> <span class="text-[11px] text-ink-muted">${sw.name_en !== primary ? sw.name_en : ''}</span></div>
                 <div class="font-mono text-[10px] text-ink-muted">${sw.hex} · ${formatCmyk(sw.cmyk)}</div>
               </div>
             </div>`;
@@ -1571,44 +1767,44 @@
       }).join('');
 
       return `
-        <div class="editorial-card rounded-xl p-4 space-y-3.5">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-ink text-white">${combo.id}</span>
-              ${getSourceBadgeHTML(combo)}
-              <span class="text-xs text-ink-muted">${combo.color_count} 色</span>
+        <div class="editorial-card rounded-xl p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0 space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-ink text-white">${combo.id}</span>
+                ${getSourceBadgeHTML(combo.source)}
+                <span class="text-[11px] text-ink-muted">${combo.color_count} 色</span>
+              </div>
+              <h3 class="font-serif font-bold text-sm text-ink truncate" title="${combo.name}">${combo.name}</h3>
             </div>
-            <button onclick="rotateComboRoles('${combo.id}')" class="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-md bg-washi border border-warm-border hover:bg-warm-surface text-ink font-medium transition">
+            <button onclick="rotateComboRoles('${combo.id}')" class="shrink-0 inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-md bg-washi border border-warm-border hover:bg-warm-surface text-ink font-medium transition">
               <i data-lucide="refresh-cw" class="w-3 h-3"></i>
               輪換主輔色
             </button>
           </div>
 
-          <!-- 面積比例模擬條（還原和田三造彩色の量理論） -->
           <div class="rounded-lg overflow-hidden flex border border-black/10 shadow-xs">
             ${areaBarHTML}
           </div>
 
-          <!-- 衣櫃實物自動拼貼 -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             ${slotsHTML}
           </div>
-          ${combo.story_zh ? `<p class="text-[11px] text-ink-muted bg-washi rounded-lg px-3 py-2 border border-warm-border/70 leading-relaxed"><span class="font-serif font-bold text-ink mr-1">典故｜</span>${combo.story_zh}</p>` : ''}
+
+          <p class="text-[11px] text-ink-muted bg-washi rounded-lg px-3 py-2 border border-warm-border/70 leading-relaxed">
+            <span class="font-serif font-bold text-ink mr-1">簡介｜</span>${combo.description}
+          </p>
         </div>`;
     }
 
-    window.selectAnchor = function(id) {
-      state.selectedAnchorId = id;
-      renderQuickPick();
-    };
-
+    window.selectAnchor = function(id) { state.selectedAnchorId = id; renderQuickPick(); };
     window.rotateComboRoles = function(comboId) {
       state.rotationOffsets[comboId] = (state.rotationOffsets[comboId] || 0) + 1;
       renderQuickPick();
     };
 
     // =========================================================================
-    // 11. 畫面渲染：模組 4（缺件採購雷達 + 購物色卡生成）
+    // 10. 畫面渲染：模組 4（缺件採購雷達 + 購物色卡生成）
     // =========================================================================
     function renderRadar() {
       const items = getSeasonFilteredWardrobe();
@@ -1625,9 +1821,7 @@
         return;
       }
 
-      // 掃描所有 3 色及 4 色組合，尋找「已擁有 N-1 色、僅缺最後 1 色」的潛力組合
-      const missingMap = new Map(); // swatch_id -> { swatch, unlocks: [ { comboId, ownedPairs } ] }
-
+      const missingMap = new Map();
       for (const combo of getActiveCombinations()) {
         if (combo.color_count < 3) continue;
         const ownedPairs = [];
@@ -1640,18 +1834,16 @@
             const d = deltaE(wItem.lab, c.lab);
             if (d < minD) { minD = d; bestItem = wItem; }
           }
-          if (minD < 18 && bestItem) {
-            ownedPairs.push({ color: c, item: bestItem });
-          } else {
-            missingColors.push(c);
-          }
+          if (minD < 18 && bestItem) ownedPairs.push({ color: c, item: bestItem });
+          else missingColors.push(c);
         }
 
         if (missingColors.length === 1 && ownedPairs.length === combo.color_count - 1) {
           const miss = missingColors[0];
-          const entry = missingMap.get(miss.swatch_id) || { swatch: miss, unlocks: [] };
-          entry.unlocks.push({ comboId: combo.id, colorCount: combo.color_count, ownedPairs });
-          missingMap.set(miss.swatch_id, entry);
+          const key = `${miss.source}::${miss.swatch_id}`;
+          const entry = missingMap.get(key) || { swatch: miss, unlocks: [] };
+          entry.unlocks.push({ comboId: combo.id, comboName: combo.name, colorCount: combo.color_count, ownedPairs });
+          missingMap.set(key, entry);
         }
       }
 
@@ -1662,7 +1854,7 @@
         listEl.innerHTML = `
           <div class="col-span-full editorial-card rounded-xl p-10 text-center space-y-2">
             <p class="font-serif font-bold text-sm">暫未偵測到 N-1 缺件組合</p>
-            <p class="text-xs text-ink-muted">建議匯入完整 348 組配色資料庫，或新增更多不同色系的衣物。</p>
+            <p class="text-xs text-ink-muted">建議切換至「全部圖鑑來源」或新增更多不同色系的衣物。</p>
           </div>`;
         return;
       }
@@ -1671,8 +1863,9 @@
 
       listEl.innerHTML = ranked.slice(0, 20).map((entry, idx) => {
         const sw = entry.swatch;
+        const primary = getSwatchPrimaryName(sw);
         const sample = entry.unlocks[0];
-        const comboIds = entry.unlocks.slice(0, 4).map(u => `No. ${u.comboId}`).join(' / ');
+        const comboNames = entry.unlocks.slice(0, 3).map(u => `${u.comboId} ${u.comboName}`).join(' ／ ');
         const ownedText = sample.ownedPairs.map(p => `【${getSwatchPrimaryName(p.color)}】${p.item.name}`).join(' 與 ');
 
         return `
@@ -1684,14 +1877,17 @@
               <div class="min-w-0 flex-1 space-y-1.5">
                 <div class="flex items-center justify-between gap-2">
                   <div class="truncate">
-                    ${(sw.name_zh || sw.name_jp) ? `<span class="font-serif font-bold text-base text-ink mr-1">${sw.name_zh || sw.name_jp}</span>` : ''}
-                    <span class="text-xs font-medium text-ink-muted">${sw.name_en}</span>
+                    <span class="font-serif font-bold text-base text-ink mr-1">${primary}</span>
+                    <span class="text-xs font-medium text-ink-muted">${sw.name_en !== primary ? sw.name_en : ''}</span>
                   </div>
                   <span class="shrink-0 text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-semibold">可解鎖 ${entry.unlocks.length} 套</span>
                 </div>
-                <div class="font-mono text-[10px] text-ink-muted">${formatCmyk(sw.cmyk)} · Swatch #${sw.swatch_id}</div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  ${getSourceBadgeHTML(sw.source)}
+                  <span class="font-mono text-[10px] text-ink-muted">${formatCmyk(sw.cmyk)}</span>
+                </div>
                 <p class="text-xs text-ink leading-relaxed">
-                  你已有 ${ownedText}，只需添購一件此色的冷帽、手袋或配飾，即可解鎖 <span class="font-mono font-semibold">${comboIds}</span> 經典造型。
+                  你已有 ${ownedText}，只需添購一件此色的冷帽、手袋或配飾，即可解鎖 <span class="font-medium">${comboNames}</span>。
                 </p>
               </div>
             </div>
@@ -1714,18 +1910,18 @@
       if (!entry) return;
       state.activeShoppingCard = entry;
       const sw = entry.swatch;
+      const primary = getSwatchPrimaryName(sw);
       const sample = entry.unlocks[0];
-      const comboIds = entry.unlocks.slice(0, 4).map(u => `No. ${u.comboId}`).join(' / ');
+      const comboIds = entry.unlocks.slice(0, 4).map(u => `${u.comboId} ${u.comboName}`).join(' ／ ');
       const ownedText = sample.ownedPairs.map(p => `【${getSwatchPrimaryName(p.color)}】${p.item.name}`).join(' 與 ');
 
       document.getElementById('sc-hero').style.backgroundColor = sw.hex;
-      const jpEl = document.getElementById('sc-jp');
-      jpEl.textContent = getSwatchPrimaryName(sw);
-      jpEl.classList.remove('hidden');
+      document.getElementById('sc-source-pill').textContent = `購物色卡 · ${sw.source_label || sw.source}`;
+      document.getElementById('sc-primary').textContent = primary;
       document.getElementById('sc-en').textContent = sw.name_en;
       document.getElementById('sc-hex').textContent = sw.hex;
       document.getElementById('sc-cmyk').textContent = formatCmyk(sw.cmyk);
-      document.getElementById('sc-advice').textContent = `你已有 ${ownedText}，只需添購一件「${(sw.name_zh || sw.name_jp) ? (sw.name_zh || sw.name_jp) + ' ' : ''}${sw.name_en}」的配飾或單品，即可解鎖 ${comboIds} 經典造型。`;
+      document.getElementById('sc-advice').textContent = `你已有 ${ownedText}，只需添購一件「${primary} ${sw.name_en !== primary ? sw.name_en : ''}」的配飾或單品，即可解鎖 ${comboIds}。`;
 
       document.getElementById('sc-owned-preview').innerHTML = sample.ownedPairs.map(p => `
         <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-warm-border text-[11px]">
@@ -1737,7 +1933,6 @@
       lucide.createIcons();
     };
 
-    /** 使用 Canvas 繪製可儲存至手機相簿的購物色卡 PNG */
     function downloadShoppingCardPng() {
       const entry = state.activeShoppingCard;
       if (!entry) return;
@@ -1746,35 +1941,32 @@
       c.width = 720; c.height = 960;
       const g = c.getContext('2d');
 
-      // 和紙底色
       g.fillStyle = '#FAF8F5';
       g.fillRect(0, 0, 720, 960);
 
-      // 主色票區塊
       g.fillStyle = sw.hex;
       g.fillRect(48, 48, 624, 540);
       g.strokeStyle = 'rgba(0,0,0,0.08)';
       g.lineWidth = 2;
       g.strokeRect(48, 48, 624, 540);
 
-      // 文字資訊
       g.fillStyle = '#1E1E1E';
       g.font = 'bold 44px serif';
       g.fillText(getSwatchPrimaryName(sw), 48, 660);
 
       g.fillStyle = '#6B665E';
-      g.font = '26px sans-serif';
-      g.fillText(sw.name_en, 48, 708);
+      g.font = '24px sans-serif';
+      g.fillText(`${sw.name_en}  ·  ${sw.source_label || sw.source}`, 48, 708);
 
       g.fillStyle = '#1E1E1E';
       g.font = 'bold 24px monospace';
       g.fillText(`${sw.hex}   |   ${formatCmyk(sw.cmyk)}`, 48, 765);
 
-      const comboIds = entry.unlocks.slice(0, 5).map(u => `No.${u.comboId}`).join('  ');
+      const comboIds = entry.unlocks.slice(0, 4).map(u => `${u.comboId}`).join('  ');
       g.fillStyle = '#6B665E';
       g.font = '20px sans-serif';
       g.fillText(`可解鎖經典配色：${comboIds}`, 48, 825);
-      g.fillText('配色衣櫃 | Wada Color Wardrobe 購物色卡', 48, 905);
+      g.fillText('配色衣櫃 | 東方色彩圖鑑智能衣櫃 購物色卡', 48, 905);
 
       const link = document.createElement('a');
       link.download = `swatch-${sw.swatch_id}-${sw.name_en.replace(/\s+/g, '_')}.png`;
@@ -1784,7 +1976,7 @@
     }
 
     // =========================================================================
-    // 12. 畫面渲染：模組 5（348 配色圖鑑）
+    // 11. 畫面渲染：模組 5（多來源配色圖鑑：必顯示名稱與簡介）
     // =========================================================================
     function renderDictionary() {
       const q = document.getElementById('dict-search').value.trim().toLowerCase();
@@ -1798,8 +1990,9 @@
         if (catF !== 'all' && !combo.colors.some(c => c.category === catF)) return false;
         if (q) {
           const hitId = combo.id.toLowerCase().includes(q);
-          const hitMeta = (combo.theme_zh && combo.theme_zh.toLowerCase().includes(q)) ||
-                          (combo.story_zh && combo.story_zh.toLowerCase().includes(q));
+          const hitMeta = (combo.name && combo.name.toLowerCase().includes(q)) ||
+                          (combo.description && combo.description.toLowerCase().includes(q)) ||
+                          (combo.source_label && combo.source_label.toLowerCase().includes(q));
           const hitColor = combo.colors.some(c =>
             (c.name_en && c.name_en.toLowerCase().includes(q)) ||
             (c.name_jp && c.name_jp.toLowerCase().includes(q)) ||
@@ -1818,44 +2011,53 @@
       grid.innerHTML = visible.map(combo => {
         const ratios = AREA_RATIOS[combo.color_count] || [50, 50];
         return `
-          <div class="editorial-card rounded-xl p-4 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5">
-                <span class="font-mono text-xs font-bold text-ink">${combo.id}</span>
-                ${getSourceBadgeHTML(combo)}
+          <div class="editorial-card rounded-xl p-4 space-y-3 flex flex-col justify-between">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="font-mono text-xs font-bold text-ink shrink-0">${combo.id}</span>
+                  ${getSourceBadgeHTML(combo.source)}
+                </div>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-washi border border-warm-border text-ink-muted shrink-0">${combo.color_count} 色</span>
               </div>
-              <span class="text-[10px] px-2 py-0.5 rounded bg-washi border border-warm-border text-ink-muted">${combo.color_count} 色</span>
+
+              <!-- 配色名稱 -->
+              <h3 class="font-serif font-bold text-sm text-ink truncate" title="${combo.name}">${combo.name}</h3>
+
+              <!-- 比例色條 -->
+              <div class="h-14 rounded-lg overflow-hidden flex border border-black/10">
+                ${combo.colors.map((c, i) => `<div style="width:${ratios[i]}%; background:${c.hex}" title="${getSwatchPrimaryName(c)} ${c.name_en}"></div>`).join('')}
+              </div>
+
+              <!-- 色票明細 -->
+              <div class="space-y-1.5">
+                ${combo.colors.map(c => {
+                  const primary = getSwatchPrimaryName(c);
+                  return `
+                    <div class="flex items-center justify-between gap-2 text-[11px]">
+                      <div class="flex items-center gap-1.5 min-w-0">
+                        <span class="w-3 h-3 rounded-xs border border-black/10 shrink-0" style="background:${c.hex}"></span>
+                        <span class="font-serif font-bold text-ink shrink-0">${primary}</span>
+                        <span class="text-ink-muted truncate">${c.name_en !== primary ? c.name_en : ''}</span>
+                      </div>
+                      <span class="font-mono text-[10px] text-ink-muted shrink-0">${c.hex} · ${formatCmyk(c.cmyk)}</span>
+                    </div>`;
+                }).join('')}
+              </div>
             </div>
-            <!-- 比例色條 -->
-            <div class="h-14 rounded-lg overflow-hidden flex border border-black/10">
-              ${combo.colors.map((c, i) => `<div style="width:${ratios[i]}%; background:${c.hex}" title="${getSwatchPrimaryName(c)} ${c.name_en}"></div>`).join('')}
-            </div>
-            <!-- 色票明細 -->
-            <div class="space-y-1.5">
-              ${combo.colors.map(c => `
-                <div class="flex items-center justify-between gap-2 text-[11px]">
-                  <div class="flex items-center gap-1.5 min-w-0">
-                    <span class="w-3 h-3 rounded-xs border border-black/10 shrink-0" style="background:${c.hex}"></span>
-                    ${(c.name_zh || c.name_jp) ? `<span class="font-serif font-bold text-ink shrink-0">${c.name_zh || c.name_jp}</span>` : ''}
-                    <span class="text-ink-muted truncate">${c.name_en}</span>
-                  </div>
-                  <span class="font-mono text-[10px] text-ink-muted shrink-0">${c.hex} · ${formatCmyk(c.cmyk)}</span>
-                </div>`).join('')}
-            </div>
-            ${combo.story_zh ? `<p class="text-[11px] text-ink-muted pt-2 border-t border-warm-border/70 leading-relaxed line-clamp-2" title="${combo.story_zh}">${combo.story_zh}</p>` : ''}
+
+            <!-- 配色簡介（必顯示） -->
+            <p class="text-[11px] text-ink-muted pt-2 border-t border-warm-border/70 leading-relaxed line-clamp-2" title="${combo.description}">
+              ${combo.description}
+            </p>
           </div>`;
       }).join('');
 
-      const loadMoreWrap = document.getElementById('dict-load-more-wrap');
-      if (filtered.length > state.dictLimit) {
-        loadMoreWrap.classList.remove('hidden');
-      } else {
-        loadMoreWrap.classList.add('hidden');
-      }
+      document.getElementById('dict-load-more-wrap').classList.toggle('hidden', filtered.length <= state.dictLimit);
     }
 
     // =========================================================================
-    // 13. 頁籤切換與全域事件綁定
+    // 12. 頁籤切換與事件綁定
     // =========================================================================
     function switchTab(tabName) {
       state.activeTab = tabName;
@@ -1863,23 +2065,18 @@
       document.getElementById(`tab-${tabName}`).classList.remove('hidden');
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
-        if (btn.dataset.tab === tabName) {
-          btn.classList.add('bg-white', 'text-ink', 'shadow-xs');
-          btn.classList.remove('text-ink-muted');
-        } else {
-          btn.classList.remove('bg-white', 'text-ink', 'shadow-xs');
-          btn.classList.add('text-ink-muted');
-        }
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle('bg-white', active);
+        btn.classList.toggle('text-ink', active);
+        btn.classList.toggle('shadow-xs', active);
+        btn.classList.toggle('text-ink-muted', !active);
       });
 
       document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
-        if (btn.dataset.tab === tabName) {
-          btn.classList.add('text-ink', 'font-bold');
-          btn.classList.remove('text-ink-muted');
-        } else {
-          btn.classList.remove('text-ink', 'font-bold');
-          btn.classList.add('text-ink-muted');
-        }
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle('text-ink', active);
+        btn.classList.toggle('font-bold', active);
+        btn.classList.toggle('text-ink-muted', !active);
       });
 
       if (tabName === 'quickpick') renderQuickPick();
@@ -1901,20 +2098,19 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
     }
 
     function bindEvents() {
-      // 導航切換
       document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
-      // 全域膚色與季節過濾
       document.getElementById('global-source').addEventListener('change', (e) => {
         state.prefs.source = e.target.value;
         document.getElementById('dict-filter-source').value = e.target.value;
         localStorage.setItem(STORAGE_KEYS.PREFS, JSON.stringify(state.prefs));
+        updateDraftColorUI(state.draftRgb);
         renderAllViews();
       });
       document.getElementById('global-undertone').addEventListener('change', (e) => {
@@ -1928,11 +2124,21 @@
         renderAllViews();
       });
 
-      // 上傳區互動
+      // 拍照與檔案上傳互動
       const dropzone = document.getElementById('upload-dropzone');
       const fileInput = document.getElementById('garment-file-input');
-      document.getElementById('upload-placeholder').addEventListener('click', () => fileInput.click());
+      const cameraInput = document.getElementById('garment-camera-input');
+
+      document.getElementById('btn-open-camera').addEventListener('click', (e) => { e.stopPropagation(); startCameraModal(); });
+      document.getElementById('btn-retake-camera').addEventListener('click', (e) => { e.stopPropagation(); startCameraModal(); });
+      document.getElementById('btn-pick-file').addEventListener('click', (e) => { e.stopPropagation(); fileInput.click(); });
+
       fileInput.addEventListener('change', (e) => loadGarmentImageFile(e.target.files[0]));
+      cameraInput.addEventListener('change', (e) => {
+        loadGarmentImageFile(e.target.files[0]);
+        stopCameraStream();
+        document.getElementById('camera-modal').classList.add('hidden');
+      });
 
       dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('border-ink'); });
       dropzone.addEventListener('dragleave', () => dropzone.classList.remove('border-ink'));
@@ -1946,26 +2152,45 @@
         e.stopPropagation();
         state.draftImageBase64 = null;
         fileInput.value = '';
+        cameraInput.value = '';
         document.getElementById('canvas-container').classList.add('hidden');
         document.getElementById('upload-placeholder').classList.remove('hidden');
-        document.getElementById('btn-ai-analyze').classList.add('hidden');
+        document.getElementById('ai-result-banner').classList.add('hidden');
       });
 
-      // Canvas 吸管工具
+      // 相機彈窗控制
+      document.getElementById('btn-close-camera').addEventListener('click', () => {
+        stopCameraStream();
+        document.getElementById('camera-modal').classList.add('hidden');
+      });
+      document.getElementById('btn-capture-photo').addEventListener('click', captureFromCamera);
+      document.getElementById('btn-switch-facing').addEventListener('click', () => {
+        state.cameraFacing = state.cameraFacing === 'environment' ? 'user' : 'environment';
+        startCameraModal();
+      });
+      document.getElementById('btn-native-camera').addEventListener('click', () => {
+        stopCameraStream();
+        document.getElementById('camera-modal').classList.add('hidden');
+        cameraInput.click();
+      });
+
+      // Canvas 吸管
       canvas.addEventListener('mousemove', (e) => pickColorAtPointer(e, false));
       canvas.addEventListener('mouseleave', () => { loupe.style.display = 'none'; });
       canvas.addEventListener('click', (e) => pickColorAtPointer(e, true));
       canvas.addEventListener('touchstart', (e) => { e.preventDefault(); pickColorAtPointer(e, true); }, { passive: false });
 
-      // 手動選色器
       document.getElementById('manual-color-picker').addEventListener('input', (e) => {
         updateDraftColorUI(hexToRgb(e.target.value));
       });
 
-      // AI 辨識按鈕
+      // AI 辨識
       document.getElementById('btn-ai-analyze').addEventListener('click', analyzeGarmentWithGemini);
+      document.getElementById('btn-dismiss-ai-banner').addEventListener('click', () => {
+        document.getElementById('ai-result-banner').classList.add('hidden');
+      });
 
-      // 儲存新衣物表單
+      // 儲存新衣物
       document.getElementById('garment-form').addEventListener('submit', (e) => {
         e.preventDefault();
         const name = document.getElementById('garment-name').value.trim();
@@ -1978,21 +2203,14 @@
         const lab = rgbToLab(state.draftRgb.r, state.draftRgb.g, state.draftRgb.b);
         const sw = state.draftMatchedSwatch || findNearestSwatch(lab).swatch;
 
-        const newItem = {
+        state.wardrobe.unshift({
           id: 'item_' + Date.now(),
-          name,
-          category,
-          material,
-          seasons,
+          name, category, material, seasons,
           image: state.draftImageBase64 || generateGarmentSvgDataUrl(category, hex),
-          rgb: { ...state.draftRgb },
-          hex,
-          lab,
-          swatch: sw,
+          rgb: { ...state.draftRgb }, hex, lab, swatch: sw,
           deltaE: Number(state.draftDeltaE.toFixed(1))
-        };
+        });
 
-        state.wardrobe.unshift(newItem);
         saveWardrobe();
         e.target.reset();
         document.getElementById('btn-clear-image').click();
@@ -2000,36 +2218,25 @@
         showToast(`已將「${name}」存入衣櫃！`);
       });
 
-      // 衣櫃篩選與示範資料
       document.getElementById('filter-wardrobe-cat').addEventListener('change', renderWardrobe);
       document.getElementById('filter-wardrobe-color').addEventListener('change', renderWardrobe);
       document.getElementById('btn-seed-demo').addEventListener('click', loadDemoWardrobe);
 
-      // 晨間配搭三風格切換
       document.querySelectorAll('.style-tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.activeStyleTab = btn.dataset.style;
-          renderQuickPick();
-        });
+        btn.addEventListener('click', () => { state.activeStyleTab = btn.dataset.style; renderQuickPick(); });
       });
 
-      // 圖鑑搜尋與分頁
       ['dict-search', 'dict-filter-source', 'dict-filter-type', 'dict-filter-cat'].forEach(id => {
-        document.getElementById(id).addEventListener('input', () => {
-          state.dictLimit = 36;
-          renderDictionary();
-        });
+        document.getElementById(id).addEventListener('input', () => { state.dictLimit = 36; renderDictionary(); });
       });
-      document.getElementById('btn-dict-load-more').addEventListener('click', () => {
-        state.dictLimit += 48;
-        renderDictionary();
-      });
+      document.getElementById('btn-dict-load-more').addEventListener('click', () => { state.dictLimit += 48; renderDictionary(); });
 
-      // 348 JSON 手動匯入（橫幅與設定彈窗）
-      document.getElementById('banner-json-input').addEventListener('change', (e) => handleJsonFileUpload(e.target.files[0]));
-      document.getElementById('modal-json-input').addEventListener('change', (e) => handleJsonFileUpload(e.target.files[0]));
+      // JSON 匯入（替換 / 附加合併）
+      document.getElementById('banner-json-input').addEventListener('change', (e) => handleJsonFileUpload(e.target.files[0], 'replace'));
+      document.getElementById('modal-json-input').addEventListener('change', (e) => handleJsonFileUpload(e.target.files[0], 'replace'));
+      document.getElementById('modal-json-append-input').addEventListener('change', (e) => handleJsonFileUpload(e.target.files[0], 'append'));
 
-      // 設定彈窗控制
+      // 設定彈窗
       document.getElementById('btn-open-settings').addEventListener('click', () => {
         document.getElementById('gemini-api-key').value = localStorage.getItem(STORAGE_KEYS.API_KEY) || '';
         document.getElementById('settings-modal').classList.remove('hidden');
@@ -2039,13 +2246,8 @@
       });
       document.getElementById('btn-save-apikey').addEventListener('click', () => {
         const key = document.getElementById('gemini-api-key').value.trim();
-        if (key) {
-          localStorage.setItem(STORAGE_KEYS.API_KEY, key);
-          showToast('已儲存 Gemini API Key');
-        } else {
-          localStorage.removeItem(STORAGE_KEYS.API_KEY);
-          showToast('已移除 Gemini API Key');
-        }
+        if (key) { localStorage.setItem(STORAGE_KEYS.API_KEY, key); showToast('已儲存 Gemini API Key'); }
+        else { localStorage.removeItem(STORAGE_KEYS.API_KEY); showToast('已移除 Gemini API Key'); }
       });
       document.getElementById('btn-clear-json-cache').addEventListener('click', () => {
         localStorage.removeItem(STORAGE_KEYS.COMBOS_CACHE);
@@ -2053,13 +2255,12 @@
         loadDataset();
       });
 
-      // 衣櫃備份匯出／匯入／清空
       document.getElementById('btn-export-wardrobe').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(state.wardrobe, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `wada-wardrobe-backup-${new Date().toISOString().slice(0,10)}.json`;
+        a.download = `wardrobe-backup-${new Date().toISOString().slice(0,10)}.json`;
         a.click();
         URL.revokeObjectURL(url);
       });
@@ -2075,9 +2276,7 @@
             saveWardrobe();
             renderAllViews();
             showToast(`成功匯入 ${items.length} 件衣物！`);
-          } catch {
-            showToast('衣櫃備份檔案格式不正確');
-          }
+          } catch { showToast('衣櫃備份檔案格式不正確'); }
         };
         reader.readAsText(file);
       });
@@ -2090,7 +2289,6 @@
         showToast('已清空所有衣物');
       });
 
-      // 購物色卡彈窗控制
       document.getElementById('btn-close-sc').addEventListener('click', () => {
         document.getElementById('shopping-card-modal').classList.add('hidden');
       });
@@ -2103,7 +2301,7 @@
     }
 
     // =========================================================================
-    // 14. 應用程式啟動
+    // 13. 應用程式啟動
     // =========================================================================
     (function init() {
       try {
@@ -2113,8 +2311,6 @@
         if (savedPrefs.source) state.prefs.source = savedPrefs.source;
       } catch (e) {}
 
-      document.getElementById('global-source').value = state.prefs.source;
-      document.getElementById('dict-filter-source').value = state.prefs.source;
       document.getElementById('global-undertone').value = state.prefs.undertone;
       document.getElementById('global-season').value = state.prefs.season;
 

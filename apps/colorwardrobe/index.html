@@ -159,18 +159,25 @@
       </div>
     </div>
 
-    <!-- 若自動 fetch 失敗時顯示的手動匯入橫幅 -->
+    <!-- 若自動掃描目錄受限時顯示的手動掃描橫幅 -->
     <div id="json-import-banner" class="hidden bg-amber-50 border-t border-amber-200 px-4 py-2.5">
       <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-amber-900">
         <div class="flex items-center gap-2">
-          <i data-lucide="alert-circle" class="w-4 h-4 text-amber-600 shrink-0"></i>
-          <span>偵測到本地直接開啟（CORS 限制），目前已載入精選預覽色票。請手動匯入 <code class="font-mono bg-amber-100 px-1 rounded">color_combinations_unified-v2.json</code> 以解鎖完整資料庫（將自動快取至本機）。</span>
+          <i data-lucide="folder-search" class="w-4 h-4 text-amber-600 shrink-0"></i>
+          <span>目前環境未開放目錄自動列表（例如本地 <code class="font-mono bg-amber-100 px-1 rounded">file://</code> 開啟），已載入預覽色票。請直接選取配色資料夾，系統將自動掃描並合併內含的所有 JSON 配色檔。</span>
         </div>
-        <label class="cursor-pointer inline-flex items-center gap-1.5 bg-amber-700 hover:bg-amber-800 text-white px-3 py-1.5 rounded-md font-medium transition shrink-0">
-          <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-          匯入配色資料庫 JSON
-          <input type="file" id="banner-json-input" accept=".json" class="hidden" />
-        </label>
+        <div class="flex items-center gap-2 shrink-0">
+          <label class="cursor-pointer inline-flex items-center gap-1.5 bg-amber-700 hover:bg-amber-800 text-white px-3 py-1.5 rounded-md font-medium transition">
+            <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
+            掃描資料夾內所有 JSON
+            <input type="file" id="banner-folder-input" webkitdirectory directory multiple class="hidden" />
+          </label>
+          <label class="cursor-pointer inline-flex items-center gap-1.5 bg-white border border-amber-300 hover:bg-amber-100 text-amber-900 px-3 py-1.5 rounded-md font-medium transition">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+            選取多個 JSON
+            <input type="file" id="banner-json-input" accept=".json" multiple class="hidden" />
+          </label>
+        </div>
       </div>
     </div>
   </header>
@@ -575,17 +582,22 @@
         <div id="settings-sources-summary" class="text-[11px] text-ink-muted bg-washi rounded-lg p-2.5 border border-warm-border space-y-1"></div>
         <div class="flex flex-wrap gap-2">
           <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-ink hover:bg-neutral-800 text-white text-xs font-medium transition">
+            <i data-lucide="folder-search" class="w-3.5 h-3.5"></i>
+            掃描資料夾內所有 JSON
+            <input type="file" id="modal-folder-input" webkitdirectory directory multiple class="hidden" />
+          </label>
+          <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-washi border border-warm-border hover:bg-warm-surface text-xs font-medium transition">
             <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
-            附加匯入新配色來源（合併）
-            <input type="file" id="modal-json-append-input" accept=".json" class="hidden" />
+            附加匯入 JSON（可多選）
+            <input type="file" id="modal-json-append-input" accept=".json" multiple class="hidden" />
           </label>
           <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-washi border border-warm-border hover:bg-warm-surface text-xs font-medium transition">
             <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-            替換整個 JSON 資料庫
-            <input type="file" id="modal-json-input" accept=".json" class="hidden" />
+            替換整個資料庫
+            <input type="file" id="modal-json-input" accept=".json" multiple class="hidden" />
           </label>
           <button id="btn-clear-json-cache" class="px-3 py-2 rounded-lg border border-warm-border text-xs text-ink-muted hover:text-red-700 hover:border-red-200 transition">
-            清除快取並重載
+            重新掃描目錄
           </button>
         </div>
       </div>
@@ -978,78 +990,164 @@
       renderAllViews();
     }
 
-    async function loadDataset() {
-      const candidates = [
-        './color_combinations_unified-v2.json',
-        './color_combinations_unified_complete.json',
-        './color_combinations_unified.json',
-        './color_combinations_348.json'
-      ];
-      for (const filename of candidates) {
+    function isValidPaletteArray(data) {
+      return Array.isArray(data) && data.length > 0 && Array.isArray(data[0]?.colors) && data[0].colors.length > 0;
+    }
+
+    function mergeComboLists(lists) {
+      const mergedMap = new Map();
+      for (const list of lists) {
+        if (!isValidPaletteArray(list)) continue;
+        for (let i = 0; i < list.length; i++) {
+          const norm = normalizeCombo(list[i], i);
+          mergedMap.set(`${norm.source}::${norm.id}`, norm);
+        }
+      }
+      return Array.from(mergedMap.values());
+    }
+
+    /** 動態掃描目前目錄內所有 .json 檔案（不寫死任何檔名）：支援伺服器目錄列表與 GitHub Pages API */
+    async function discoverJsonUrlsInDirectory() {
+      const urls = new Set();
+
+      // 策略 1：嘗試讀取目前目錄的 HTTP Directory Listing（如 python http.server / Nginx / Apache / Live Server）
+      if (location.protocol === 'http:' || location.protocol === 'https:') {
         try {
-          const res = await fetch(filename);
+          const res = await fetch('./');
           if (res.ok) {
-            const data = await res.json();
-            if (Array.isArray(data) && data.length >= 20) {
-              try { localStorage.setItem(STORAGE_KEYS.COMBOS_CACHE, JSON.stringify(data)); } catch (e) {}
-              setCombinationsData(data, true, '自動載入');
-              return;
+            const contentType = res.headers.get('content-type') || '';
+            const text = await res.text();
+            if (contentType.includes('text/html') || text.includes('<a ')) {
+              const doc = new DOMParser().parseFromString(text, 'text/html');
+              doc.querySelectorAll('a[href]').forEach(a => {
+                const href = a.getAttribute('href');
+                if (href && /\.json(\?.*)?$/i.test(href) && !href.startsWith('http') && !href.includes('..')) {
+                  urls.add(href);
+                }
+              });
             }
           }
         } catch (err) {}
+
+        // 策略 2：若部署於 GitHub Pages (*.github.io)，透過 GitHub Contents API 自動列出同目錄所有 .json 檔
+        if (urls.size === 0 && location.hostname.endsWith('.github.io')) {
+          try {
+            const owner = location.hostname.split('.')[0];
+            const pathParts = location.pathname.split('/').filter(Boolean);
+            // 判斷是 user.github.io/repo/... 還是 user.github.io/...
+            let repo = `${owner}.github.io`;
+            let dirParts = [...pathParts];
+            if (dirParts.length && dirParts[dirParts.length - 1].includes('.')) dirParts.pop();
+
+            // 先試 repo = pathParts[0]（Project Pages）
+            const apiCandidates = [];
+            if (pathParts.length > 0 && !pathParts[0].includes('.')) {
+              const subDir = dirParts.slice(1).join('/');
+              apiCandidates.push(`https://api.github.com/repos/${owner}/${pathParts[0]}/contents/${subDir}`);
+            }
+            apiCandidates.push(`https://api.github.com/repos/${owner}/${repo}/contents/${dirParts.join('/')}`);
+
+            for (const apiUrl of apiCandidates) {
+              const apiRes = await fetch(apiUrl);
+              if (!apiRes.ok) continue;
+              const items = await apiRes.json();
+              if (Array.isArray(items)) {
+                items.forEach(item => {
+                  if (item.type === 'file' && /\.json$/i.test(item.name)) {
+                    urls.add(`./${item.name}`);
+                  }
+                });
+                if (urls.size > 0) break;
+              }
+            }
+          } catch (err) {}
+        }
       }
 
+      return Array.from(urls);
+    }
+
+    async function loadDataset() {
+      // 1. 動態掃描同目錄內的所有 .json 檔案
+      const jsonUrls = await discoverJsonUrlsInDirectory();
+      if (jsonUrls.length > 0) {
+        const loadedLists = [];
+        let validFiles = 0;
+        await Promise.all(jsonUrls.map(async (url) => {
+          try {
+            const r = await fetch(url);
+            if (!r.ok) return;
+            const data = await r.json();
+            if (isValidPaletteArray(data)) {
+              loadedLists.push(data);
+              validFiles++;
+            }
+          } catch (e) {}
+        }));
+
+        const merged = mergeComboLists(loadedLists);
+        if (merged.length > 0) {
+          try { localStorage.setItem(STORAGE_KEYS.COMBOS_CACHE, JSON.stringify(merged)); } catch (e) {}
+          setCombinationsData(merged, true, `自動掃描 ${validFiles} 個 JSON`);
+          return;
+        }
+      }
+
+      // 2. 若目錄不可列出，改查本機快取
       try {
         const cached = localStorage.getItem(STORAGE_KEYS.COMBOS_CACHE);
         if (cached) {
           const parsed = JSON.parse(cached);
-          if (Array.isArray(parsed) && parsed.length >= 20) {
+          if (isValidPaletteArray(parsed)) {
             setCombinationsData(parsed, true, '本機快取');
             return;
           }
         }
       } catch (e) {}
 
+      // 3. 退回預覽模式並顯示「掃描資料夾」橫幅
       setCombinationsData(FALLBACK_COMBOS, false, '預覽模式');
     }
 
-    function handleJsonFileUpload(file, mode = 'replace') {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const incoming = JSON.parse(e.target.result);
-          if (!Array.isArray(incoming) || !incoming[0]?.colors?.length) {
-            showToast('JSON 格式不符，需為包含 colors 陣列的配色方案清單');
-            return;
-          }
-          let merged = incoming;
-          if (mode === 'append' && state.combinations.length) {
-            const existingMap = new Map(state.combinations.map(c => [`${c.source}::${c.id}`, c]));
-            let added = 0;
-            for (const item of incoming) {
-              const norm = normalizeCombo(item);
-              const k = `${norm.source}::${norm.id}`;
-              if (!existingMap.has(k)) added++;
-              existingMap.set(k, norm);
-            }
-            merged = Array.from(existingMap.values());
-            showToast(`已成功合併新來源！新增 ${added} 組，總計 ${merged.length} 組配色。`);
-          } else {
-            showToast(`已匯入 ${incoming.length} 組配色方案！`);
-          }
+    async function handleJsonFilesUpload(fileList, mode = 'replace') {
+      const files = Array.from(fileList || []).filter(f => /\.json$/i.test(f.name));
+      if (!files.length) {
+        showToast('未在選取範圍內找到任何 .json 檔案');
+        return;
+      }
 
-          try {
-            localStorage.setItem(STORAGE_KEYS.COMBOS_CACHE, JSON.stringify(merged));
-          } catch (storageErr) {
-            console.warn('localStorage 空間不足，僅載入至記憶體', storageErr);
+      const parsedLists = [];
+      let validFileCount = 0;
+
+      for (const file of files) {
+        try {
+          const text = await file.text();
+          const data = JSON.parse(text);
+          if (isValidPaletteArray(data)) {
+            parsedLists.push(data);
+            validFileCount++;
           }
-          setCombinationsData(merged, merged.length >= 20, mode === 'append' ? '多來源合併' : '手動匯入');
-        } catch (err) {
-          showToast('解析 JSON 失敗，請檢查檔案內容');
-        }
-      };
-      reader.readAsText(file);
+        } catch (e) {}
+      }
+
+      if (!parsedLists.length) {
+        showToast('找不到有效的配色方案 JSON（需包含 colors 陣列）');
+        return;
+      }
+
+      const listsToMerge = (mode === 'append' && state.combinations.length)
+        ? [state.combinations, ...parsedLists]
+        : parsedLists;
+
+      const merged = mergeComboLists(listsToMerge);
+      try {
+        localStorage.setItem(STORAGE_KEYS.COMBOS_CACHE, JSON.stringify(merged));
+      } catch (storageErr) {
+        console.warn('localStorage 空間不足，僅載入至記憶體', storageErr);
+      }
+
+      setCombinationsData(merged, true, `已掃描 ${validFileCount} 個 JSON`);
+      showToast(`已成功掃描並載入 ${validFileCount} 個 JSON 檔，共 ${merged.length} 組配色！`);
     }
 
     // =========================================================================
@@ -2231,10 +2329,12 @@
       });
       document.getElementById('btn-dict-load-more').addEventListener('click', () => { state.dictLimit += 48; renderDictionary(); });
 
-      // JSON 匯入（替換 / 附加合併）
-      document.getElementById('banner-json-input').addEventListener('change', (e) => handleJsonFileUpload(e.target.files[0], 'replace'));
-      document.getElementById('modal-json-input').addEventListener('change', (e) => handleJsonFileUpload(e.target.files[0], 'replace'));
-      document.getElementById('modal-json-append-input').addEventListener('change', (e) => handleJsonFileUpload(e.target.files[0], 'append'));
+      // 動態掃描資料夾與多檔 JSON 匯入
+      document.getElementById('banner-folder-input').addEventListener('change', (e) => handleJsonFilesUpload(e.target.files, 'replace'));
+      document.getElementById('banner-json-input').addEventListener('change', (e) => handleJsonFilesUpload(e.target.files, 'replace'));
+      document.getElementById('modal-folder-input').addEventListener('change', (e) => handleJsonFilesUpload(e.target.files, 'replace'));
+      document.getElementById('modal-json-input').addEventListener('change', (e) => handleJsonFilesUpload(e.target.files, 'replace'));
+      document.getElementById('modal-json-append-input').addEventListener('change', (e) => handleJsonFilesUpload(e.target.files, 'append'));
 
       // 設定彈窗
       document.getElementById('btn-open-settings').addEventListener('click', () => {

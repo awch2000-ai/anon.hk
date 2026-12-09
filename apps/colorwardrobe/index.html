@@ -1179,17 +1179,57 @@
       renderAllViews();
     }
 
-    function isValidPaletteArray(data) {
+    function isSwatchArray(data) {
+      return Array.isArray(data) && data.length > 0 && typeof data[0]?.hex === 'string' && !Array.isArray(data[0]?.colors) && !Array.isArray(data[0]?.swatch_ids);
+    }
+
+    function isNormalizedComboArray(data) {
+      return Array.isArray(data) && data.length > 0 && Array.isArray(data[0]?.swatch_ids) && data[0].swatch_ids.length > 0;
+    }
+
+    function isEmbeddedComboArray(data) {
       return Array.isArray(data) && data.length > 0 && Array.isArray(data[0]?.colors) && data[0].colors.length > 0;
     }
 
-    function mergeComboLists(lists) {
+    function isValidPaletteArray(data) {
+      return isEmbeddedComboArray(data) || isNormalizedComboArray(data);
+    }
+
+    /** 將分離式 swatches.json + combinations.json 與傳統內嵌式 JSON 統一展開合併 */
+    function resolveAndMergeDatasets(rawDatasets) {
+      const swatchDict = new Map();
+
+      // 1. 先收集所有獨立色票檔（swatches.json）
+      for (const data of rawDatasets) {
+        if (!isSwatchArray(data)) continue;
+        for (const sw of data) {
+          const rgb = sw.rgb || (sw.hex ? hexToRgb(sw.hex) : { r: 128, g: 128, b: 128 });
+          const lab = sw.lab || rgbToLab(rgb.r, rgb.g, rgb.b);
+          const normSw = { ...sw, rgb, lab };
+          if (sw.id) swatchDict.set(String(sw.id), normSw);
+          if (sw.source && sw.swatch_id) swatchDict.set(`${sw.source}:${sw.swatch_id}`, normSw);
+          if (sw.swatch_id && !swatchDict.has(String(sw.swatch_id))) swatchDict.set(String(sw.swatch_id), normSw);
+        }
+      }
+
+      // 2. 合併所有配色方案（支援 swatch_ids 外鍵關聯與傳統 colors 內嵌格式）
       const mergedMap = new Map();
-      for (const list of lists) {
-        if (!isValidPaletteArray(list)) continue;
-        for (let i = 0; i < list.length; i++) {
-          const norm = normalizeCombo(list[i], i);
-          mergedMap.set(`${norm.source}::${norm.id}`, norm);
+      for (const data of rawDatasets) {
+        if (isEmbeddedComboArray(data)) {
+          for (let i = 0; i < data.length; i++) {
+            const norm = normalizeCombo(data[i], i);
+            mergedMap.set(`${norm.source}::${norm.id}`, norm);
+          }
+        } else if (isNormalizedComboArray(data)) {
+          for (let i = 0; i < data.length; i++) {
+            const item = data[i];
+            const resolvedColors = item.swatch_ids
+              .map(sid => swatchDict.get(String(sid)) || swatchDict.get(`${item.source}:${sid}`))
+              .filter(Boolean);
+            if (!resolvedColors.length) continue;
+            const norm = normalizeCombo({ ...item, colors: resolvedColors }, i);
+            mergedMap.set(`${norm.source}::${norm.id}`, norm);
+          }
         }
       }
       return Array.from(mergedMap.values());
@@ -1260,24 +1300,24 @@
     }
 
     async function loadDataset() {
-      // 1. 動態掃描同目錄內的所有 .json 檔案
+      // 1. 動態掃描同目錄內的所有 .json 檔案（自動識別色票檔與配色檔並關聯）
       const jsonUrls = await discoverJsonUrlsInDirectory();
       if (jsonUrls.length > 0) {
-        const loadedLists = [];
+        const rawDatasets = [];
         let validFiles = 0;
         await Promise.all(jsonUrls.map(async (url) => {
           try {
             const r = await fetch(url);
             if (!r.ok) return;
             const data = await r.json();
-            if (isValidPaletteArray(data)) {
-              loadedLists.push(data);
+            if (isSwatchArray(data) || isValidPaletteArray(data)) {
+              rawDatasets.push(data);
               validFiles++;
             }
           } catch (e) {}
         }));
 
-        const merged = mergeComboLists(loadedLists);
+        const merged = resolveAndMergeDatasets(rawDatasets);
         if (merged.length > 0) {
           try { localStorage.setItem(STORAGE_KEYS.COMBOS_CACHE, JSON.stringify(merged)); } catch (e) {}
           setCombinationsData(merged, true, `自動掃描 ${validFiles} 個 JSON`);
@@ -1308,30 +1348,34 @@
         return;
       }
 
-      const parsedLists = [];
+      const rawDatasets = [];
       let validFileCount = 0;
 
       for (const file of files) {
         try {
           const text = await file.text();
           const data = JSON.parse(text);
-          if (isValidPaletteArray(data)) {
-            parsedLists.push(data);
+          if (isSwatchArray(data) || isValidPaletteArray(data)) {
+            rawDatasets.push(data);
             validFileCount++;
           }
         } catch (e) {}
       }
 
-      if (!parsedLists.length) {
-        showToast('找不到有效的配色方案 JSON（需包含 colors 陣列）');
+      if (!rawDatasets.length) {
+        showToast('找不到有效的色票或配色 JSON');
         return;
       }
 
-      const listsToMerge = (mode === 'append' && state.combinations.length)
-        ? [state.combinations, ...parsedLists]
-        : parsedLists;
+      const datasetsToMerge = (mode === 'append' && state.combinations.length)
+        ? [state.combinations, state.swatches, ...rawDatasets]
+        : rawDatasets;
 
-      const merged = mergeComboLists(listsToMerge);
+      const merged = resolveAndMergeDatasets(datasetsToMerge);
+      if (!merged.length) {
+        showToast('已讀取色票檔，請同時選取對應的配色方案 JSON（combinations.json）');
+        return;
+      }
       try {
         localStorage.setItem(STORAGE_KEYS.COMBOS_CACHE, JSON.stringify(merged));
       } catch (storageErr) {

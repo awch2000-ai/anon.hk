@@ -1,0 +1,9 @@
+{
+  "install": "sed -i '/case \\$- in/,/esac/d' ~/.bashrc 2>/dev/null || true; if ! command -v serve >/dev/null 2>&1 || ! command -v htmlhint >/dev/null 2>&1; then npm install -g --no-fund --no-audit serve htmlhint; fi; NPM_BIN=\"$(npm config get prefix)/bin\"; LINE=\"export PATH=\\\"$NPM_BIN:\\$PATH\\\"\"; grep -qxF \"$LINE\" ~/.bashrc 2>/dev/null || printf '%s\\n' \"$LINE\" >> ~/.bashrc; export PATH=\"$NPM_BIN:$PATH\"; find . -not -path '*/.git*' -name '*.json' -exec jq empty {} +; node --check ./apps/colorwardrobe/sw.js; htmlhint --rules doctype-first,tag-pair,id-unique index.html apps/*/index.html",
+  "terminals": [
+    {
+      "name": "Static Preview Server",
+      "command": "serve -l 8000 ."
+    }
+  ]
+}

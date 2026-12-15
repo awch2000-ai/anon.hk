@@ -4,1104 +4,691 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ANON HONG KONG — 官方旗艦店</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', '"Noto Serif JP"', '"Noto Serif TC"', 'Georgia', 'serif'],
-            sans: ['"Noto Sans TC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
-          },
-          colors: {
-            ivory: '#FAF9F6',
-            ink: '#111111',
-            anonpink: '#FF8899',
-            vault: '#0B1120',
-            vaultcard: '#162032'
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    html { scroll-behavior: smooth; }
-    .tracking-editorial { letter-spacing: 0.2em; }
-    .garment-card:hover .garment-media { transform: scale(1.04); }
-    .no-select { user-select: none; -webkit-user-select: none; }
-  </style>
+  <meta
+    name="description"
+    content="ANON HONG KONG 官方網上旗艦店 — AW26「迷失維港」膠囊服飾系列。結合倫敦剪裁、東京 Livehouse 街頭輪廓與維多利亞港夜色。"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23161412'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='600' fill='%23FAF8F4'%3EA%3C/text%3E%3Ccircle cx='50' cy='14' r='4' fill='%23F98A9B'/%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="./index.css" />
 </head>
-<body class="bg-ivory text-ink font-sans antialiased selection:bg-anonpink/40">
+<body data-layer="storefront">
+  <!-- Subtle tactile grain -->
+  <div class="grain-overlay" aria-hidden="true"></div>
 
-  <!-- ==================== 公開前台：ANON HONG KONG ==================== -->
-  <div id="storefront">
-    <!-- 頂部公告欄 -->
-    <div class="bg-ink text-ivory text-[11px] tracking-editorial text-center py-2.5 px-4">
-      AW26「迷失維港」系列 — 倫敦、東京及香港地區免運費
+  <!-- Theatrical Velvet Curtain Transition Veil -->
+  <div id="curtainVeil" class="curtain-veil" aria-hidden="true">
+    <div class="curtain-panel curtain-panel--left"></div>
+    <div class="curtain-panel curtain-panel--right"></div>
+    <div class="curtain-crest">
+      <p id="curtainEpigraph" class="curtain-crest-epigraph">ALEA JACTA EST</p>
+      <p id="curtainTitle" class="curtain-crest-title">ようこそ。Ave Mujica の世界へ</p>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       LAYER 1 (FRONT): ANON HONG KONG — PARODY CLOTHING FLAGSHIP
+       ======================================================================== -->
+  <div id="storefrontLayer" class="site-layer">
+    <div class="ahk-topbar">
+      AW26「迷失維港」編號膠囊系列 — 倫敦 · 東京 · 香港工作室免運費直送
     </div>
 
-    <!-- 導覽列 -->
-    <header class="sticky top-0 z-30 bg-ivory/90 backdrop-blur-md border-b border-black/10">
-      <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
-        <nav class="hidden sm:flex items-center gap-7 text-xs tracking-editorial">
-          <a href="#collection" class="hover:text-anonpink transition">系列單品</a>
-          <a href="#manifesto" class="hover:text-anonpink transition">品牌理念</a>
+    <header class="ahk-header">
+      <div class="ahk-container ahk-header-inner">
+        <nav class="ahk-nav ahk-nav--left" aria-label="旗艦店導覽">
+          <a href="#collection" id="navCollectionLink" class="ahk-nav-link">系列單品</a>
+          <a href="#manifesto" id="navManifestoLink" class="ahk-nav-link">品牌理念</a>
         </nav>
 
-        <a href="#" class="text-center mx-auto sm:mx-0">
-          <span class="font-serif text-2xl sm:text-3xl font-semibold tracking-[0.18em] block leading-none">ANON HONG KONG</span>
-          <span class="text-[10px] tracking-[0.32em] text-black/50 block mt-1">倫敦 · 東京 · 香港</span>
+        <a href="#storefrontLayer" id="ahkBrandHomeLink" class="ahk-brand">
+          <span class="ahk-brand-wordmark">ANON HONG KONG</span>
+          <span class="ahk-brand-cities">London · Tokyo · Hong Kong</span>
         </a>
 
-        <div class="hidden sm:flex items-center gap-6 text-xs tracking-editorial">
-          <button onclick="showStoreToast('私人陳列室預約名額已滿，敬請留意下季通知。')" class="hover:text-anonpink transition">銷售點</button>
-          <button onclick="showStoreToast('你的購物袋目前為空。')" class="hover:text-anonpink transition">購物袋 (0)</button>
+        <div class="ahk-nav ahk-nav--right">
+          <button type="button" id="showroomNavBtn" class="ahk-nav-link">私人陳列室</button>
+          <button type="button" id="waitlistNavBtn" class="ahk-nav-link">
+            候補清單 (<span id="waitlistCount">0</span>)
+          </button>
         </div>
       </div>
     </header>
 
-    <!-- 主視覺 Hero -->
-    <section class="relative overflow-hidden border-b border-black/10">
-      <div class="max-w-6xl mx-auto px-5 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-7 space-y-6">
-          <p class="text-xs tracking-editorial text-anonpink font-medium">第二季 · 假面與微雨</p>
-          <h1 class="font-serif text-4xl sm:text-6xl leading-[1.15] font-semibold">
-            迷途而不止步，<br />
-            <span class="text-black/70">喧囂而不褪色。</span>
-          </h1>
-          <p class="text-sm text-black/65 max-w-md leading-relaxed">
-            將東京街頭剪裁重新演繹於潮濕嘅維多利亞港夜色之中。為即興嘅繞道、舞台射燈，以及毫不掩飾嘅主角氣場而生。
-          </p>
-          <div class="flex flex-wrap items-center gap-4 pt-2">
-            <a href="#collection" class="px-7 py-3.5 bg-ink text-ivory text-xs tracking-editorial hover:bg-anonpink hover:text-ink transition">
-              探索 AW26 系列
-            </a>
-            <button onclick="showStoreToast('已將你加入 AW26 私人候補名單。')" class="px-7 py-3.5 border border-ink text-xs tracking-editorial hover:bg-ink hover:text-ivory transition">
-              加入候補名單
-            </button>
-          </div>
-        </div>
+    <main>
+      <!-- Split Editorial Hero -->
+      <section class="ahk-hero">
+        <div class="ahk-container ahk-hero-grid">
+          <div>
+            <div class="ahk-eyebrow">
+              <span class="ahk-eyebrow-rule" aria-hidden="true"></span>
+              <span>Season 02 · 假面與微雨</span>
+            </div>
 
-        <!-- 主視覺圖片佔位（放好 assets/lookbook/hero.png 後自動顯示） -->
-        <div class="lg:col-span-5">
-          <div class="aspect-[4/5] bg-ink text-ivory relative overflow-hidden border border-black/10">
-            <img
-              src="./assets/lookbook/hero.png"
-              alt="ANON HONG KONG AW26 Look 01"
-              class="w-full h-full object-cover absolute inset-0 z-10"
-              onerror="this.style.display='none'"
-            />
-            <!-- Fallback Placeholder -->
-            <div class="w-full h-full p-8 flex flex-col justify-between relative">
-              <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-anonpink/25 blur-2xl"></div>
-              <div class="flex justify-between items-start text-[10px] tracking-editorial text-white/60">
-                <span>LOOK 01 / 06</span>
-                <span>HKG — 22.3193° N</span>
+            <h1 class="ahk-hero-title">
+              迷途而不止步，<br />
+              <span class="ahk-hero-title-sub">喧囂而不褪色。</span>
+            </h1>
+
+            <p class="ahk-hero-lead">
+              將東京下北澤與池袋 Livehouse 嘅寬鬆街頭剪裁，重新演繹於潮濕嘅維多利亞港夜色之中。為即興嘅繞道、舞台射燈，以及毫不掩飾嘅主角氣場而生。
+            </p>
+
+            <div class="ahk-cta-row">
+              <a href="#collection" id="heroExploreBtn" class="ahk-btn ahk-btn--primary">
+                探索 AW26 系列
+              </a>
+              <button type="button" id="heroWaitlistBtn" class="ahk-btn ahk-btn--outline">
+                登記私人預覽
+              </button>
+            </div>
+
+            <div class="ahk-specs-strip">
+              <div>
+                <span class="ahk-spec-label">Capsule Edition</span>
+                <span class="ahk-spec-value">AW26 編號 01 — 06</span>
               </div>
-              <div class="my-auto text-center space-y-3">
-                <div class="inline-block border border-anonpink/70 px-4 py-1 text-[10px] tracking-[0.28em] text-anonpink">
-                  主視覺預留位
-                </div>
-                <p class="font-serif text-4xl sm:text-5xl tracking-[0.14em] leading-tight">
-                  ANON<br/>HONG KONG
-                </p>
-                <p class="text-[11px] font-mono text-white/45">assets/lookbook/hero.png</p>
+              <div>
+                <span class="ahk-spec-label">Signature Weight</span>
+                <span class="ahk-spec-value">340 – 520 GSM 重磅棉</span>
               </div>
-              <div class="flex justify-between items-end text-[10px] tracking-editorial text-white/50 border-t border-white/15 pt-4">
-                <span>100% 重磅純棉 · 340GSM</span>
-                <span class="text-anonpink">典藏限定</span>
+              <div>
+                <span class="ahk-spec-label">Atelier Coordinates</span>
+                <span class="ahk-spec-value">22.2819° N, 114.1581° E</span>
               </div>
             </div>
           </div>
+
+          <figure class="ahk-hero-figure">
+            <div class="ahk-hero-media">
+              <img
+                src="./assets/lookbook/hero.png"
+                alt="ANON HONG KONG AW26 主視覺造型 — 維多利亞港夜色"
+              />
+            </div>
+            <figcaption class="ahk-hero-caption">
+              <span>LOOK 01 // VICTORIA HARBOUR</span>
+              <span>CHIHAYA CUT · AW26</span>
+            </figcaption>
+          </figure>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 單品展示區 -->
-    <section id="collection" class="max-w-6xl mx-auto px-5 py-20">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
-        <div>
-          <p class="text-[11px] tracking-editorial text-black/45 mb-2">膠囊系列發售</p>
-          <h2 class="font-serif text-3xl sm:text-4xl font-semibold">精選單品</h2>
+      <!-- Capsule Collection -->
+      <section id="collection" class="ahk-collection">
+        <div class="ahk-container">
+          <div class="ahk-section-head">
+            <div>
+              <p class="ahk-section-kicker">Numbered Archive Release</p>
+              <h2 class="ahk-section-title">AW26 精選單品</h2>
+            </div>
+
+            <div class="ahk-filter-bar" role="tablist" aria-label="單品分類篩選">
+              <button type="button" id="filterAllBtn" data-ahk-filter="all" class="ahk-filter-btn is-active">全部單品</button>
+              <button type="button" id="filterTopsBtn" data-ahk-filter="tops" class="ahk-filter-btn">上衣及針織</button>
+              <button type="button" id="filterOuterwearBtn" data-ahk-filter="outerwear" class="ahk-filter-btn">外套</button>
+              <button type="button" id="filterAccessoriesBtn" data-ahk-filter="accessories" class="ahk-filter-btn">配飾及袋款</button>
+            </div>
+          </div>
+
+          <div id="productGrid" class="ahk-product-grid"></div>
         </div>
-        <p class="text-xs text-black/50 tracking-wider">全系列均採極少量編號生產，售完即止</p>
-      </div>
+      </section>
 
-      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-12"></div>
-    </section>
+      <!-- Atelier Manifesto -->
+      <section id="manifesto" class="ahk-manifesto">
+        <div class="ahk-container">
+          <div class="ahk-manifesto-quote-wrap">
+            <p class="ahk-manifesto-kicker">House Manifesto · 品牌理念</p>
+            <blockquote class="ahk-manifesto-quote">
+              「迷子でもいい、迷子でも進め。」
+            </blockquote>
+            <p class="ahk-manifesto-copy">
+              作為獨立工作室企劃，ANON HONG KONG 拒絕追逐季度快時尚。我哋將倫敦雨季嘅乾濕褸結構、東京地下樂團嘅寬身層次，以及香港海港嘅夜間光影縫入每一件單品之中。全系列極少量獨立編號製作，售完絕不常規補貨。
+            </p>
+          </div>
 
-    <!-- 品牌宣言 -->
-    <section id="manifesto" class="bg-ink text-ivory py-24 px-5">
-      <div class="max-w-3xl mx-auto text-center space-y-6">
-        <p class="text-[11px] tracking-[0.3em] text-anonpink">品牌理念</p>
-        <blockquote class="font-serif text-2xl sm:text-4xl leading-relaxed">
-          「迷子でもいい、迷子でも進め。」
-        </blockquote>
-        <p class="text-xs text-white/60 tracking-wide leading-relaxed max-w-xl mx-auto">
-          作為獨立工作室品牌，ANON HONG KONG 將 Livehouse 嘅寬鬆街頭輪廓與內斂剪裁結合。每一件單品均附獨立編號，極少補貨。
-        </p>
-      </div>
-    </section>
+          <div class="ahk-pillars">
+            <div>
+              <span class="ahk-pillar-num">01 // SILHOUETTE</span>
+              <h3 class="ahk-pillar-title">第二主音剪裁哲學</h3>
+              <p class="ahk-pillar-desc">
+                落肩而不鬆垮、搶眼而不喧賓奪主。無論企喺舞台側面定係中環街頭，都能自然成為視線焦點。
+              </p>
+            </div>
+            <div>
+              <span class="ahk-pillar-num">02 // TEXTILE</span>
+              <h3 class="ahk-pillar-title">高克重防潮面料</h3>
+              <p class="ahk-pillar-desc">
+                針對維港春季回南天與倫敦驟雨研發，採用高密雙股紗線與預縮水洗工藝，歷經百場演出依然挺括。
+              </p>
+            </div>
+            <div>
+              <span class="ahk-pillar-num">03 // SUB ROSA</span>
+              <h3 class="ahk-pillar-title">暗夜假面特別企劃</h3>
+              <p class="ahk-pillar-desc">
+                每季均藏有一件與秘密古典劇場聯乘嘅限量信物（AW26 編號 AHK-04），僅供知曉暗號嘅觀演者揭開。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
 
-    <!-- 頁尾（隱藏入口：連續點擊版權文字 3 下） -->
-    <footer class="border-t border-black/10 py-12 px-5 bg-ivory">
-      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-[11px] tracking-editorial text-black/50">
-        <div class="flex items-center gap-6">
-          <button onclick="showStoreToast('Instagram：@anon.hongkong（不公開帳號）')" class="hover:text-ink transition">Instagram</button>
-          <button onclick="showStoreToast('媒體查詢：studio@anon.hk')" class="hover:text-ink transition">媒體查詢</button>
-          <button onclick="showStoreToast('由香港工作室直送全球。')" class="hover:text-ink transition">運送政策</button>
+    <footer class="ahk-footer">
+      <div class="ahk-container ahk-footer-inner">
+        <div class="ahk-footer-links">
+          <button type="button" id="footerIgBtn" class="ahk-footer-link">Instagram</button>
+          <button type="button" id="footerPressBtn" class="ahk-footer-link">媒體查詢</button>
+          <button type="button" id="footerShippingBtn" class="ahk-footer-link">全球配送</button>
         </div>
 
-        <p id="secretTrigger" class="no-select cursor-default hover:text-black/70 transition">
-          &copy; 2026 ANON HONG KONG
-        </p>
+        <div class="ahk-footer-right">
+          <button
+            type="button"
+            id="lunarEasterEggBtn"
+            class="ahk-lunar-seal"
+            title="Lacus Oblivionis"
+            aria-label="Lacus Oblivionis"
+          >☾</button>
+          <p id="secretTrigger" class="ahk-copyright no-select">&copy; 2026 ANON HONG KONG</p>
+        </div>
       </div>
     </footer>
 
-    <!-- 提示 Toast -->
-    <div id="storeToast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 hidden bg-ink text-ivory text-xs tracking-wider px-5 py-3 shadow-xl border border-white/15"></div>
+    <!-- Garment Quick-View / Archive Drawer Modal -->
+    <div id="garmentModal" class="ahk-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="garmentModalTitle">
+      <div class="ahk-garment-dialog">
+        <div class="ahk-garment-dialog-media">
+          <img id="garmentModalImg" src="./assets/lookbook/ahk-01.png" alt="" />
+        </div>
+        <div class="ahk-garment-dialog-body">
+          <div>
+            <div class="ahk-garment-dialog-top">
+              <div>
+                <p id="garmentModalCode" class="ahk-section-kicker">AHK-01</p>
+                <h3 id="garmentModalTitle" class="ahk-section-title" style="font-size:1.65rem;">單品名稱</h3>
+                <p id="garmentModalPrice" style="font-family:var(--font-mono);font-size:0.82rem;color:var(--ahk-pink-deep);margin:0.4rem 0 0;"></p>
+              </div>
+              <button type="button" id="closeGarmentModalBtn" class="ahk-close-btn" aria-label="關閉視窗">&times;</button>
+            </div>
+
+            <p id="garmentModalNotes" class="ahk-garment-notes"></p>
+
+            <div class="ahk-garment-spec-list">
+              <div class="ahk-garment-spec-item">
+                <span class="ahk-garment-spec-key">面料規格</span>
+                <span id="garmentSpecFabric"></span>
+              </div>
+              <div class="ahk-garment-spec-item">
+                <span class="ahk-garment-spec-key">版型細節</span>
+                <span id="garmentSpecFit"></span>
+              </div>
+              <div class="ahk-garment-spec-item">
+                <span class="ahk-garment-spec-key">產地編號</span>
+                <span id="garmentSpecOrigin"></span>
+              </div>
+            </div>
+
+            <!-- In-World Secret Masquerade Invitation (Shown only on AHK-04) -->
+            <div id="garmentMasqueradeInvite" class="ahk-masquerade-invite is-hidden">
+              <p class="ahk-masquerade-invite-epigraph">Sub Rosa · 內襯暗紋銘文</p>
+              <p class="ahk-masquerade-invite-text">
+                絲巾邊緣以暗紅絲線繡有「Alea jacta est — 今宵於忘卻之湖畔舉行假面舞會」。
+              </p>
+              <button type="button" id="unveilMasqueradeBtn" class="ahk-masquerade-enter-btn">
+                揭開假面 · Enter Ave Mujica
+              </button>
+            </div>
+          </div>
+
+          <button type="button" id="garmentWaitlistBtn" class="ahk-btn ahk-btn--primary" style="width:100%;">
+            加入私人候補名單
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <!-- ==================== 密碼解鎖視窗 ==================== -->
-  <div id="authModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-ivory text-ink border border-black/15 w-full max-w-sm p-7 shadow-2xl space-y-5">
-      <div class="flex items-start justify-between">
-        <div>
-          <p class="text-[10px] tracking-[0.28em] text-anonpink font-semibold">私人陳列室</p>
-          <h3 class="font-serif text-2xl mt-1 font-semibold">貴賓通行驗證</h3>
+  <!-- ========================================================================
+       LAYER 2 (HIDDEN MIDDLE): AVE MUJICA — MASQUERADE FAN ARCHIVE
+       ======================================================================== -->
+  <div id="mujicaLayer" class="site-layer mujica-layer is-hidden" data-lighting="crimson">
+    <div class="mujica-ambient-glow" aria-hidden="true"></div>
+
+    <header class="mujica-header">
+      <div class="mujica-container mujica-header-inner">
+        <button type="button" id="mujicaHeaderCrestBtn" class="mujica-brand" title="Sanctum Oblivionis">
+          <svg class="mujica-gear-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="12" cy="12" r="3.5" />
+            <circle cx="12" cy="12" r="7.5" stroke-dasharray="3 2" />
+            <path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M19.4 4.6l-2.1 2.1M6.7 17.3l-2.1 2.1" />
+          </svg>
+          <span style="text-align:left;">
+            <span class="mujica-brand-title">AVE MUJICA</span>
+            <span class="mujica-brand-sub">Masquerade Archive · The Die Is Cast</span>
+          </span>
+        </button>
+
+        <nav class="mujica-nav" aria-label="Ave Mujica 導覽">
+          <a href="#mujicaStageSection" id="mujicaNavStage" class="mujica-nav-link">序幕 · Stage</a>
+          <a href="#mujicaMembersSection" id="mujicaNavMembers" class="mujica-nav-link">五騎士 · Persona</a>
+          <a href="#mujicaDiscoSection" id="mujicaNavDisco" class="mujica-nav-link">樂章 · Discography</a>
+          <a href="#mujicaActsSection" id="mujicaNavActs" class="mujica-nav-link">劇目 · Acts</a>
+        </nav>
+
+        <div class="mujica-header-actions">
+          <button type="button" id="lightingModeBtn" class="mujica-utility-btn">
+            舞台燈光：緋紅月蝕
+          </button>
+          <button type="button" id="returnToStoreBtn" class="mujica-utility-btn">
+            退回表象 ↗
+          </button>
         </div>
-        <button id="closeAuthBtn" class="text-black/40 hover:text-ink text-xl leading-none">&times;</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Gothic Theater Stage Hero -->
+      <section id="mujicaStageSection" class="mujica-hero">
+        <div class="mujica-container">
+          <div class="mujica-stage-frame">
+            <div class="mujica-stage-img-wrap">
+              <img
+                src="./assets/mujica/masquerade-stage.jpg"
+                alt="Ave Mujica 哥德假面劇場舞台與緋紅玫瑰窗"
+                class="mujica-stage-img"
+              />
+              <div class="mujica-stage-vignette" aria-hidden="true"></div>
+              <div class="mujica-stage-overlay">
+                <p class="mujica-epigraph">Symphonic Gothic Masquerade · Twilight Paradise</p>
+                <h2 class="mujica-hero-heading">ようこそ。Ave Mujica の世界へ</h2>
+                <p class="mujica-hero-sub">
+                  喺血色新月與發條齒輪轉動嘅大聖堂深處，五具被賦予靈魂嘅人偶披上假面，以七弦重金屬與管風琴交響奏響短暫而永恆嘅黃昏狂想曲。
+                </p>
+              </div>
+            </div>
+
+            <div class="mujica-dialogue-bar">
+              <div class="mujica-dialogue-content">
+                <span id="dialogueSpeaker" class="mujica-dialogue-speaker"></span>
+                <p id="dialogueJp" class="mujica-dialogue-jp"></p>
+                <p id="dialogueZh" class="mujica-dialogue-zh"></p>
+              </div>
+              <button type="button" id="nextDialogueBtn" class="mujica-dialogue-btn">
+                下一幕台詞 ▸
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Member Dossier with Masked Persona vs Unmasked Truth Toggle -->
+      <section id="mujicaMembersSection" class="mujica-section">
+        <div class="mujica-container">
+          <div class="mujica-section-header">
+            <div>
+              <p class="mujica-epigraph" style="margin-bottom:0.2rem;">Lunar Maria Dramatis Personae</p>
+              <h2 class="mujica-section-title">五騎士月海檔案</h2>
+            </div>
+
+            <div class="mujica-mask-switch" role="group" aria-label="假面與素顏切換">
+              <button type="button" id="maskModeMaskedBtn" class="mujica-mask-option is-active">
+                假面姿態 · Masked
+              </button>
+              <button type="button" id="maskModeUnmaskedBtn" class="mujica-mask-option">
+                素顏真身 · Unmasked
+              </button>
+            </div>
+          </div>
+
+          <div class="mujica-knights-layout">
+            <div id="mujicaRoster" class="mujica-roster" role="tablist" aria-label="成員名單"></div>
+
+            <article id="mujicaDossierCard" class="mujica-dossier-card">
+              <div>
+                <div class="mujica-dossier-top">
+                  <div>
+                    <p id="dossierMare" class="mujica-dossier-mare"></p>
+                    <h3 id="dossierTitle" class="mujica-dossier-name"></h3>
+                  </div>
+                  <span id="dossierInstrument" class="mujica-dossier-role-tag"></span>
+                </div>
+
+                <div style="padding-top:1.35rem;">
+                  <blockquote id="dossierQuote" class="mujica-dossier-quote"></blockquote>
+                  <p id="dossierDesc" class="mujica-dossier-desc"></p>
+                </div>
+              </div>
+
+              <div class="mujica-dossier-meta-grid">
+                <div>
+                  <span class="mujica-meta-key">當前身份</span>
+                  <span id="dossierMetaIdentity" class="mujica-meta-val"></span>
+                </div>
+                <div>
+                  <span class="mujica-meta-key">拉丁月海語源</span>
+                  <span id="dossierMetaEtymology" class="mujica-meta-val"></span>
+                </div>
+                <div>
+                  <span class="mujica-meta-key">演繹聲優 / 樂手</span>
+                  <span id="dossierMetaCast" class="mujica-meta-val"></span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Discography & Liner Notes Archive -->
+      <section id="mujicaDiscoSection" class="mujica-section">
+        <div class="mujica-container">
+          <div class="mujica-section-header">
+            <div>
+              <p class="mujica-epigraph" style="margin-bottom:0.2rem;">Opus &amp; Symphonic Recordings</p>
+              <h2 class="mujica-section-title">黑膠樂章典藏（2023 — 2026）</h2>
+            </div>
+          </div>
+
+          <div class="mujica-disco-layout">
+            <div id="mujicaReleaseList" class="mujica-release-list"></div>
+
+            <div class="mujica-record-panel">
+              <div class="mujica-record-head">
+                <div class="mujica-vinyl-disc" aria-hidden="true"></div>
+                <div>
+                  <span id="recordType" class="mujica-release-type"></span>
+                  <h3 id="recordTitle" class="mujica-section-title" style="font-size:1.6rem;margin-top:0.15rem;"></h3>
+                </div>
+              </div>
+              <p id="recordNote" class="mujica-record-note"></p>
+              <ol id="recordTracklist" class="mujica-tracklist"></ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Theatrical Act Chronicle -->
+      <section id="mujicaActsSection" class="mujica-section">
+        <div class="mujica-container">
+          <div class="mujica-section-header">
+            <div>
+              <p class="mujica-epigraph" style="margin-bottom:0.2rem;">Theatrical Playbill · BanG Dream! Ave Mujica</p>
+              <h2 class="mujica-section-title">四幕悲喜歌劇紀事</h2>
+            </div>
+          </div>
+
+          <div id="mujicaActsGrid" class="mujica-acts-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Hidden Trigger to Layer 3 (Triple-tap Sanctum Crest) -->
+    <footer class="mujica-footer">
+      <div class="mujica-container">
+        <button
+          type="button"
+          id="sanctumSealTrigger"
+          class="mujica-sanctum-seal no-select"
+          title="Omnia sub clave"
+        >
+          <span class="mujica-sanctum-crest" aria-hidden="true">⚙</span>
+          <span class="mujica-sanctum-motto">Omnia Sub Clave · Sanctum Oblivionis</span>
+        </button>
+        <p class="mujica-footer-note">
+          Unofficial Fan Tribute Hidden Inside anon.hk · BanG Dream! Ave Mujica
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================================================
+       LAYER 3 (BACK): PERSONAL WEBAPP TOOLBOX & SITE STUDIO
+       ======================================================================== -->
+  <div id="vaultLayer" class="site-layer vault-layer is-hidden">
+    <header class="vault-header">
+      <div class="vault-container vault-header-inner">
+        <div class="vault-brand">
+          <div class="vault-brand-mark" aria-hidden="true">HK</div>
+          <div>
+            <h2 class="vault-brand-title">anon.hk 私人工具箱</h2>
+            <p id="vaultCountLabel" class="vault-brand-sub">Personal Webapp Toolbox</p>
+          </div>
+        </div>
+
+        <div class="vault-actions">
+          <button type="button" id="jumpToMujicaBtn" class="vault-btn" title="切換至 Ave Mujica 裏站">
+            <span>🎭</span>
+            <span>Ave Mujica</span>
+          </button>
+          <button type="button" id="refreshBtn" class="vault-btn" title="重新載入 apps.json">
+            <span>↻</span>
+            <span>同步</span>
+          </button>
+          <button type="button" id="openStudioBtn" class="vault-btn">
+            <span>⚙️</span>
+            <span>Studio</span>
+            <span id="studioDot" class="studio-status-dot is-hidden"></span>
+          </button>
+          <button type="button" id="lockVaultBtn" class="vault-btn vault-btn--lock">
+            鎖定返回前台
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="vault-main">
+      <div class="vault-container">
+        <div class="vault-toolbar">
+          <div class="vault-search-wrap">
+            <label for="searchInput" class="sr-only">搜尋個人網頁工具</label>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="搜尋工具名稱、代號或功能簡介..."
+              class="vault-search-input"
+            />
+            <span class="vault-search-kbd" aria-hidden="true">/</span>
+          </div>
+          <div id="categoryBar" class="vault-category-bar"></div>
+        </div>
+
+        <div id="statusBanner" class="vault-banner is-hidden"></div>
+        <div id="appsGrid" class="vault-apps-grid"></div>
+
+        <div id="emptyState" class="vault-empty is-hidden">
+          <p style="font-size:1.75rem;margin:0 0 0.4rem;">📭</p>
+          <p style="font-size:0.86rem;margin:0;">暫時搵唔到符合條件嘅網頁工具</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       PASSCODE GATE MODAL (UNLOCKS LAYER 3)
+       ======================================================================== -->
+  <div id="authModal" class="auth-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="auth-dialog">
+      <div class="auth-dialog-head">
+        <div>
+          <p class="auth-kicker">Backstage Sanctum · Layer 03</p>
+          <h3 id="authModalTitle" class="auth-title">樂屋機密通行驗證</h3>
+        </div>
+        <button type="button" id="closeAuthBtn" class="ahk-close-btn" style="color:var(--vault-text-muted);" aria-label="關閉密碼視窗">&times;</button>
       </div>
 
-      <form id="authForm" class="space-y-4">
+      <form id="authForm">
+        <label for="passcodeInput" class="sr-only">通行密碼</label>
         <input
           id="passcodeInput"
           type="password"
           autocomplete="off"
-          placeholder="請輸入通行密碼..."
-          class="w-full bg-white border border-black/20 px-3.5 py-2.5 text-sm focus:outline-none focus:border-ink"
+          placeholder="請輸入私人工具箱通行密碼..."
+          class="auth-input"
         />
-        <p id="authError" class="hidden text-xs text-rose-600"></p>
-        <button type="submit" class="w-full py-2.5 bg-ink text-ivory text-xs tracking-editorial hover:bg-anonpink hover:text-ink transition">
-          進入空間
+        <p id="authError" class="auth-error is-hidden"></p>
+        <button type="submit" id="submitAuthBtn" class="auth-submit-btn">
+          解鎖私人工具箱
         </button>
       </form>
     </div>
   </div>
 
-  <!-- ==================== 隱藏空間（原有工具庫 + Studio） ==================== -->
-  <div id="vaultView" class="hidden fixed inset-0 z-40 bg-vault text-slate-100 overflow-y-auto flex flex-col">
-    <header class="sticky top-0 z-30 bg-vault/90 backdrop-blur-md border-b border-slate-800">
-      <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-anonpink/20 border border-anonpink/40 flex items-center justify-center text-base">⚡</div>
-          <div>
-            <h1 class="font-bold text-base tracking-tight leading-none">anon.hk 私人工具庫</h1>
-            <p class="text-[11px] text-slate-400 mt-0.5">Private Tools &amp; Studio</p>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <button id="refreshBtn" title="重新載入" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">↻</button>
-          <button id="openStudioBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition flex items-center gap-1.5">
-            <span>⚙️</span>
-            <span id="studioBtnLabel">Studio</span>
-            <span id="studioDot" class="hidden w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]"></span>
-          </button>
-          <button id="lockVaultBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 transition">
-            鎖定返回
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <main class="max-w-5xl w-full mx-auto px-4 py-8 flex-1">
-      <div class="flex flex-col sm:flex-row gap-3 mb-6">
-        <input
-          id="searchInput"
-          type="text"
-          placeholder="搜尋工具名稱或簡介..."
-          class="flex-1 bg-vaultcard border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-anonpink placeholder-slate-500"
-        />
-        <div id="categoryBar" class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0"></div>
-      </div>
-
-      <div id="statusBanner" class="hidden mb-6 px-4 py-3 rounded-xl text-sm border"></div>
-      <div id="appsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-
-      <div id="emptyState" class="hidden text-center py-20 text-slate-500">
-        <p class="text-3xl mb-2">📭</p>
-        <p class="text-sm">暫時搵唔到符合條件嘅工具</p>
-      </div>
-    </main>
-  </div>
-
-  <!-- ==================== STUDIO MODAL ==================== -->
-  <div id="studioModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-900 text-slate-100 border border-slate-700 rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+  <!-- ========================================================================
+       SITE STUDIO MODAL (GITHUB DIRECT DEPLOY & GEMINI METADATA)
+       ======================================================================== -->
+  <div id="studioModal" class="studio-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="studioModalTitle">
+    <div class="studio-dialog">
+      <div class="studio-head">
         <div>
-          <h2 class="font-bold text-base">🚀 Site Studio（免入 GitHub 更新）</h2>
-          <p class="text-xs text-slate-400" id="repoTargetLabel">awch2000-ai/anon.hk</p>
+          <h3 id="studioModalTitle" class="studio-head-title">Site Studio — 免入 GitHub 部署工作台</h3>
+          <p id="repoTargetLabel" class="studio-head-sub">awch2000-ai/anon.hk (main)</p>
         </div>
-        <button id="closeStudioBtn" class="text-slate-400 hover:text-white text-xl leading-none px-2">&times;</button>
+        <button type="button" id="closeStudioBtn" class="ahk-close-btn" style="color:var(--vault-text-muted);" aria-label="關閉 Studio">&times;</button>
       </div>
 
-      <div class="flex border-b border-slate-800 px-6 text-sm overflow-x-auto">
-        <button data-tab="upload" class="studio-tab py-3 px-4 border-b-2 border-anonpink text-anonpink font-medium whitespace-nowrap">新增 / 更新工具</button>
-        <button data-tab="manage" class="studio-tab py-3 px-4 border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap">管理現有工具</button>
-        <button data-tab="settings" class="studio-tab py-3 px-4 border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap">GitHub &amp; 密碼設定</button>
+      <div class="studio-tabs" role="tablist">
+        <button type="button" id="studioTabUploadBtn" data-tab="upload" class="studio-tab is-active">新增 / 更新工具</button>
+        <button type="button" id="studioTabManageBtn" data-tab="manage" class="studio-tab">管理現有工具</button>
+        <button type="button" id="studioTabSettingsBtn" data-tab="settings" class="studio-tab">GitHub &amp; 密碼設定</button>
       </div>
 
-      <div class="p-6 overflow-y-auto flex-1 space-y-5">
+      <div class="studio-body">
         <!-- TAB 1: UPLOAD -->
-        <div id="tab-upload" class="tab-panel space-y-4">
-          <!-- Gemini 自動生成列 -->
-          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-anonpink/10 border border-anonpink/30">
-            <div class="text-xs text-slate-300">
-              <span class="font-semibold text-anonpink">✨ AI 風格統一助手</span>
-              <span class="hidden sm:inline text-slate-400"> — 根據程式碼與現有清單自動生成名稱及簡介</span>
+        <div id="tab-upload" class="studio-panel">
+          <div class="studio-ai-bar">
+            <div>
+              <strong style="color:var(--vault-accent);">✨ AI 風格統一助手</strong>
+              <span style="color:var(--vault-text-soft);"> — 根據 HTML 程式碼自動生成名稱、分類與簡介</span>
             </div>
-            <button id="aiGenBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-anonpink hover:opacity-90 text-ink font-semibold text-xs whitespace-nowrap transition disabled:opacity-50">
-              ✨ 自動生成
-            </button>
+            <button type="button" id="aiGenBtn" class="studio-primary-btn">✨ 自動生成</button>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="studio-grid-2">
             <div>
-              <label class="block text-xs text-slate-400 mb-1">工具名稱 *</label>
-              <input id="toolName" type="text" placeholder="例如：NutriSnap" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-anonpink" />
+              <label for="toolName" class="studio-label">工具名稱 *</label>
+              <input id="toolName" type="text" placeholder="例如：NutriSnap" class="studio-input" />
             </div>
             <div>
-              <label class="block text-xs text-slate-400 mb-1">網址代號 Slug *</label>
-              <input id="toolSlug" type="text" placeholder="例如：nutrisnap" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-anonpink" />
-              <p class="text-[11px] text-slate-500 mt-1">部署路徑：<span id="pathPreview" class="text-anonpink">apps/slug/index.html</span></p>
+              <label for="toolSlug" class="studio-label">網址代號 Slug *</label>
+              <input id="toolSlug" type="text" placeholder="例如：nutrisnap" class="studio-input" />
+              <p class="studio-hint">部署路徑：<span id="pathPreview" style="color:var(--vault-accent);font-family:var(--font-mono);">apps/slug/index.html</span></p>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="studio-grid-3">
             <div>
-              <label class="block text-xs text-slate-400 mb-1">圖示 Emoji</label>
-              <input id="toolIcon" type="text" value="🛠️" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+              <label for="toolIcon" class="studio-label">圖示 Emoji</label>
+              <input id="toolIcon" type="text" value="🛠️" class="studio-input" />
             </div>
-            <div class="sm:col-span-2">
-              <label class="block text-xs text-slate-400 mb-1">分類 Category</label>
-              <input id="toolCategory" type="text" placeholder="例如：健身 / 工具 / AI" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+            <div>
+              <label for="toolCategory" class="studio-label">分類 Category</label>
+              <input id="toolCategory" type="text" placeholder="例如：實用工具 / 健身 / AI" class="studio-input" />
             </div>
           </div>
 
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">簡介 Description</label>
-            <input id="toolDesc" type="text" placeholder="一句話介紹呢個工具..." class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+          <div class="studio-field">
+            <label for="toolDesc" class="studio-label">簡介 Description</label>
+            <input id="toolDesc" type="text" placeholder="一句話介紹呢個工具..." class="studio-input" />
           </div>
 
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">上載 HTML 檔案，或直接貼上程式碼 *</label>
-            <div id="dropzone" class="border-2 border-dashed border-slate-700 hover:border-anonpink rounded-xl p-4 text-center cursor-pointer transition bg-slate-800/40">
-              <input id="fileInput" type="file" accept=".html,.htm" class="hidden" />
-              <p class="text-sm text-slate-300">拖放 `.html` 檔到此處，或 <span class="text-anonpink underline">揀選檔案</span></p>
-              <p id="fileInfo" class="text-xs text-slate-500 mt-1">未揀選檔案（亦可以直接喺下面貼上 HTML）</p>
+          <div class="studio-field">
+            <label for="htmlCode" class="studio-label">上載 HTML 檔案，或直接貼上程式碼 *</label>
+            <div id="dropzone" class="studio-dropzone">
+              <input id="fileInput" type="file" accept=".html,.htm" class="is-hidden" />
+              <p style="margin:0;font-size:0.82rem;">拖放 <code>.html</code> 檔到此處，或 <span style="color:var(--vault-accent);text-decoration:underline;">揀選檔案</span></p>
+              <p id="fileInfo" class="studio-hint">未揀選檔案（亦可以直接喺下面貼上 HTML）</p>
             </div>
-            <textarea id="htmlCode" rows="5" placeholder="<!DOCTYPE html>..." class="mt-2 w-full bg-slate-950 border border-slate-700 rounded-lg p-3 text-xs font-mono text-slate-300 focus:outline-none focus:border-anonpink"></textarea>
+            <textarea id="htmlCode" rows="5" placeholder="<!DOCTYPE html>..." class="studio-textarea"></textarea>
           </div>
 
-          <div class="flex items-center justify-between pt-2">
-            <label class="flex items-center gap-2 text-xs text-slate-400 cursor-pointer">
-              <input id="useFolderRouting" type="checkbox" checked class="rounded bg-slate-800 border-slate-600" />
-              使用資料夾結構（<code>apps/slug/index.html</code>）
+          <div class="studio-row-between">
+            <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.76rem;color:var(--vault-text-soft);cursor:pointer;">
+              <input id="useFolderRouting" type="checkbox" checked />
+              <span>使用資料夾結構（<code>apps/slug/index.html</code>）</span>
             </label>
-            <button id="publishBtn" class="px-5 py-2 rounded-xl bg-anonpink hover:opacity-90 text-ink font-semibold text-sm transition disabled:opacity-50">
-              發佈到網站
-            </button>
+            <button type="button" id="publishBtn" class="studio-primary-btn">發佈到網站</button>
           </div>
         </div>
 
         <!-- TAB 2: MANAGE -->
-        <div id="tab-manage" class="tab-panel hidden space-y-3">
-          <p class="text-xs text-slate-400">修改或移除現有工具（自動同步 <code>apps.json</code>）。</p>
-          <div id="manageList" class="space-y-2"></div>
+        <div id="tab-manage" class="studio-panel is-hidden">
+          <p class="studio-hint" style="margin:0 0 0.85rem;">修改或移除現有工具（自動同步更新 <code>apps.json</code>）。</p>
+          <div id="manageList" class="studio-manage-list"></div>
         </div>
 
-        <!-- TAB 3: SETTINGS & PASSWORD -->
-        <div id="tab-settings" class="tab-panel hidden space-y-5">
-          <div class="space-y-3">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">1. GitHub &amp; Gemini API 連線</h3>
-            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 leading-relaxed">
-              所有 Token / API Key 只儲存在你本機瀏覽器 <code>localStorage</code>。GitHub 請用 Fine-grained PAT（只開 <code>anon.hk</code> 嘅 <strong>Contents: Read and write</strong>）。
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label class="block text-xs text-slate-400 mb-1">Owner</label>
-                <input id="cfgOwner" type="text" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs text-slate-400 mb-1">Repo</label>
-                <input id="cfgRepo" type="text" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs text-slate-400 mb-1">Branch</label>
-                <input id="cfgBranch" type="text" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
-              </div>
+        <!-- TAB 3: SETTINGS -->
+        <div id="tab-settings" class="studio-panel is-hidden">
+          <div class="studio-note-box">
+            所有 Token / API Key 僅儲存在你本機瀏覽器 <code>localStorage</code>。GitHub 建議使用 Fine-grained PAT（只開放 <code>anon.hk</code> 嘅 <strong>Contents: Read and write</strong>）。
+          </div>
+
+          <div class="studio-grid-cfg">
+            <div>
+              <label for="cfgOwner" class="studio-label">Owner</label>
+              <input id="cfgOwner" type="text" class="studio-input" />
             </div>
             <div>
-              <label class="block text-xs text-slate-400 mb-1">GitHub Personal Access Token (PAT)</label>
-              <input id="cfgToken" type="password" placeholder="github_pat_..." class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono" />
+              <label for="cfgRepo" class="studio-label">Repo</label>
+              <input id="cfgRepo" type="text" class="studio-input" />
             </div>
             <div>
-              <label class="block text-xs text-slate-400 mb-1">Gemini API Key（用於自動生成工具名稱與簡介）</label>
-              <input id="cfgGeminiKey" type="password" placeholder="AIzaSy..." class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono" />
-            </div>
-            <div class="flex items-center justify-between">
-              <button id="clearCfgBtn" class="px-3 py-1.5 rounded-lg text-xs text-rose-400 hover:bg-rose-500/10">清除本地金鑰</button>
-              <button id="saveCfgBtn" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-xs">儲存並測試連線</button>
+              <label for="cfgBranch" class="studio-label">Branch</label>
+              <input id="cfgBranch" type="text" class="studio-input" />
             </div>
           </div>
 
-          <hr class="border-slate-800" />
+          <div class="studio-field">
+            <label for="cfgToken" class="studio-label">GitHub Personal Access Token (PAT)</label>
+            <input id="cfgToken" type="password" placeholder="github_pat_..." class="studio-input" style="font-family:var(--font-mono);" />
+          </div>
 
-          <div class="space-y-3">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">2. 更改解鎖密碼（SHA-256 自動寫入 index.html）</h3>
-            <p class="text-xs text-slate-400">設定新密碼後會自動轉成 SHA-256 雜湊並推送去 <code>index.html</code>，唔會明文留低密碼。</p>
-            <div class="flex gap-2">
-              <input id="newPasscodeInput" type="password" placeholder="輸入新密碼..." class="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
-              <button id="updatePasscodeBtn" class="px-4 py-2 rounded-xl bg-anonpink text-ink font-semibold text-xs whitespace-nowrap hover:opacity-90">更新密碼</button>
+          <div class="studio-field">
+            <label for="cfgGeminiKey" class="studio-label">Gemini API Key（用於自動生成工具名稱與簡介）</label>
+            <input id="cfgGeminiKey" type="password" placeholder="AIzaSy..." class="studio-input" style="font-family:var(--font-mono);" />
+          </div>
+
+          <div class="studio-row-between">
+            <button type="button" id="clearCfgBtn" class="vault-btn vault-btn--lock">清除本地金鑰</button>
+            <button type="button" id="saveCfgBtn" class="studio-primary-btn">儲存並測試連線</button>
+          </div>
+
+          <hr class="studio-divider" />
+
+          <div>
+            <p style="font-size:0.8rem;font-weight:600;margin:0 0 0.3rem;">更改第三層解鎖密碼（SHA-256 自動寫入 index.html）</p>
+            <p class="studio-hint" style="margin:0 0 0.75rem;">設定新密碼後會自動轉為 SHA-256 雜湊推送至 GitHub，絕不明文儲存密碼。</p>
+            <div style="display:flex;gap:0.55rem;">
+              <label for="newPasscodeInput" class="sr-only">輸入新密碼</label>
+              <input id="newPasscodeInput" type="password" placeholder="輸入新通行密碼（最少 4 個字元）..." class="studio-input" />
+              <button type="button" id="updatePasscodeBtn" class="studio-primary-btn">更新密碼</button>
             </div>
           </div>
         </div>
 
-        <div id="studioLog" class="hidden text-xs px-3.5 py-2.5 rounded-lg border"></div>
+        <div id="studioLog" class="studio-log is-hidden"></div>
       </div>
     </div>
   </div>
+
+  <!-- Shared Toast Notification -->
+  <div id="siteToast" class="site-toast is-hidden" role="status" aria-live="polite"></div>
 
   <script>
     // ==================== AUTH CONFIG (DO NOT REMOVE MARKERS) ====================
     /*__AUTH_START__*/
     const ACCESS_CONFIG = { sha256: "", fallback: "anontokyo" };
     /*__AUTH_END__*/
-
-    // ==================== 單品資料（含圖片路徑佔位） ====================
-    const PRODUCTS = [
-      {
-        code: 'AHK-01',
-        image: './assets/lookbook/ahk-01.png',
-        name: 'ANON HONG KONG 寬身重磅短 Tee',
-        color: '櫻花粉 / 墨黑',
-        price: 'HK$ 680',
-        tag: '已售罄',
-        bg: 'bg-[#FF8899]/20',
-        accent: 'text-[#111]',
-        print: 'ANON\nHONG KONG'
-      },
-      {
-        code: 'AHK-02',
-        image: './assets/lookbook/ahk-02.png',
-        name: '「絕不逃跑」重磅連帽衛衣',
-        color: '水洗炭灰',
-        price: 'HK$ 1,480',
-        tag: '已售罄',
-        bg: 'bg-[#1a1a1a]',
-        accent: 'text-[#FAF9F6]',
-        print: 'LONDON →\nHONG KONG'
-      },
-      {
-        code: 'AHK-03',
-        image: './assets/lookbook/ahk-03.png',
-        name: 'RiNG 抹茶馬海毛針織開衫',
-        color: '霧面鼠尾草綠',
-        price: 'HK$ 1,890',
-        tag: '候補中',
-        bg: 'bg-[#dce3d8]',
-        accent: 'text-[#1f2920]',
-        print: '03 / KNIT\nARCHIVE'
-      },
-      {
-        code: 'AHK-04',
-        image: './assets/lookbook/ahk-04.png',
-        name: '假面舞會真絲領巾',
-        color: '午夜黑 / 緋紅',
-        price: 'HK$ 920',
-        tag: '限量 5 件',
-        bg: 'bg-[#140d12]',
-        accent: 'text-[#FF8899]',
-        print: 'AVE · HK\nSILK 100%'
-      },
-      {
-        code: 'AHK-05',
-        image: './assets/lookbook/ahk-05.png',
-        name: 'Livehouse 機能斜孭袋',
-        color: '啞面尼龍黑',
-        price: 'HK$ 1,250',
-        tag: '已售罄',
-        bg: 'bg-[#e8e6e1]',
-        accent: 'text-[#111]',
-        print: 'UTILITY\nSERIES 02'
-      },
-      {
-        code: 'AHK-06',
-        image: './assets/lookbook/ahk-06.png',
-        name: '維港微雨長身乾濕褸',
-        color: '石灰色斜紋布',
-        price: 'HK$ 3,600',
-        tag: '典藏系列',
-        bg: 'bg-[#d8d1c5]',
-        accent: 'text-[#222]',
-        print: 'MAIGO\nOUTERWEAR'
-      }
-    ];
-
-    const $ = (id) => document.getElementById(id);
-
-    function renderStorefront() {
-      $('productGrid').innerHTML = PRODUCTS.map((p) => `
-        <article class="garment-card group cursor-pointer" onclick="showStoreToast('${p.name} — 目前狀態：${p.tag}。')">
-          <div class="aspect-[4/5] ${p.bg} ${p.accent} overflow-hidden relative mb-4 border border-black/5">
-            <img
-              src="${p.image}"
-              alt="${p.name}"
-              class="garment-media transition duration-500 w-full h-full object-cover absolute inset-0 z-10"
-              onerror="this.style.display='none'"
-            />
-            <!-- Fallback Placeholder -->
-            <div class="garment-media transition duration-500 w-full h-full p-6 flex flex-col justify-between">
-              <div class="flex justify-between items-center text-[10px] tracking-editorial opacity-60">
-                <span>${p.code}</span>
-                <span class="px-2 py-0.5 border border-current">${p.tag}</span>
-              </div>
-              <div class="my-auto text-center space-y-2">
-                <p class="font-serif text-2xl sm:text-3xl tracking-[0.16em] whitespace-pre-line leading-snug">${p.print}</p>
-                <p class="text-[10px] font-mono opacity-45">${p.image.replace('./', '')}</p>
-              </div>
-              <div class="text-[10px] tracking-editorial opacity-50 flex justify-between">
-                <span>AW26</span>
-                <span>ANON HK</span>
-              </div>
-            </div>
-          </div>
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <h3 class="text-sm font-medium group-hover:text-anonpink transition">${p.name}</h3>
-              <p class="text-xs text-black/50 mt-0.5">${p.color}</p>
-            </div>
-            <span class="text-xs tracking-wider text-black/75 shrink-0">${p.price}</span>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    let toastTimer;
-    function showStoreToast(msg) {
-      const el = $('storeToast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
-    }
-
-    // ==================== 隱藏入口與密碼驗證 ====================
-    let tapCount = 0;
-    let tapTimer;
-
-    function openAuthModal() {
-      if (sessionStorage.getItem('anon_hk_unlocked') === '1') {
-        enterVault();
-        return;
-      }
-      $('passcodeInput').value = '';
-      $('authError').classList.add('hidden');
-      $('authModal').classList.remove('hidden');
-      setTimeout(() => $('passcodeInput').focus(), 50);
-    }
-
-    $('secretTrigger').addEventListener('click', () => {
-      tapCount++;
-      clearTimeout(tapTimer);
-      if (tapCount >= 3) {
-        tapCount = 0;
-        openAuthModal();
-      } else {
-        tapTimer = setTimeout(() => (tapCount = 0), 1200);
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
-        e.preventDefault();
-        openAuthModal();
-      }
-    });
-
-    $('closeAuthBtn').onclick = () => $('authModal').classList.add('hidden');
-
-    async function sha256Hex(str) {
-      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
-    }
-
-    $('authForm').onsubmit = async (e) => {
-      e.preventDefault();
-      const input = $('passcodeInput').value;
-      let valid = false;
-
-      if (ACCESS_CONFIG.sha256) {
-        const hash = await sha256Hex(input);
-        valid = hash === ACCESS_CONFIG.sha256;
-      } else {
-        valid = input === ACCESS_CONFIG.fallback;
-      }
-
-      if (valid) {
-        sessionStorage.setItem('anon_hk_unlocked', '1');
-        $('authModal').classList.add('hidden');
-        enterVault();
-      } else {
-        $('authError').textContent = '通行密碼不正確。';
-        $('authError').classList.remove('hidden');
-        $('passcodeInput').select();
-      }
-    };
-
-    function enterVault() {
-      $('vaultView').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-      updateStudioStatusUI();
-      loadApps();
-    }
-
-    $('lockVaultBtn').onclick = () => {
-      sessionStorage.removeItem('anon_hk_unlocked');
-      $('vaultView').classList.add('hidden');
-      $('studioModal').classList.add('hidden');
-      document.body.style.overflow = '';
-    };
-
-    // ==================== VAULT & GITHUB STUDIO ====================
-    const DEFAULT_CFG = { owner: 'awch2000-ai', repo: 'anon.hk', branch: 'main', token: '', geminiKey: '' };
-    const STORAGE_KEY = 'anon_hk_studio_cfg_v1';
-    let appsData = [];
-    let selectedCategory = 'All';
-
-    function getCfg() {
-      try { return { ...DEFAULT_CFG, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') }; }
-      catch { return { ...DEFAULT_CFG }; }
-    }
-
-    function saveCfg(cfg) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
-      updateStudioStatusUI();
-    }
-
-    function toBase64(str) {
-      const bytes = new TextEncoder().encode(str);
-      let bin = '';
-      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-      return btoa(bin);
-    }
-
-    function fromBase64(b64) {
-      const bin = atob(b64.replace(/\n/g, ''));
-      const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
-      return new TextDecoder().decode(bytes);
-    }
-
-    async function ghRequest(path, options = {}) {
-      const cfg = getCfg();
-      if (!cfg.token) throw new Error('未設定 GitHub Token，請先去「GitHub & 密碼設定」填入 PAT。');
-      const cleanPath = path ? `/${path.replace(/^\/+/, '')}` : '';
-      const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}${cleanPath}`;
-      const headers = {
-        'Authorization': `Bearer ${cfg.token}`,
-        'Accept': 'application/vnd.github+json',
-        ...(options.headers || {})
-      };
-      if (options.body) headers['Content-Type'] = 'application/json';
-
-      const res = await fetch(url, { ...options, headers });
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        throw new Error(err.message || `GitHub API 錯誤 (${res.status})`);
-      }
-      return res.status === 204 ? null : res.json();
-    }
-
-    async function ghGetFile(filePath) {
-      const cfg = getCfg();
-      try { return await ghRequest(`contents/${filePath}?ref=${cfg.branch}`); }
-      catch (e) {
-        if (String(e.message).includes('Not Found') || String(e.message).includes('404')) return null;
-        throw e;
-      }
-    }
-
-    async function ghPutFile(filePath, contentStr, message) {
-      const cfg = getCfg();
-      const existing = await ghGetFile(filePath);
-      const body = { message, content: toBase64(contentStr), branch: cfg.branch };
-      if (existing && existing.sha) body.sha = existing.sha;
-      return ghRequest(`contents/${filePath}`, { method: 'PUT', body: JSON.stringify(body) });
-    }
-
-    async function ghDeleteFile(filePath, message) {
-      const cfg = getCfg();
-      const existing = await ghGetFile(filePath);
-      if (!existing) return;
-      return ghRequest(`contents/${filePath}`, {
-        method: 'DELETE',
-        body: JSON.stringify({ message, sha: existing.sha, branch: cfg.branch })
-      });
-    }
-
-    function normalizeApp(item, idx) {
-      const url = item.url || item.path || item.link || '#';
-      const name = item.name || item.title || `App ${idx + 1}`;
-      const id = item.id || item.slug || url.replace(/^(\.\/|\/)?apps\//, '').replace(/(\/index\.html|\.html|\/)$/, '');
-      return {
-        id,
-        name,
-        desc: item.desc || item.description || '',
-        icon: item.icon || item.emoji || '🧩',
-        category: item.category || '一般',
-        url
-      };
-    }
-
-    async function loadApps() {
-      try {
-        const cfg = getCfg();
-        let raw;
-        if (cfg.token) {
-          const file = await ghGetFile('apps.json');
-          raw = file ? JSON.parse(fromBase64(file.content)) : [];
-        } else {
-          const res = await fetch(`./apps.json?t=${Date.now()}`);
-          if (!res.ok) throw new Error('未能讀取 apps.json');
-          raw = await res.json();
-        }
-        const list = Array.isArray(raw) ? raw : (raw.apps || []);
-        appsData = list.map(normalizeApp);
-        $('statusBanner').classList.add('hidden');
-        renderCategories();
-        renderApps();
-        renderManageList();
-      } catch (err) {
-        showBanner(`載入 apps.json 失敗：${err.message}`, 'error');
-      }
-    }
-
-    function renderCategories() {
-      const cats = ['All', ...new Set(appsData.map((a) => a.category).filter(Boolean))];
-      $('categoryBar').innerHTML = cats.map((cat) => {
-        const active = cat === selectedCategory;
-        const label = cat === 'All' ? '全部' : cat;
-        return `<button data-cat="${cat}" class="cat-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium transition ${
-          active ? 'bg-anonpink text-ink' : 'bg-vaultcard text-slate-300 hover:bg-slate-700 border border-slate-700/70'
-        }">${label}</button>`;
-      }).join('');
-
-      document.querySelectorAll('.cat-btn').forEach((btn) => {
-        btn.onclick = () => { selectedCategory = btn.dataset.cat; renderCategories(); renderApps(); };
-      });
-    }
-
-    function renderApps() {
-      const q = $('searchInput').value.trim().toLowerCase();
-      const filtered = appsData.filter((app) => {
-        const matchCat = selectedCategory === 'All' || app.category === selectedCategory;
-        const matchText = !q || app.name.toLowerCase().includes(q) || app.desc.toLowerCase().includes(q) || app.id.toLowerCase().includes(q);
-        return matchCat && matchText;
-      });
-
-      $('emptyState').classList.toggle('hidden', filtered.length > 0);
-      $('appsGrid').innerHTML = filtered.map((app) => `
-        <a href="${app.url}" class="group block bg-vaultcard hover:bg-slate-800/90 border border-slate-700/70 hover:border-anonpink/60 rounded-2xl p-5 transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-start justify-between gap-3 mb-3">
-              <div class="w-11 h-11 rounded-xl bg-slate-800 group-hover:bg-anonpink/15 border border-slate-700 flex items-center justify-center text-2xl transition">${app.icon}</div>
-              <span class="text-[11px] px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700/80">${app.category}</span>
-            </div>
-            <h3 class="font-semibold text-base text-slate-100 group-hover:text-anonpink transition">${app.name}</h3>
-            <p class="text-xs text-slate-400 mt-1.5 line-clamp-2 leading-relaxed">${app.desc || '點擊開啟工具'}</p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-500">
-            <span class="font-mono truncate">${app.url}</span>
-            <span class="group-hover:translate-x-1 transition text-anonpink">開啟 →</span>
-          </div>
-        </a>
-      `).join('');
-    }
-
-    function renderManageList() {
-      if (!appsData.length) {
-        $('manageList').innerHTML = '<p class="text-xs text-slate-500">暫無工具。</p>';
-        return;
-      }
-      $('manageList').innerHTML = appsData.map((app, i) => `
-        <div class="flex items-center justify-between gap-3 bg-slate-800/70 border border-slate-700/80 rounded-xl px-4 py-3">
-          <div class="flex items-center gap-3 min-w-0">
-            <span class="text-xl">${app.icon}</span>
-            <div class="min-w-0">
-              <p class="text-sm font-medium truncate">${app.name}</p>
-              <p class="text-xs text-slate-400 font-mono truncate">${app.url}</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button data-edit="${i}" class="px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs">編輯</button>
-            <button data-del="${i}" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs">刪除</button>
-          </div>
-        </div>
-      `).join('');
-
-      document.querySelectorAll('[data-edit]').forEach((btn) => {
-        btn.onclick = () => {
-          const app = appsData[Number(btn.dataset.edit)];
-          $('toolName').value = app.name;
-          $('toolSlug').value = app.id;
-          $('toolIcon').value = app.icon;
-          $('toolCategory').value = app.category;
-          $('toolDesc').value = app.desc;
-          $('useFolderRouting').checked = !app.url.endsWith('.html');
-          updatePathPreview();
-          switchTab('upload');
-          showStudioLog('已載入工具資料：可直接按「✨ 自動生成」統一風格，或修改後按發佈。', 'info');
-        };
-      });
-
-      document.querySelectorAll('[data-del]').forEach((btn) => {
-        btn.onclick = async () => {
-          const app = appsData[Number(btn.dataset.del)];
-          if (!confirm(`確定要移除「${app.name}」？`)) return;
-          const alsoDeleteFile = confirm('順便喺 GitHub 刪除佢嘅 HTML 檔？（按「取消」只從清單隱藏）');
-          try {
-            showStudioLog('正在同步刪除...', 'info');
-            const updated = appsData.filter((a) => a.id !== app.id);
-            await ghPutFile('apps.json', JSON.stringify(updated, null, 2), `Remove ${app.name}`);
-            if (alsoDeleteFile) {
-              let targetPath = app.url.replace(/^(\.\/|\/)/, '');
-              if (targetPath.endsWith('/')) targetPath += 'index.html';
-              await ghDeleteFile(targetPath, `Delete ${targetPath}`);
-            }
-            appsData = updated;
-            renderCategories(); renderApps(); renderManageList();
-            showStudioLog(`已移除「${app.name}」！`, 'success');
-          } catch (e) {
-            showStudioLog(`刪除失敗：${e.message}`, 'error');
-          }
-        };
-      });
-    }
-
-    function updatePathPreview() {
-      const slug = ($('toolSlug').value.trim() || 'slug').toLowerCase().replace(/[^a-z0-9-_]/g, '-');
-      $('pathPreview').textContent = $('useFolderRouting').checked ? `apps/${slug}/index.html` : `apps/${slug}.html`;
-    }
-
-    $('toolSlug').addEventListener('input', updatePathPreview);
-    $('useFolderRouting').addEventListener('change', updatePathPreview);
-
-    const dropzone = $('dropzone');
-    dropzone.onclick = () => $('fileInput').click();
-    dropzone.ondragover = (e) => { e.preventDefault(); dropzone.classList.add('border-anonpink'); };
-    dropzone.ondragleave = () => dropzone.classList.remove('border-anonpink');
-    dropzone.ondrop = (e) => {
-      e.preventDefault();
-      dropzone.classList.remove('border-anonpink');
-      if (e.dataTransfer.files[0]) handleFileSelect(e.dataTransfer.files[0]);
-    };
-    $('fileInput').onchange = (e) => { if (e.target.files[0]) handleFileSelect(e.target.files[0]); };
-
-    function handleFileSelect(file) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        $('htmlCode').value = reader.result;
-        $('fileInfo').textContent = `已載入：${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
-        if (!$('toolSlug').value) {
-          const base = file.name.replace(/\.(html|htm)$/i, '').toLowerCase().replace(/[^a-z0-9-_]/g, '-');
-          $('toolSlug').value = base;
-          if (!$('toolName').value) $('toolName').value = base;
-          updatePathPreview();
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    // ==================== GEMINI AUTO-GENERATE METADATA ====================
-    function compactHtmlForAI(html) {
-      return html
-        .replace(/<style[\s\S]*?<\/style>/gi, '')
-        .replace(/<svg[\s\S]*?<\/svg>/gi, '')
-        .replace(/data:image\/[^;]+;base64,[a-zA-Z0-9+/=]+/g, '[image]')
-        .replace(/\s+/g, ' ')
-        .slice(0, 15000);
-    }
-
-    $('aiGenBtn').onclick = async () => {
-      const cfg = getCfg();
-      if (!cfg.geminiKey) {
-        switchTab('settings');
-        return showStudioLog('請先喺「GitHub & 密碼設定」填入 Gemini API Key。', 'error');
-      }
-
-      let html = $('htmlCode').value.trim();
-      const slug = $('toolSlug').value.trim().toLowerCase();
-
-      if (!html && slug) {
-        const existing = appsData.find((a) => a.id === slug);
-        if (existing && cfg.token) {
-          try {
-            showStudioLog('正在從 GitHub 讀取現有程式碼以供 AI 分析...', 'info');
-            let targetPath = existing.url.replace(/^(\.\/|\/)/, '');
-            if (targetPath.endsWith('/')) targetPath += 'index.html';
-            const file = await ghGetFile(targetPath);
-            if (file && file.content) html = fromBase64(file.content);
-          } catch (e) {
-            // 若讀取失敗則沿用文字欄位推斷
-          }
-        }
-      }
-
-      if (!html && !$('toolName').value.trim()) {
-        return showStudioLog('請先拖放 / 貼上 HTML 程式碼，或者填寫工具名稱。', 'error');
-      }
-
-      $('aiGenBtn').disabled = true;
-      showStudioLog('✨ Gemini 正在分析工具內容並對齊網站風格...', 'info');
-
-      try {
-        const styleExamples = appsData.slice(0, 8).map((a) => ({
-          name: a.name,
-          desc: a.desc,
-          category: a.category,
-          icon: a.icon
-        }));
-
-        const prompt = `你係個人工具網站嘅編輯助手。請根據以下網頁工具嘅程式碼，生成符合網站風格嘅「工具名稱」、「簡介」、「分類」同「Emoji 圖示」。
-
-【現有工具風格參考（請嚴格模仿佢哋嘅語言、語氣、字數長度同分類命名方式）】：
-${JSON.stringify(styleExamples, null, 2)}
-
-【目標工具資訊】：
-- 網址代號 Slug：${slug || '未指定'}
-- 現有名稱（如有）：${$('toolName').value.trim() || '無'}
-- HTML 程式碼摘要：
-${html ? compactHtmlForAI(html) : '（未提供程式碼，請根據名稱與代號推斷）'}
-
-請只輸出 JSON，格式如下：
-{
-  "name": "簡潔有力嘅工具名稱",
-  "desc": "一句話簡介（約 15–35 字，繁體中文/中英夾雜視乎參考風格）",
-  "category": "盡量沿用現有參考入面出現過嘅分類",
-  "icon": "1 個最貼切嘅 Emoji"
-}`;
-
-        const candidateModels = [
-          'gemini-3.8-flash',
-          'gemini-3.6-flash',
-          'gemini-3.5-flash-lite',
-          'gemini-4-hydrogen'
-        ];
-
-        let data = null;
-        let lastErr = '';
-
-        for (const model of candidateModels) {
-          showStudioLog(`✨ 正在嘗試使用 ${model} 生成...`, 'info');
-          const res = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(cfg.geminiKey)}`,
-            {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                contents: [{ parts: [{ text: prompt }] }],
-                generationConfig: {
-                  responseMimeType: 'application/json',
-                  temperature: 0.4
-                }
-              })
-            }
-          );
-
-          if (res.ok) {
-            data = await res.json();
-            break;
-          }
-
-          const err = await res.json().catch(() => ({}));
-          lastErr = err.error?.message || `HTTP ${res.status}`;
-
-          if (res.status === 400 || res.status === 401 || res.status === 403) {
-            throw new Error(lastErr);
-          }
-        }
-
-        if (!data) throw new Error(`所有備用模型暫時忙碌：${lastErr}`);
-        const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!text) throw new Error('Gemini 冇回傳有效內容');
-
-        const result = JSON.parse(text);
-        if (result.name) $('toolName').value = result.name;
-        if (result.desc) $('toolDesc').value = result.desc;
-        if (result.category) $('toolCategory').value = result.category;
-        if (result.icon) $('toolIcon').value = result.icon;
-
-        showStudioLog('✅ 已用 Gemini 自動生成名稱、簡介、分類同圖示！滿意就可以直接按「發佈到網站」。', 'success');
-      } catch (e) {
-        showStudioLog(`AI 生成失敗：${e.message}`, 'error');
-      } finally {
-        $('aiGenBtn').disabled = false;
-      }
-    };
-
-    $('publishBtn').onclick = async () => {
-      const name = $('toolName').value.trim();
-      const slug = $('toolSlug').value.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '-');
-      const icon = $('toolIcon').value.trim() || '🛠️';
-      const category = $('toolCategory').value.trim() || '一般';
-      const desc = $('toolDesc').value.trim();
-      const html = $('htmlCode').value;
-      const isFolder = $('useFolderRouting').checked;
-
-      if (!name || !slug) return showStudioLog('請填寫「工具名稱」同「網址代號 Slug」。', 'error');
-
-      const filePath = isFolder ? `apps/${slug}/index.html` : `apps/${slug}.html`;
-      const appUrl = isFolder ? `./apps/${slug}/` : `./apps/${slug}.html`;
-      const existingIdx = appsData.findIndex((a) => a.id === slug);
-
-      if (!html.trim() && existingIdx === -1) return showStudioLog('新增工具必須上載或貼上 HTML 程式碼。', 'error');
-
-      $('publishBtn').disabled = true;
-      try {
-        if (html.trim()) {
-          showStudioLog(`1/2 正在上載 ${filePath}...`, 'info');
-          await ghPutFile(filePath, html, `${existingIdx >= 0 ? 'Update' : 'Add'} tool: ${name}`);
-        }
-        showStudioLog('2/2 正在更新 apps.json...', 'info');
-        const newEntry = { id: slug, name, desc, icon, category, url: appUrl };
-        const updated = [...appsData];
-        if (existingIdx >= 0) updated[existingIdx] = newEntry;
-        else updated.unshift(newEntry);
-
-        await ghPutFile('apps.json', JSON.stringify(updated, null, 2), `Update apps.json for ${name}`);
-        appsData = updated;
-        renderCategories(); renderApps(); renderManageList();
-        $('htmlCode').value = '';
-        $('fileInfo').textContent = '發佈完成！';
-        showStudioLog(`✅「${name}」已推送到 GitHub（約 30–60 秒生效）。`, 'success');
-      } catch (e) {
-        showStudioLog(`發佈失敗：${e.message}`, 'error');
-      } finally {
-        $('publishBtn').disabled = false;
-      }
-    };
-
-    $('saveCfgBtn').onclick = async () => {
-      const cfg = {
-        owner: $('cfgOwner').value.trim() || DEFAULT_CFG.owner,
-        repo: $('cfgRepo').value.trim() || DEFAULT_CFG.repo,
-        branch: $('cfgBranch').value.trim() || DEFAULT_CFG.branch,
-        token: $('cfgToken').value.trim(),
-        geminiKey: $('cfgGeminiKey').value.trim()
-      };
-      saveCfg(cfg);
-      if (!cfg.token) {
-        return showStudioLog('✅ 已儲存設定（未填 GitHub Token，暫時只啟用本地／AI 設定）。', 'success');
-      }
-      try {
-        showStudioLog('正在測試 GitHub 連線...', 'info');
-        const repoInfo = await ghRequest('');
-        showStudioLog(`✅ 連線成功：${repoInfo.full_name}（${repoInfo.permissions?.push ? '可寫入' : '唯讀'}）${cfg.geminiKey ? ' · 已儲存 Gemini Key' : ''}`, 'success');
-        loadApps();
-      } catch (e) {
-        showStudioLog(`連線失敗：${e.message}`, 'error');
-      }
-    };
-
-    $('clearCfgBtn').onclick = () => {
-      localStorage.removeItem(STORAGE_KEY);
-      fillCfgInputs();
-      updateStudioStatusUI();
-      showStudioLog('已清除本地 GitHub Token 及 Gemini Key。', 'info');
-    };
-
-    $('updatePasscodeBtn').onclick = async () => {
-      const newPass = $('newPasscodeInput').value.trim();
-      if (newPass.length < 4) return showStudioLog('新密碼最少需要 4 個字元。', 'error');
-      try {
-        showStudioLog('正在產生 SHA-256 雜湊並更新 index.html...', 'info');
-        const hash = await sha256Hex(newPass);
-        const file = await ghGetFile('index.html');
-        if (!file) throw new Error('搵唔到 index.html');
-        const currentHtml = fromBase64(file.content);
-        const replacement = `/*__AUTH_START__*/\n    const ACCESS_CONFIG = { sha256: "${hash}", fallback: "" };\n    /*__AUTH_END__*/`;
-        const updatedHtml = currentHtml.replace(/\/\*__AUTH_START__\*\/[\s\S]*?\/\*__AUTH_END__\*\//, replacement);
-        if (updatedHtml === currentHtml) throw new Error('未能定位 index.html 入面嘅密碼設定區塊');
-        await ghPutFile('index.html', updatedHtml, 'Update vault access hash');
-        ACCESS_CONFIG.sha256 = hash;
-        ACCESS_CONFIG.fallback = '';
-        $('newPasscodeInput').value = '';
-        showStudioLog('✅ 密碼已加密更新並推送到 GitHub！（約 1 分鐘後全網生效）', 'success');
-      } catch (e) {
-        showStudioLog(`更新密碼失敗：${e.message}`, 'error');
-      }
-    };
-
-    function showBanner(msg, type = 'info') {
-      const el = $('statusBanner');
-      el.className = `mb-6 px-4 py-3 rounded-xl text-sm border ${type === 'error' ? 'bg-rose-500/10 border-rose-500/30 text-rose-300' : 'bg-sky-500/10 border-sky-500/30 text-sky-200'}`;
-      el.textContent = msg;
-      el.classList.remove('hidden');
-    }
-
-    function showStudioLog(msg, type = 'info') {
-      const el = $('studioLog');
-      const styles = {
-        info: 'bg-sky-500/10 border-sky-500/30 text-sky-200',
-        success: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300',
-        error: 'bg-rose-500/10 border-rose-500/30 text-rose-300'
-      };
-      el.className = `text-xs px-3.5 py-2.5 rounded-lg border ${styles[type]}`;
-      el.textContent = msg;
-      el.classList.remove('hidden');
-    }
-
-    function switchTab(name) {
-      document.querySelectorAll('.studio-tab').forEach((t) => {
-        const active = t.dataset.tab === name;
-        t.className = `studio-tab py-3 px-4 border-b-2 font-medium whitespace-nowrap ${active ? 'border-anonpink text-anonpink' : 'border-transparent text-slate-400 hover:text-slate-200'}`;
-      });
-      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('hidden', p.id !== `tab-${name}`));
-    }
-
-    function fillCfgInputs() {
-      const cfg = getCfg();
-      $('cfgOwner').value = cfg.owner;
-      $('cfgRepo').value = cfg.repo;
-      $('cfgBranch').value = cfg.branch;
-      $('cfgToken').value = cfg.token;
-      $('cfgGeminiKey').value = cfg.geminiKey || '';
-      $('repoTargetLabel').textContent = `${cfg.owner}/${cfg.repo} (${cfg.branch})`;
-    }
-
-    function updateStudioStatusUI() {
-      const connected = Boolean(getCfg().token);
-      $('studioBtnLabel').textContent = 'Studio';
-      $('studioDot').classList.toggle('hidden', !connected);
-    }
-
-    document.querySelectorAll('.studio-tab').forEach((t) => (t.onclick = () => switchTab(t.dataset.tab)));
-    $('openStudioBtn').onclick = () => {
-      fillCfgInputs();
-      $('studioLog').classList.add('hidden');
-      $('studioModal').classList.remove('hidden');
-      if (!getCfg().token) switchTab('settings');
-    };
-    $('closeStudioBtn').onclick = () => $('studioModal').classList.add('hidden');
-    $('searchInput').addEventListener('input', renderApps);
-    $('refreshBtn').onclick = loadApps;
-
-    renderStorefront();
   </script>
+  <script src="./app.js" defer></script>
 </body>
 </html>
